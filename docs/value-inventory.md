@@ -38,8 +38,8 @@
 |---|---|---|
 | 아이콘 내부 | `keyboard_arrow_up`, `Check`, `Share`, `Help circle`, `Icon/UI/plus`, `하단 아이콘_타이머`, `하단 아이콘_내기목록`, `설정`, `Upload`, 카메라 버튼 안 SF Symbol 글리프(􀊯) | 내부 색·선·형태 값은 제외. **아이콘 바깥 박스 크기만** 4장 Dimension에 남김 |
 | 썸네일·이미지 | 마스코트 일러스트(`image 3/7/8/15`), 잠금화면 배경 일러스트(14 `image 3`), 사진(멤버 카드, 카메라 프리뷰 `Frame 110`, 아바타) | 이미지 안 값은 제외. 이미지를 담는 **틀의 radius·테두리·크기는 남김** (표에 "사진 박스"로 표시) |
-| 커서 등 연출 | 이름(cursor/pointer/hand/touch 등)과 형태로 찾았지만 **해당 레이어를 찾지 못함** | 있다면 알려주시면 빼겠습니다 |
-| OS 기본 UI | Status Bar, Home Indicator, 공유 시트(`Surface`), iOS 권한 알럿(10·12의 `Permission Alert`) | 꼬끼오가 정한 값이 아니라 iOS UI Kit 값이라 제외 |
+| 커서 등 연출 | 이 화면들에는 **없음** (확인 완료) | 해당 없음 |
+| OS 기본 UI | Status Bar, Home Indicator, 공유 시트(`Surface`), iOS 권한 알럿(10·12의 `Permission Alert`) | iOS UI Kit 값이라 제외 (목록에 넣지 않기로 확정) |
 | 숨김 레이어 | 하단 탭 `Badge`, 카드 `상태` 텍스트, 공유 시트 `Pill` | 화면에 안 보여서 제외 |
 | 디자이너 메모 | `Frame 126`("아직 빈자리에는 초대공유 버튼…"), `Frame 124`("스누즈는 없는 건가요?!") | 화면이 아니라서 제외 |
 
@@ -546,4 +546,3 @@ Pretendard 외 폰트:
 | 다른 화면 폭 | 없음 (402 하나) |
 | 그림자 단계 체계 | 없음 |
 | 모서리별 다른 radius | 없음 |
-| 커서 등 연출 레이어 | 찾지 못함 |
