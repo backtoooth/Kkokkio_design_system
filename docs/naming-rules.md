@@ -281,10 +281,20 @@ SEED처럼 한 층만 있어요. 숫자가 클수록 둥글고, 그림자는 숫
 
 | 컴포넌트 | 규칙 | 쓰는 토큰 |
 | --- | --- | --- |
-| 모달·팝업 (SEED 방식) | 폰: 화면 폭의 90%. 태블릿: 폭 480, 화면 끝과 최소 20. 안쪽 24, 제목–설명 6, 설명–버튼 32. 최대 높이 화면의 80%. 왼쪽 정렬. 뒤에 딤, 그림자 없음 | radius/r5, text-style/title/md, text-style/body/md, dimension/x13 (버튼 높이), bg/layer/floating, bg/overlay/default |
+| 모달·팝업 (SEED 방식) | 폰: 화면 폭의 90%. 태블릿: 폭 480, 화면 끝과 최소 20. 안쪽 24, 제목–설명 6, 설명–버튼 32. 최대 높이 화면의 80%. 왼쪽 정렬. 뒤에 딤, 그림자 없음 | radius/r5, text-style/title/md, text-style/body/md, dimension/x11 (medium 버튼 높이), bg/layer/floating, bg/overlay/default |
 | 바텀시트 | 바깥 좌우 8, 안쪽 좌우 28, 폭 = 화면 − 16. 뒤에 딤, 그림자 없음 | dimension/x2 · x7, radius/r6, bg/layer/floating, bg/overlay/default |
 | 홈 카드 | 폭은 반씩 채우기 ((본문 폭 − 8) ÷ 2), 높이 136 | dimension/x2, radius/r5, bg/layer/default |
 | 옵션 목록 항목 | 높이 72 (74에서 4의 배수로 맞춤) | dimension/x18, radius/r3, text-style/body/lg |
+| ActionButton 높이 | xsmall 32 · small 36 · medium 44 · large 52 | dimension/x8 · x9 · x11 · x13 |
+| Chip 높이 | small 32 · medium 36 · large 40. 칩은 medium 버튼(44)보다 작게 써요 | dimension/x8 · x9 · x10 |
+
+### 터치 영역
+
+- 눌리는 영역은 모든 버튼·칩에서 **최소 44×44**예요.
+- 보이는 높이가 44보다 작은 것(ActionButton xsmall·small, 모든 Chip)은 모양은 그대로 두고 **눌리는 영역만** 위아래·좌우로 넓혀 44를 채워요. iOS는 `contentShape` 또는 `frame(minWidth: 44, minHeight: 44)`로 구현해요.
+- 넓힌 눌리는 영역끼리 겹치면 안 돼요. 작은 버튼을 나란히 둘 때는 그만큼 간격을 확보해요.
+- 아이콘만 있는 작은 버튼(iconOnly xsmall·small)은 반드시 지켜요.
+- Figma에서는 눌리는 영역을 그릴 수 없어서 컴포넌트 설명에 이 규칙을 적어 둬요.
 
 ## 새 토큰을 만들 때
 
