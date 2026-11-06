@@ -199,8 +199,8 @@ text-style/{역할}/{변형}
 | --- | --- | --- |
 | 제목 | | |
 | text-style/title/lg | t9-bold · 26/35 | 화면 안내 제목 |
-| text-style/title/md | t8-bold · 24/32 | 질문 제목, 시트·모달 제목 |
-| text-style/title/sm | t7-bold · 22/30 | 작은 제목 |
+| text-style/title/md | t8-bold · 24/32 | 질문 제목, 시트 제목, Dialog 제목 |
+| text-style/title/sm | t7-bold · 22/30 | AlertDialog 제목 |
 | 라벨 (크기별) | | |
 | text-style/label/lg | t5-bold · 18/24 | 큰 버튼 (64·52) |
 | text-style/label/md | t5-semibold · 18/24 | 중간 버튼 (44) |
@@ -218,7 +218,7 @@ text-style/{역할}/{변형}
 **한 줄 기준:** 이름 붙일 수 있는 역할이면 Semantic, 이 화면에만 있는 글자면 Primitive.
 
 1. **이 글자가 하는 일을 한 단어로 말할 수 있나?**
-   - 화면·시트·모달 맨 위 제목 → `title` (화면 안내 lg, 질문·시트·모달 md)
+   - 화면·시트·모달 맨 위 제목 → `title` (화면 안내 lg, 질문·시트·Dialog md, AlertDialog sm)
    - 누르는 것 안의 글자(버튼·칩·탭) → `label` (누르는 것의 크기로: 큰 버튼 64·52 lg, 중간 버튼 44 md, 칩·카드 이름 sm, 탭 xs)
    - 읽는 설명·항목 → `body` (옵션 항목 lg, 모달 설명·요일 비선택 md, 질문·시트 설명 sm)
    - 작은 보조 정보 → `caption` (카드 시각·카메라 안내 md, 홈 요일 sm)말할 수 있으면 Semantic을 써요.
@@ -282,7 +282,7 @@ SEED처럼 한 층만 있어요. 숫자가 클수록 둥글고, 그림자는 숫
 
 | 컴포넌트 | 규칙 | 쓰는 토큰 |
 | --- | --- | --- |
-| 모달·팝업 (SEED 방식) | 폰: 화면 폭의 90%. 태블릿: 폭 480, 화면 끝과 최소 20. 안쪽 24, 제목–설명 6, 설명–버튼 32. 최대 높이 화면의 80%. 왼쪽 정렬. 뒤에 딤, 그림자 없음 | radius/r5, text-style/title/md, text-style/body/md, dimension/x11 (medium 버튼 높이), bg/layer/floating, bg/overlay/default |
+| 모달·팝업 (SEED 방식) | 폰: 화면 폭의 90%. 태블릿: 폭 480, 화면 끝과 최소 20. 안쪽 24, 설명–버튼 32. 최대 높이 화면의 80%. AlertDialog: 제목 title/sm, 제목–설명 10, 가운데 정렬. Dialog: 제목 title/md, 제목–설명 6, 왼쪽 정렬, 내용 슬롯 최소 120. 버튼 large(52), 2개면 간격 8. 뒤에 딤, 그림자 없음 | radius/r5, text-style/title/sm · title/md, text-style/body/md, dimension/x13 (large 버튼 높이) · x2_5 · x1_5, bg/layer/floating, bg/overlay/default |
 | 바텀시트 | 바깥 좌우 8, 안쪽 좌우 28, 폭 = 화면 − 16. 뒤에 딤, 그림자 없음 | dimension/x2 · x7, radius/r6, bg/layer/floating, bg/overlay/default |
 | 홈 카드 | 폭은 반씩 채우기 ((본문 폭 − 8) ÷ 2), 높이 136 | dimension/x2, radius/r5, bg/layer/default |
 | 옵션 목록 항목 | 높이 72 (74에서 4의 배수로 맞춤) | dimension/x18, radius/r3, text-style/body/lg |

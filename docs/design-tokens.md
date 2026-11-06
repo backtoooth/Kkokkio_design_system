@@ -283,8 +283,8 @@ font-weight/regular 400 · font-weight/medium 500 · font-weight/semibold 600 ·
 | --- | --- | --- | --- |
 | 제목 | | | |
 | text-style/title/lg | text-style/t9-bold | 26 / 35 Bold | 화면 안내 제목 (06, 08–12) |
-| text-style/title/md | text-style/t8-bold | 24 / 32 Bold | 온보딩 질문 제목, 바텀시트 제목, 모달·팝업 제목 (미션 성공 포함) |
-| text-style/title/sm | text-style/t7-bold | 22 / 30 Bold | 작은 제목 (쓰임은 정해지면 추가) |
+| text-style/title/md | text-style/t8-bold | 24 / 32 Bold | 온보딩 질문 제목, 바텀시트 제목, 내용 대화상자(Dialog) 제목 (미션 성공 포함) |
+| text-style/title/sm | text-style/t7-bold | 22 / 30 Bold | 확인 대화상자(AlertDialog) 제목 (권한 팝업) |
 | 버튼·라벨 (크기별) | | | |
 | text-style/label/lg | text-style/t5-bold | 18 / 24 Bold | 큰 버튼 (높이 64·52) |
 | text-style/label/md | text-style/t5-semibold | 18 / 24 Semibold | 중간 버튼 (높이 44): 요일 버튼 선택 |
@@ -378,7 +378,7 @@ dimension/x0\_5 = 2 · dimension/x1 = 4 · dimension/x1\_5 = 6 · dimension/x2 =
 | 컴포넌트 | 규칙 | 쓰는 토큰 |
 | --- | --- | --- |
 | **바텀시트** | 화면 좌우 바깥 8, 안쪽 좌우 28. 폭 = 화면 폭 − 16 (402에서 386). 뒤에 딤, 그림자 없음 | dimension/x2 · x7, radius/r6, bg/layer/floating, bg/overlay/default |
-| **모달·팝업** [SEED 방식] | 폰: 폭 = 안전 영역 폭의 **90%** (402에서 362, 양옆 20). 태블릿(md 이상): 폭 **480**, 화면 끝과 최소 20. 최대 높이 화면의 80%, 넘치면 안쪽 스크롤. 안쪽 24, 제목–설명 6, 설명–버튼 32 (16 + 16). 왼쪽 정렬. 버튼 2개 꽉 채움(높이 52, 간격 8). 뒤에 딤, 그림자 없음 | dimension/x6 · x1\_5 · x4 · x2 · x5, radius/r5, text-style/title/md, text-style/body/md, dimension/x13 (버튼 높이), bg/layer/floating, bg/overlay/default |
+| **모달·팝업** [SEED 방식] | 폰: 폭 = 안전 영역 폭의 **90%** (402에서 362, 양옆 20). 태블릿(md 이상): 폭 **480**, 화면 끝과 최소 20. 최대 높이 화면의 80%, 넘치면 안쪽 스크롤. 안쪽 24, 설명–버튼 32. **AlertDialog**(확인): 제목 title/sm, 제목–설명 10, **가운데 정렬**. **Dialog**(내용): 제목 title/md, 제목–설명 6, 왼쪽 정렬, 내용 슬롯(최소 높이 120). 버튼은 ActionButton large(높이 52), 2개면 꽉 채움·간격 8. 뒤에 딤, 그림자 없음 | dimension/x6 · x8 · x2_5 · x1_5 · x2 · x13 (버튼 높이), radius/r5 · r4 (버튼), text-style/title/sm · title/md, text-style/body/md, bg/layer/floating, bg/overlay/default |
 | **홈 카드** | 폭은 **반씩 채우기**. (본문 폭 − 간격 8) ÷ 2, 402에서 179. 높이 136 | dimension/x2, radius/r5, bg/layer/default |
 | **옵션 목록 항목** | 높이 **72** (74에서 4의 배수로 맞춤) | dimension/x18, radius/r3, text-style/body/lg |
 
