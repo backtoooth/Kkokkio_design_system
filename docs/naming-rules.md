@@ -1,0 +1,298 @@
+# 꼬끼오 토큰 이름 규칙
+
+> 이름 규칙과 사용 규칙: 토큰 이름 읽는 법, 고르는 법, 지금 있는 토큰 목록
+>
+> 기준 Figma 파일: [Kkokkio_01_Exploration](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration) · 2026-11-06 기준
+
+꼬끼오 디자인 시스템의 층 구조와 이름 짓는 법을 한 곳에 모았어요. 정리안 문서의 결정을 기준으로 했고, 값의 자세한 근거는 토큰 정리안에 있어요. 새 토큰을 만들거나 AI에게 화면을 맡길 때 이 페이지를 기준으로 보면 돼요.
+
+## 층 구조
+
+1층 **Primitive**
+
+값 목록이에요. 값에 번호만 붙이고, 어디에 쓰는지는 담지 않아요.
+
+palette/yellow/400 = #FFED76
+dimension/x4 = 16
+
+→
+
+2층 **Semantic**
+
+쓰임 이름이에요. Primitive를 가리켜요. 값을 바꿀 때는 이 층만 고쳐요.
+
+bg/brand/solid/enabled → yellow/400
+spacing/x/global-gutter → x4\_5
+
+→
+
+토큰 아님 **컴포넌트 규칙**
+
+모달 폭, 시트 여백처럼 컴포넌트 하나에만 쓰는 값이에요. 토큰을 조합해서 정해요.
+
+모달 폭 = 화면의 90%
+
+층 이름(Primitive, Semantic)은 토큰 경로에 넣지 않아요. 경로만 봐도 어느 층인지 구분되게 형식을 나눴어요.
+
+| 종류 | 층 | Primitive 형식 | Semantic 형식 | 화면에서 쓰는 것 |
+| --- | --- | --- | --- | --- |
+| **색** | 2층 | palette/{계열}/{단계} | {속성}/{역할}/{변형}/{상태} | **Semantic만** |
+| **그라디언트** | 1층 | 팔레트 색을 씀 | gradient/{쓰임}/{변형} | Semantic |
+| **글자 스타일** | 2층 | text-style/{t단계}-{굵기} | text-style/{역할}/{변형} | Semantic 우선, 없으면 Primitive |
+| **글자 크기·행간·굵기** | 재료 | font-size/{t} · line-height/{t} · font-weight/{굵기} | — | 직접 쓰지 않고 글자 스타일로 묶어 씀 |
+| **간격** | 2층 | dimension/{x단계} | spacing/{x\|y}/{관계} | Semantic 우선, 없으면 Primitive |
+| **Radius** | 1층 | radius/{r1–r6 · full} | 없음 (SEED와 같음) | Primitive |
+| **그림자** | 1층 | shadow/{s1–s3} | 없음 (SEED와 같음) | Primitive |
+
+## 공통 표기
+
+### 글자
+
+- 영문 소문자만 써요.
+- 단어 사이는 하이픈: `global-gutter`, `on-brand`
+- 칸 사이는 슬래시 `/`예요. Figma 변수 그룹과 그대로 맞아요.
+
+### 숫자
+
+- 색 단계는 00·100–900, 작을수록 밝아요.
+- 투명도는 `a` + 퍼센트: `a60` = α0.6
+- 간격 단계는 4px 배수: `x4` = 16. 반 단계는 `_5`: `x4_5` = 18
+
+### 이름에 넣지 않는 것
+
+- 층 이름: primitive/, semantic/
+- 화면 이름: home-, onboarding-
+- Semantic 색·간격의 컴포넌트 이름: bg/button/…, spacing/modal-…
+- 값 자체: gray-6B6B6B
+
+## 색
+
+### Primitive · 팔레트
+
+palette/{계열}/{단계}
+
+- **계열 (adaptive):** `gray` · `yellow` · `red` · `orange` · `green` · `sky` · `cream`. 나중에 다크 모드를 넣으면 값이 바뀌는 색이에요.
+- **계열 (고정):** `static-white` · `static-black` · `static-dim`. 테마와 상관없이 항상 같은 색이에요. 단계 자리에 `default` 또는 투명도(`a60`)를 써요.
+- 예: `palette/gray/700`, `palette/yellow/100`, `palette/static-white/a80`
+
+### Semantic · 네 칸
+
+{속성}/{역할}/{변형}/{상태}
+
+예: `bg/brand/solid/pressed` → 배경 · 브랜드 · 진한 면 · 눌렸을 때 = 노란 버튼을 누른 순간의 배경
+
+① 속성 무엇을 칠하나
+
+- **fg** 글자·아이콘
+- **bg** 배경
+- **stroke** 테두리
+
+② 역할 무슨 뜻인가
+
+- **layer** 밑에 깔리는 면
+- **neutral** 일반 요소
+- **brand** 브랜드·주요 행동
+- **on-brand** 브랜드 면 위 글자
+- **critical** 오류
+- **warning** 주의
+- **positive** 성공
+- **informative** 안내
+- **overlay** 딤
+- **static-white** 항상 흰색 (사진·색 배경 위 글자, 반투명 흰 면)
+
+③ 변형 얼마나 진한가
+
+- 글자: **default** → **muted** → **subtle**
+- 채움: **solid** 진한 면 · **weak** 옅은 면
+- layer: **basement** 바닥 · **default** 기본 · **floating** 떠 있는 면
+- **default**는 어느 역할에서든 "따로 정하지 않으면 쓰는 기본값"이에요 (SEED와 같음)
+
+④ 상태 언제인가 (항상 채움)
+
+- **enabled** 기본
+- **pressed** 눌림
+- **selected** 선택
+- **disabled** 비활성
+
+### bg를 고르는 순서
+
+1. **이 위에 다른 요소를 올리나?** 예 → `bg/layer/…` (화면 배경 basement, 기본 판 default, 시트·모달 floating, 반투명 탭 바 glass)
+2. **아니면 요소를 칠하는 것** → 뜻에 맞는 역할을 골라요. 주요 행동은 `brand`, 일반 요소는 `neutral`, 상태 알림은 `critical` 등이에요.
+3. **진하기를 골라요** → 진한 면 `solid`, 옅은 면 `weak`
+4. **상태를 붙여요** → 평소 `enabled`, 누를 때 `pressed` …
+
+예: 회색 버튼 = `bg/neutral/weak/enabled`, 그 위 글자 = `fg/neutral/muted/enabled`
+
+| 지금 있는 색 Semantic | Light | Dark | 쓰는 곳 |
+| --- | --- | --- | --- |
+| fg · 글자와 아이콘 | | | |
+| fg/neutral/default/enabled | gray/900 | gray/00 | 제목, 본문, 설명 |
+| fg/neutral/muted/enabled | gray/700 | gray/100 | 회색 버튼 글자 |
+| fg/neutral/subtle/enabled | gray/700 | gray/500 | 보조 글자, 비선택 글자 |
+| fg/neutral/default/disabled | gray/600 | gray/700 | 비활성 글자 |
+| fg/brand/default/selected | yellow/900 | yellow/400 | 선택된 옵션·요일·칩 글자 |
+| fg/on-brand/solid/enabled | yellow/900 | yellow/900 | 노란 버튼 라벨 |
+| fg/static-white/default/enabled | static-white/default | static-white/default | 사진 위 글자 |
+| fg/critical/default/enabled | red/700 | red/300 | 오류 안내 |
+| fg/warning/default/enabled | orange/700 | orange/300 | 주의 안내 |
+| fg/positive/default/enabled | green/700 | green/300 | 성공 안내 |
+| fg/informative/default/enabled | sky/700 | sky/400 | 정보 안내 |
+| bg · 면 (layer) | | | |
+| bg/layer/basement/enabled | gray/100 | gray/900 | 화면 배경 |
+| bg/layer/default/enabled | gray/00 | gray/850 | 옵션 항목, 요일 버튼, 칩, 홈 카드 |
+| bg/layer/default/pressed | gray/300 | gray/800 | 흰 표면 눌림 |
+| bg/layer/floating/enabled | gray/00 | gray/800 | 바텀시트, 모달 |
+| bg/layer/glass/enabled | static-white/a60 | gray-alpha/800-a80 | 하단 탭 바 (반투명) |
+| bg · 채움 | | | |
+| bg/neutral/weak/enabled | gray/200 | gray/700 | 회색 버튼, 홈 빈 카드, 정지 버튼 |
+| bg/neutral/weak/pressed | gray/300 | gray/650 | 회색 버튼 눌림 |
+| bg/neutral/weak/selected | gray/200 | gray/700 | 하단 탭 선택 표시 |
+| bg/neutral/weak/disabled | gray/200 | gray/700 | 비활성 버튼 |
+| bg/brand/solid/enabled | yellow/400 | yellow/400 | 주요 버튼 |
+| bg/brand/solid/pressed | yellow/500 | yellow/500 | 노란 버튼 눌림 |
+| bg/brand/solid/selected | yellow/400 | yellow/400 | 칩 선택, 토글 켜짐 |
+| bg/brand/weak/selected | yellow/100 | yellow/900 | 요일 버튼·옵션 항목 선택 |
+| bg/static-white/solid/enabled | static-white/a80 | static-white/a80 | 잠금화면 슬라이더·캡슐 |
+| bg/static-white/weak/enabled | static-white/a60 | static-white/a60 | 하늘색 화면 빈 카드, 빈 카드 "+" 원 |
+| bg/overlay/default/enabled | static-dim/a65 | static-dim/a65 | 모달·바텀시트 뒤 딤 |
+| stroke · 테두리 | | | |
+| stroke/brand/weak/selected | yellow/400 | yellow/400 | 선택 테두리, 카메라 프리뷰 |
+| stroke/brand/solid/enabled | yellow/500 | yellow/500 | 홈 본인 카드 강조 |
+| stroke/critical/default/enabled | red/700 | red/300 | 입력창 오류 테두리 (자리만) |
+
+## 그라디언트
+
+gradient/{쓰임}/{변형}
+
+- **쓰임:** `screen` 화면 배경 · `photo` 사진 위
+- **변형:** 색 이름이나 방향. `yellow`, `sky`, `sky-cream`, `red-cream`, `bottom-fade`
+- 정지점은 팔레트 색을 가리키고, 각도는 값에 함께 적어요. 지금은 모두 180°예요.
+
+gradient/screen/yellow · gradient/screen/sky · gradient/screen/sky-cream · gradient/screen/red-cream · gradient/photo/bottom-fade
+
+## 글자
+
+### 재료 · 크기와 행간과 굵기
+
+font-size/t{1–14} · line-height/t{1–14} · font-weight/{굵기}
+
+- 크기와 행간은 **같은 단계끼리 짝**이에요: `font-size/t5` 18 ↔ `line-height/t5` 24
+- 굵기는 4가지예요: `regular` 400 · `medium` 500 · `semibold` 600 · `bold` 700
+
+t1 11/15 · t2 12/16 · t3 14/19 · t4 16/22 · t5 18/24 · t6 20/27 · t7 22/30 · t8 24/32 · t9 26/35 · t10 28/38 · t11 30/40 · t12 36/47 · t13 42/54 · t14 48/60
+
+### Primitive 글자 스타일
+
+text-style/{t단계}-{굵기}
+
+크기·행간·굵기를 묶은 것이에요. 예: `text-style/t5-bold` = 18 / 24 / Bold. 한 화면에서만 쓰는 글자는 이걸 바로 써요.
+
+### Semantic 글자 스타일
+
+text-style/{역할}/{변형}
+
+- **역할:** `title` 제목 · `label` 버튼·라벨 · `body` 본문 · `caption` 작은 글자
+- **변형:** 모두 크기 이름이에요. `lg` · `md` · `sm` (라벨만 `xs`까지). 같은 역할 안에서 lg가 가장 커요. 쓰임이 바뀌어도 이름은 그대로예요.
+- **버튼 라벨은 크기만 정해요.** 색은 버튼 종류가 정해요. 그래서 버튼 컴포넌트가 늘어도 라벨 스타일은 그대로예요.
+
+| 지금 있는 글자 Semantic | Primitive | 쓰는 곳 |
+| --- | --- | --- |
+| 제목 | | |
+| text-style/title/lg | t9-bold · 26/35 | 화면 안내 제목 |
+| text-style/title/md | t8-bold · 24/32 | 질문 제목, 시트·모달 제목 |
+| 라벨 (크기별) | | |
+| text-style/label/lg | t5-bold · 18/24 | 큰 버튼 (64·52) |
+| text-style/label/md | t5-semibold · 18/24 | 중간 버튼 (44) |
+| text-style/label/sm | t3-semibold · 14/19 | 칩, 카드 이름 |
+| text-style/label/xs | t1-semibold · 11/15 | 하단 탭 라벨 선택 |
+| 본문 · 작은 글자 | | |
+| text-style/body/lg | t6-regular · 20/27 | 옵션 리스트 항목 |
+| text-style/body/md | t5-regular · 18/24 | 모달 설명, 요일 비선택 |
+| text-style/body/sm | t4-regular · 16/22 | 질문·시트 설명 |
+| text-style/caption/md | t3-regular · 14/19 | 카드 시각, 카메라 안내 |
+| text-style/caption/sm | t2-regular · 12/16 | 홈 요일 |
+
+### 글자 스타일 고르는 법
+
+**한 줄 기준:** 이름 붙일 수 있는 역할이면 Semantic, 이 화면에만 있는 글자면 Primitive.
+
+1. **이 글자가 하는 일을 한 단어로 말할 수 있나?**
+   - 화면·시트·모달 맨 위 제목 → `title` (화면 안내 lg, 질문·시트·모달 md)
+   - 누르는 것 안의 글자(버튼·칩·탭) → `label` (누르는 것의 크기로: 큰 버튼 64·52 lg, 중간 버튼 44 md, 칩·카드 이름 sm, 탭 xs)
+   - 읽는 설명·항목 → `body` (옵션 항목 lg, 모달 설명·요일 비선택 md, 질문·시트 설명 sm)
+   - 작은 보조 정보 → `caption` (카드 시각·카메라 안내 md, 홈 요일 sm)말할 수 있으면 Semantic을 써요.
+2. **이 역할의 크기를 바꾸면 다른 화면의 같은 글자도 같이 바뀌어야 하나?** 예 → Semantic. 아니요(홈 알람 시각 "7:00"처럼 한 곳에만 있음) → Primitive (`t12-bold`).
+3. **Semantic과 크기는 같고 굵기만 다른가?** 선택 상태처럼 굵기만 바뀌면 같은 크기의 Primitive를 써요. 예: 옵션 항목 평소 `body/lg`, 선택 시 `t6-semibold`.
+
+애매하면 억지로 비슷한 Semantic을 고르지 말고 Primitive를 쓰고 표시해 두세요. 같은 글자가 두 화면 이상에서 반복되면 그때 Semantic으로 올려요. 글자에 변수를 직접 연결하지 않고, 항상 스타일을 붙여요.
+
+## 간격
+
+### Primitive · dimension
+
+dimension/x{배수}
+
+`x1` = 4px. 반 단계는 `_5`예요. 간격과 크기가 같은 단계를 같이 써요.
+
+x0\_5 2 · x1 4 · x1\_5 6 · x2 8 · x2\_5 10 · x3 12 · x3\_5 14 · x4 16 · x4\_5 18 · x5 20 · x6 24 · x7 28 · x8 32 · x9 36 · x12 48 · x13 52 · x16 64 · x18 72
+
+### Semantic · 간격
+
+spacing/{x|y}/{관계}
+
+- `x`는 가로, `y`는 세로예요.
+- **관계**는 "무엇과 무엇 사이"로 지어요: `global-gutter`(화면 끝–내용), `between-list`(목록 항목 사이), `title-to-content`(제목 영역–본문)
+- 여러 화면에서 반복되는 관계에만 만들어요. 나머지는 `dimension`을 바로 써요.
+- Figma에서는 모드가 하나인 `Spacing` 컬렉션에 있어요. 색처럼 Light/Dark로 나누지 않아요.
+
+| 지금 있는 간격 Semantic | 값 | 쓰는 곳 |
+| --- | --- | --- |
+| spacing/x/global-gutter | x4\_5 · 18 | 화면 좌우 여백 |
+| spacing/x/between-chips | x3\_5 · 14 | 칩 사이 |
+| spacing/y/between-list | x4 · 16 | 목록 항목 사이, 시트 내용–버튼 |
+| spacing/y/title-to-content | x12 · 48 | 화면 제목 영역–본문 |
+
+크기 Semantic은 두지 않아요. SEED처럼 버튼 높이 같은 크기는 컴포넌트를 만들 때 컴포넌트 안에서 `dimension`을 가리켜 정해요.
+
+## Radius · 그림자
+
+radius/{r1–r6 · full} · shadow/{s1–s3}
+
+SEED처럼 한 층만 있어요. 숫자가 클수록 둥글고, 그림자는 숫자가 클수록 높이 떠 있어요. 층의 높낮이는 그림자보다 `bg/layer/*`와 `bg/overlay`로 먼저 나타내요.
+
+| 이름 | 값 | 쓰는 곳 |
+| --- | --- | --- |
+| Radius | | |
+| radius/r1 | 6 | 작은 표시 |
+| radius/r2 | 10 | 요일 버튼 |
+| radius/r3 | 14 | 옵션 항목, 입력창 |
+| radius/r4 | 16 | 버튼 |
+| radius/r5 | 20 | 카드, 모달·팝업 |
+| radius/r6 | 28 | 바텀시트 |
+| radius/full | 9999 | 칩, 탭 바, 토글, 원형 |
+| 그림자 | | |
+| shadow/s1 | 0 1 4 0 · black α0.13 | 떠 있는 버튼 |
+| shadow/s2 | 0 4 10 3 · black α0.05 | 하단 탭 바 |
+| shadow/s3 | 0 4 16 0 · black α0.13 | 예비 |
+
+## 컴포넌트 규칙 (토큰 아님)
+
+한 컴포넌트에만 쓰는 값은 토큰으로 만들지 않고, 컴포넌트 규칙으로 적어요. 규칙은 토큰을 조합해서 써요.
+
+| 컴포넌트 | 규칙 | 쓰는 토큰 |
+| --- | --- | --- |
+| 모달·팝업 (SEED 방식) | 폰: 화면 폭의 90%. 태블릿: 폭 480, 화면 끝과 최소 20. 안쪽 24, 제목–설명 6, 설명–버튼 32. 최대 높이 화면의 80%. 왼쪽 정렬. 뒤에 딤, 그림자 없음 | radius/r5, text-style/title/md, text-style/body/md, dimension/x13 (버튼 높이), bg/layer/floating, bg/overlay/default |
+| 바텀시트 | 바깥 좌우 8, 안쪽 좌우 28, 폭 = 화면 − 16. 뒤에 딤, 그림자 없음 | dimension/x2 · x7, radius/r6, bg/layer/floating, bg/overlay/default |
+| 홈 카드 | 폭은 반씩 채우기 ((본문 폭 − 8) ÷ 2), 높이 136 | dimension/x2, radius/r5, bg/layer/default |
+| 옵션 목록 항목 | 높이 72 (74에서 4의 배수로 맞춤) | dimension/x18, radius/r3, text-style/body/lg |
+
+## 새 토큰을 만들 때
+
+1. **이미 있는 토큰으로 되나요?** 값이 같거나 비슷하면 새로 만들지 않아요.
+2. **여러 화면에서 반복되나요?** 한 곳뿐이면 Semantic 대신 Primitive를 바로 쓰거나 컴포넌트 규칙으로 적어요. 색은 예외라 항상 Semantic을 만들어요.
+3. **값부터 Primitive에 있나요?** 없으면 팔레트나 단계에 먼저 추가해요. 빈 단계가 있으면 그 자리를 써요.
+4. **이름 형식을 지켰나요?** 위 형식표대로, 영문 소문자·하이픈·슬래시를 써요. 화면·컴포넌트 이름은 넣지 않아요.
+5. **글자색이면 대비를 확인했나요?** 배경과 4.5:1 이상이어야 해요. 비활성 글자도 포함이에요.
+6. **테마와 상관없이 고정돼야 하나요?** 사진 위 글자, 딤 같은 색이면 `static-` 팔레트를 가리켜요.
+
+기준: 꼬끼오 토큰 정리안 (SEED Design System 구조 참고). Figma 변수 컬렉션: Primitive(색, 숨김) · Semantic(색, Light·Dark) · Spacing · Dimension · Radius · Typography. 색 말고는 모두 모드가 하나예요.
