@@ -227,6 +227,7 @@ Type 문제는 아니지만 이름 규칙에서 벗어난 것이 하나 있어�
 | 글자 · Semantic 11개 | | | |
 | text-style/title/lg | 26 / 35 · Bold | font-size/t9 · line-height/t9 · font-weight/bold · font-family/primary | 4개 모두 연결 |
 | text-style/title/md | 24 / 32 · Bold | font-size/t8 · line-height/t8 · font-weight/bold · font-family/primary | 4개 모두 연결 |
+| text-style/title/sm | 22 / 30 · Bold | font-size/t7 · line-height/t7 · font-weight/bold · font-family/primary | 4개 모두 연결 |
 | text-style/label/lg | 18 / 24 · Bold | font-size/t5 · line-height/t5 · font-weight/bold · font-family/primary | 4개 모두 연결 |
 | text-style/label/md | 18 / 24 · SemiBold | font-size/t5 · line-height/t5 · font-weight/semibold · font-family/primary | 4개 모두 연결 |
 | text-style/label/sm | 14 / 19 · SemiBold | font-size/t3 · line-height/t3 · font-weight/semibold · font-family/primary | 4개 모두 연결 |

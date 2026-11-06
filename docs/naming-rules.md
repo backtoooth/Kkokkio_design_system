@@ -200,6 +200,7 @@ text-style/{역할}/{변형}
 | 제목 | | |
 | text-style/title/lg | t9-bold · 26/35 | 화면 안내 제목 |
 | text-style/title/md | t8-bold · 24/32 | 질문 제목, 시트·모달 제목 |
+| text-style/title/sm | t7-bold · 22/30 | 작은 제목 |
 | 라벨 (크기별) | | |
 | text-style/label/lg | t5-bold · 18/24 | 큰 버튼 (64·52) |
 | text-style/label/md | t5-semibold · 18/24 | 중간 버튼 (44) |

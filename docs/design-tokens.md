@@ -284,6 +284,7 @@ font-weight/regular 400 · font-weight/medium 500 · font-weight/semibold 600 ·
 | 제목 | | | |
 | text-style/title/lg | text-style/t9-bold | 26 / 35 Bold | 화면 안내 제목 (06, 08–12) |
 | text-style/title/md | text-style/t8-bold | 24 / 32 Bold | 온보딩 질문 제목, 바텀시트 제목, 모달·팝업 제목 (미션 성공 포함) |
+| text-style/title/sm | text-style/t7-bold | 22 / 30 Bold | 작은 제목 (쓰임은 정해지면 추가) |
 | 버튼·라벨 (크기별) | | | |
 | text-style/label/lg | text-style/t5-bold | 18 / 24 Bold | 큰 버튼 (높이 64·52) |
 | text-style/label/md | text-style/t5-semibold | 18 / 24 Semibold | 중간 버튼 (높이 44): 요일 버튼 선택 |
