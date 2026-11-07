@@ -284,7 +284,7 @@ SEED처럼 한 층만 있어요. 숫자가 클수록 둥글고, 그림자는 숫
 | --- | --- | --- |
 | 모달·팝업 (SEED 방식) | 폰: 화면 폭의 90%. 태블릿: 폭 480, 화면 끝과 최소 20. 안쪽 24, 설명–버튼 32. 최대 높이 화면의 80%. AlertDialog: 제목 title/sm, 제목–설명 10, 가운데 정렬. Dialog: 제목 title/md, 제목–설명 6, 왼쪽 정렬, 내용 슬롯 최소 120. 버튼 large(52), 2개면 간격 8. 뒤에 딤, 그림자 없음 | radius/r5, text-style/title/sm · title/md, text-style/body/md, dimension/x13 (large 버튼 높이) · x2_5 · x1_5, bg/layer/floating, bg/overlay/default |
 | 바텀시트 | 바깥 좌우 8, 안쪽 좌우 28, 폭 = 화면 − 16. 뒤에 딤, 그림자 없음 | dimension/x2 · x7, radius/r6, bg/layer/floating, bg/overlay/default |
-| 홈 카드 | 폭은 반씩 채우기 ((본문 폭 − 8) ÷ 2), 높이 136 | dimension/x2, radius/r5, bg/layer/default |
+| 홈 카드 (멤버 그리드) | 인원별 배치 확정: 2명 1열×2 (366×285) · 3명 1열×3 (366×187.3) · 4명 1열×4 (366×138.5) · 5·6명 2열×3 (179×138.5) · 7·8명 2열×4 (179×138.5). 한 화면 안의 카드는 모두 같은 크기. 화면 높이 874 고정, 한 화면에 모든 카드가 보여야 함. 2~4명·7~8명은 마지막 줄 아래 ~ 하단 탭 위 8, 5·6명은 7·8명과 같은 카드라 아래가 남음(그리드는 헤더 바로 아래). 홀수면 마지막 카드는 왼쪽 칸. 사진은 세로로 찍고 카드에는 꽉 채워 잘라 보여줌 | dimension/x2 (카드 사이·줄 사이), spacing/x/global-gutter (좌우), radius/r5 |
 | 옵션 목록 항목 | 높이 72 (74에서 4의 배수로 맞춤) | dimension/x18, radius/r3, text-style/body/lg |
 | ActionButton 높이 | xsmall 32 · small 36 · medium 44 · large 52 | dimension/x8 · x9 · x11 · x13 |
 | Chip 높이 | small 32 · medium 36 · large 40. 칩은 medium 버튼(44)보다 작게 써요 | dimension/x8 · x9 · x10 |
