@@ -117,6 +117,7 @@ SEED도 같은 방식이에요. **역할 칸이 `layer`면 면, 그 외는 채�
 | palette/gray/00 | #FFFFFF | 흰 표면 (다크 모드에서 바뀌는 흰색) |
 | palette/gray/100 | #F5F5F5 | 화면 배경 |
 | palette/gray/200 | #F1F1F1 | 회색 버튼, 탭 선택 표시, 홈 빈 카드, 비활성 배경 |
+| palette/gray/250 [새로] | #ECECEC | 회색 버튼·비활성 배경 (bg/neutral/weak, 200과 300 사이) |
 | palette/gray/300 [새로] | #E8E8E8 | 회색 버튼 눌림 |
 | palette/gray/400 | #DDDDDD | 구분선 (예비) |
 | palette/gray/500 | #C4C4C4 | 글자가 아닌 요소 (촬영 후 셔터) |
@@ -198,10 +199,10 @@ SEED도 같은 방식이에요. **역할 칸이 `layer`면 면, 그 외는 채�
 | bg/layer/floating/enabled | gray/00 | gray/800 | 바텀시트, 권한 팝업, 미션 성공 모달 |
 | bg/layer/glass/enabled [새로] | static-white/a60 | gray-alpha/800-a80 | 하단 탭 바 (반투명, 다크에서 어두운 유리로 바뀜) |
 | bg · 채움 | | | |
-| bg/neutral/weak/enabled [새로] | gray/300 | gray/700 | 회색 버튼, 홈 빈 카드, 잠금화면 정지 버튼 |
-| bg/neutral/weak/pressed [새로] | gray/400 | gray/650 | 회색 버튼 눌림 |
-| bg/neutral/weak/selected [새로] | gray/300 | gray/700 | 하단 탭 선택 표시 |
-| bg/neutral/weak/disabled [새로] [기억] | gray/300 | gray/700 | 비활성 버튼 |
+| bg/neutral/weak/enabled [새로] | gray/250 | gray/700 | 회색 버튼, 홈 빈 카드, 잠금화면 정지 버튼 |
+| bg/neutral/weak/pressed [새로] | gray/300 | gray/650 | 회색 버튼 눌림 |
+| bg/neutral/weak/selected [새로] | gray/250 | gray/700 | 하단 탭 선택 표시 |
+| bg/neutral/weak/disabled [새로] [기억] | gray/250 | gray/700 | 비활성 버튼 |
 | bg/brand/solid/enabled | yellow/400 | yellow/400 | 주요 버튼, 허용 버튼, 카메라 업로드 |
 | bg/brand/solid/pressed | yellow/500 | yellow/500 | 노란 버튼 눌림 |
 | bg/brand/solid/selected | yellow/400 | yellow/400 | "평일" 칩 선택, 토글 켜짐 |

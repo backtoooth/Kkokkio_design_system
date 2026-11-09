@@ -148,10 +148,10 @@ palette/{계열}/{단계}
 | bg/layer/floating/enabled | gray/00 | gray/800 | 바텀시트, 모달 |
 | bg/layer/glass/enabled | static-white/a60 | gray-alpha/800-a80 | 하단 탭 바 (반투명) |
 | bg · 채움 | | | |
-| bg/neutral/weak/enabled | gray/300 | gray/700 | 회색 버튼, 홈 빈 카드, 정지 버튼 |
-| bg/neutral/weak/pressed | gray/400 | gray/650 | 회색 버튼 눌림 |
-| bg/neutral/weak/selected | gray/300 | gray/700 | 하단 탭 선택 표시 |
-| bg/neutral/weak/disabled | gray/300 | gray/700 | 비활성 버튼 |
+| bg/neutral/weak/enabled | gray/250 | gray/700 | 회색 버튼, 홈 빈 카드, 정지 버튼 |
+| bg/neutral/weak/pressed | gray/300 | gray/650 | 회색 버튼 눌림 |
+| bg/neutral/weak/selected | gray/250 | gray/700 | 하단 탭 선택 표시 |
+| bg/neutral/weak/disabled | gray/250 | gray/700 | 비활성 버튼 |
 | bg/brand/solid/enabled | yellow/400 | yellow/400 | 주요 버튼 |
 | bg/brand/solid/pressed | yellow/500 | yellow/500 | 노란 버튼 눌림 |
 | bg/brand/solid/selected | yellow/400 | yellow/400 | 칩 선택, 토글 켜짐 |
