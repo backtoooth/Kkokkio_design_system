@@ -269,7 +269,7 @@ spacing/{x|y}/{관계}
 | spacing/x/global-gutter | x4\_5 · 18 | 화면 좌우 여백 |
 | spacing/x/between-chips | x3\_5 · 14 | 칩 사이 |
 | spacing/y/between-list | x4 · 16 | 목록 항목 사이, 시트 내용–버튼 |
-| spacing/y/title-to-content | x12 · 48 | 화면 제목 영역–본문 |
+| spacing/y/title-to-content | x14\_5 · 58 | 화면 제목 영역–본문 |
 
 크기 Semantic은 두지 않아요. SEED처럼 버튼 높이 같은 크기는 컴포넌트를 만들 때 컴포넌트 안에서 `dimension`을 가리켜 정해요.
 

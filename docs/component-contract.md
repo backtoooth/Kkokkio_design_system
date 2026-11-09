@@ -137,7 +137,7 @@ Primitive 팔레트(52개)는 [design-tokens.md › 색 · Primitive](design-tok
 | spacing/x/global-gutter | x4_5 = 18 | 화면 좌우 여백 |
 | spacing/x/between-chips | x3_5 = 14 | 칩 사이 |
 | spacing/y/between-list | x4 = 16 | 목록 항목 사이, 시트 내용–버튼 |
-| spacing/y/title-to-content | x12 = 48 | 화면 제목 영역–본문 |
+| spacing/y/title-to-content | x14_5 = 58 | 화면 제목 영역–본문 |
 | radius/r1 · r2 · r3 · r4 · r5 · r6 · full | 6 · 10 · 14 · 16 · 20 · 28 · 9999 | 모서리 |
 
 ### 2.4 글자 · 그림자 · 그라디언트
@@ -362,7 +362,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | Show Helper | Boolean | **false** (error일 때 켜고 이유를 적어요) |
 | Show Count | Boolean | **true** |
 
-- 글자가 340을 넘으면 줄바꿈돼요. 위 ScreenTitle과 간격은 `spacing/y/title-to-content`(48).
+- 글자가 340을 넘으면 줄바꿈돼요. 위 ScreenTitle과 간격은 `spacing/y/title-to-content`(58).
 - **반례:** 다른 화면의 입력에 씀(→ TextField) · 오류를 Callout이나 Toast로 알림.
 
 

@@ -364,7 +364,7 @@ dimension/x0\_5 = 2 · dimension/x1 = 4 · dimension/x1\_5 = 6 · dimension/x2 =
 | spacing/x/between-chips | x3\_5 · 14 | 칩 사이 | 02 화면 한 곳 (빼기 후보였지만 유지) |
 | 세로 (spacing/y) | | | |
 | spacing/y/between-list | x4 · 16 | 목록 항목 사이, 시트 내용–버튼 | between-items에서 이름 변경 |
-| spacing/y/title-to-content | x12 · 48 | 화면 제목 영역–본문 | 온보딩 3화면 |
+| spacing/y/title-to-content | x14\_5 · 58 | 화면 제목 영역–본문 | 온보딩 3화면 |
 
 크기 Semantic(`size/*`)은 기초 토큰에서 뺐어요. SEED처럼 버튼 높이 같은 크기는 나중에 컴포넌트를 만들 때 컴포넌트 안에서 정해요.
 
