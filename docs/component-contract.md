@@ -207,7 +207,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | --- | --- |
 | 01 Actions · 버튼 | ActionButton, BottomActionBar |
 | 02 Selection · 고르기 | Checkbox, Radio, Switch, Chip, WeekdayToggle, SelectBox |
-| 03 Input · 입력 | TextField, QuantityPicker, Slider |
+| 03 Input · 입력 | TextField, RoomNameField, QuantityPicker, Slider |
 | 04 Navigation · 이동 | StepIndicator, TopNavigation, BottomNavigationItem, BottomNavigation |
 | 05 Layout · 목록·구분 | Divider, ListHeader, ListRow |
 | 06 Presentation · 떠 있는 판 | Grabber, BottomSheet, AlertDialog, Dialog |
@@ -350,7 +350,22 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 - **정상:** 닉네임 2자 미만 → State=error, Helper "2자 이상 입력해주세요".
 - **반례:** 오류를 Callout으로 따로 표시 · 회색 판 입력칸을 직접 그림 · 테두리 색을 바꿔 error 흉내.
 
-#### QuantityPicker
+#### RoomNameField
+
+**언제 쓰나:** 방 만들기의 방 이름 입력 화면에서만 써요(전용). 테두리 없이 가운데 큰 글자(`t13-medium` 42)로 입력하고 아래에 글자 수를 보여줘요. 다른 입력은 TextField를 써요.
+
+| 속성 | 종류 | 값 |
+| --- | --- | --- |
+| Filled | Variant | **false** (Placeholder, `fg/neutral/muted`) · true (Value, `fg/neutral/default`) |
+| State | Variant | **enabled** · focused (글자 끝 커서 2×44, `fg/brand/default`) · error (도움말·글자 수 `fg/critical`) · disabled |
+| Value · Placeholder · Helper · Count | Text | 방 이름 최대 10자, Count "4/10" |
+| Show Helper | Boolean | **false** (error일 때 켜고 이유를 적어요) |
+| Show Count | Boolean | **true** |
+
+- 글자가 340을 넘으면 줄바꿈돼요. 위 ScreenTitle과 간격은 `spacing/y/title-to-content`(48).
+- **반례:** 다른 화면의 입력에 씀(→ TextField) · 오류를 Callout이나 Toast로 알림.
+
+
 
 **언제 쓰나:** 숫자를 한 단계씩 늘리고 줄일 때(인원 2~8명). 값 글자 `t13-bold`.
 
