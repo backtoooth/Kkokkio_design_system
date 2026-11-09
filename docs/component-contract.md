@@ -239,6 +239,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 
 - 폭: large 366 · medium 314 고정 → 화면에서 FILL. small·xsmall은 글자 길이만큼.
 - 라벨: large `label/lg`, 나머지 `t3-bold`. ghost는 한 단계 가볍게(`label/md` · `label/sm`).
+- 아이콘: 선 굵기 2. ghost는 아이콘도 글자와 같은 색(`fg/neutral/subtle`, 비활성은 `fg/neutral/default/disabled`).
 - **확인:** 한 화면에 brandSolid는 하나. iconOnly에는 무슨 일을 하는지 이름이 있음(6.1). 작은 버튼의 눌리는 영역 44.
 - **정상:** 하단 "다음" = BottomActionBar 안의 brandSolid large. 보조 "요일 반복 건너뛰기" = ghost small.
 - **반례:** 글자 버튼을 텍스트 레이어로 흉내 냄 · 버튼 높이를 54로 늘림 · 한 화면에 노란 버튼 2개 · 로딩을 Loader 인스턴스를 버튼 위에 얹어 표현.
@@ -520,10 +521,12 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | 컴포넌트 | 언제 쓰나 | 속성 · 값 |
 | --- | --- | --- |
 | Loader | 끝을 모르는 짧은 기다림 | Size **small** 16 · medium 24 · large 40 / Tone **neutral** · brand · onSolid (노란 버튼 위) |
-| ProgressBar | 진행 정도·남은 시간 | Size **thin** 4 · regular 6 / Tone **brand** · neutral / Align **start** · center / Show Timer **false** / Show Message **true** / Time · Message |
+| ProgressBar | 진행 정도·남은 시간 | Orientation **horizontal** · vertical / Size **thin** 4 · regular 6 · thick 8 (세로형 전용) / Tone **brand** · neutral · critical (남은 시간 3분 이하) / Align **start** · center · end (세로형 전용) / Show Timer **false** / Show Message **true** (가로형만) / Time · Message |
 | Skeleton | 내용 자리를 미리 보여줄 때 | Shape **rect** · circle · text |
 
 - Figma에는 멈춘 모양만 있어요. 회전이나 막대가 줄어드는 움직임은 그리지 않아요.
+- **세로형 ProgressBar:** 카메라 미리보기 오른쪽에 세로로 놓아요(Orientation=vertical, Size=thick 두께 8, Align=end). 높이는 미리보기 높이에 맞춰 FILL. 막대는 아래에서부터 남은 만큼 채워져요. Show Timer를 켜면 시간 배지(`title/lg`, 세로로 회전, 알약 모양)가 막대 아래쪽 옆에 붙어요.
+- **카메라 인증 시간:** 10분이에요. 촬영 화면에서 업로드 확인 화면까지 같은 10분이 계속 흘러요(업로드 확인 화면은 가로형 ProgressBar). 남은 시간이 **3분 이하**가 되면 Tone=critical로 바꿔요: 막대와 시간 배지 배경이 빨강(`bg/critical/solid`), 배지 글자는 `fg/on-critical`, 가로형 시간 글자는 `fg/critical`.
 - **반례:** 버튼 로딩에 Loader를 따로 얹음(→ ActionButton State=loading) · 반짝이는 Skeleton 추가.
 
 ---
@@ -567,8 +570,8 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 
 | 컴포넌트 | 속성 · 값 |
 | --- | --- |
-| CameraShutter (72) | State **enabled** · pressed · captured (찍은 뒤 회색) · disabled |
-| CameraIconButton (원 48 + 라벨) | Tone **neutral** · brand (올리기) / State **enabled** · pressed · disabled / Label · Show Label (**true**) · Icon |
+| CameraShutter (88) | State **enabled** · pressed · captured (찍은 뒤 회색) · disabled |
+| CameraIconButton (원 48 + 라벨) | Tone **neutral** · brand (올리기) / State **enabled** · pressed · disabled / Label · Show Label (**true**) · Icon (선 굵기 2) |
 | PhotoFrame (366×458, 4:5, r6) | State **preview** · captured (노란 테두리 4) / Photo Slot |
 
 - **반례:** 카메라 화면을 고정 검정 토큰으로 만듦(카메라 화면은 밝은 화면이라 일반 테마 토큰을 써요) · 셔터를 ActionButton으로 대체.
@@ -609,6 +612,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | 홈 그리드 | 2명 1열×2 (366×285) · 3명 1열×3 (366×187.3) · 4명 1열×4 (366×138.5) · 5·6명 2열×3 · 7·8명 2열×4 (179×138.5). 5명 이상이면 MemberCard compact. 한 화면의 카드는 모두 같은 크기, 화면 높이 874 고정, 스크롤 없음, 홀수면 마지막 카드는 왼쪽 칸 | 3장 10 |
 | 눌리는 영역 | 모든 누를 수 있는 요소는 최소 44×44. 보이는 크기가 작으면 영역만 넓혀요 | 6.1 |
 | 카메라 화면 | 밝은 화면이라 일반 테마 토큰을 써요(어두운 고정 색 아님) | 3장 10 |
+| 카메라 인증 시간 | 10분. 촬영 화면에서 업로드 확인 화면까지 같은 시간이 계속 흘러요. 남은 시간 3분 이하면 막대와 시간 배경이 빨강(ProgressBar Tone=critical) | 3장 08 |
 | 다크 모드 | Semantic 색은 Light/Dark 값이 따로 있고, `[고정]` 색은 다크에서도 그대로예요 | 2.2 |
 | 소셜 로그인 | 시안의 로그인 버튼은 임시예요. 실제로는 Apple·카카오 공식 버튼을 쓰고, 브랜드 색과 심볼은 `11 Icons`의 `apple`·`kakao`를 기준으로 해요 | 3장 11 |
 | 시간 휠 피커 | 디자인 시스템에 컴포넌트가 없어요. 시안의 휠 피커는 컴포넌트가 아니에요 | 7장 |
