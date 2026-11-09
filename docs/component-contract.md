@@ -1,10 +1,10 @@
 # 꼬끼오 디자인 시스템 계약
 
-> 토큰 이름 규칙, 컴포넌트를 쓰는 맥락, Figma 속성과 코드 Prop의 대응, 검증 방법, 접근성 요구사항
+> AI가 와이어프레임만 보고도 꼬끼오에 맞는 디자인을 Figma로 만들 수 있게 정리한 약속이에요. 토큰 이름 규칙, 컴포넌트를 쓰는 맥락, 넣을 수 있는 값, 확인하는 법, 접근성 요구사항을 담았어요.
 >
 > 기준 Figma 파일: [Kkokkio_01_Exploration](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration) · Components 페이지 · 2026-11-09 Figma에서 다시 읽은 값
 
-이 문서는 디자이너, 개발자, AI가 꼬끼오 화면을 만들 때 지켜야 하는 약속이에요. 여기에 없는 값이나 컴포넌트를 쓰면 시스템을 우회한 거예요. 필요한 게 없으면 새로 만들지 말고 먼저 디자인 시스템 담당자에게 알려요.
+여기에 없는 값이나 컴포넌트를 쓰면 시스템을 우회한 거예요. 필요한 게 없으면 새로 만들지 말고 먼저 디자인 시스템 담당자에게 알려요.
 
 - 토큰 값의 근거와 검토 기록 → [design-tokens.md](design-tokens.md)
 - 토큰 이름 읽는 법 자세히 → [naming-rules.md](naming-rules.md)
@@ -15,7 +15,7 @@
 1. [어디에서 가져오나요](#1-어디에서-가져오나요)
 2. [토큰 계약](#2-토큰-계약)
 3. [컴포넌트 계약](#3-컴포넌트-계약)
-4. [Figma 속성 ↔ 코드 Prop 대응표](#4-figma-속성--코드-prop-대응표)
+4. [개발자에게 전할 디자인 규칙](#4-개발자에게-전할-디자인-규칙)
 5. [제대로 썼는지 확인하는 법](#5-제대로-썼는지-확인하는-법)
 6. [접근성 요구사항](#6-접근성-요구사항)
 7. [알려진 한계](#7-알려진-한계)
@@ -24,37 +24,20 @@
 
 ## 1. 어디에서 가져오나요
 
-### 1.1 Figma
+모두 Figma 파일 Kkokkio\_01\_Exploration에서 가져와요.
 
 | 무엇 | 위치 | 가져오는 법 |
 | --- | --- | --- |
-| 색 · 간격 · 크기 · 둥글기 · 글자 재료 | Figma 변수. 컬렉션 6개: `Primitive`(숨김) · `Semantic`(Light/Dark) · `Spacing` · `Dimension` · `Radius` · `Typography` | 라이브러리를 켜고 속성 패널에서 변수를 고름. **Primitive 색은 직접 고르지 않아요** |
-| 글자 스타일 | 로컬 Text Style `text-style/…` | 글자에 스타일을 붙임. 크기·굵기를 직접 바꾸지 않음 |
+| 색 · 간격 · 크기 · 둥글기 · 글자 재료 | Figma 변수. 컬렉션 6개: `Primitive`(숨김) · `Semantic`(Light/Dark) · `Spacing` · `Dimension` · `Radius` · `Typography` | 속성 패널에서 변수를 고름. **Primitive 색은 직접 고르지 않아요** |
+| 글자 스타일 | Text Style `text-style/…` | 글자에 스타일을 붙임. 크기·굵기를 직접 바꾸지 않음 |
 | 그림자 | Effect Style `shadow/s1`–`s3` | 레이어에 스타일을 붙임 |
 | 그라디언트 | Paint Style `gradient/…` | 채우기에 스타일을 붙임 |
-| 컴포넌트 40개 | Components 페이지, 섹션 `01 Actions` ~ `10 Kkokkio` | Assets 패널에서 인스턴스로 놓음. **Detach 금지** |
-| 아이콘 | 커뮤니티 라이브러리 "4,000+ Free Icons" (Hugeicons, MIT). 브랜드 아이콘 3개(`Icon/Alarm` · `Icon/Record` · `Icon/Settings`)만 로컬 컴포넌트 | 컴포넌트의 아이콘 속성(Instance swap)으로 바꿈. 아이콘 구조는 `elements` › `Vector`라 바꿔도 색이 따라감 |
+| 컴포넌트 | Components 페이지, 섹션 `01 Actions` ~ `11 Icons` | Assets 패널에서 인스턴스로 놓음. **Detach 금지** |
+| 브랜드·SNS 아이콘 | 섹션 `11 Icons · 아이콘`: `Icon/Alarm` · `Icon/Record` · `Icon/Settings`, `apple` · `kakao` | 인스턴스로 놓음 |
+| 일반 아이콘 | 커뮤니티 라이브러리 "4,000+ Free Icons" (Hugeicons, MIT) | 컴포넌트의 아이콘 속성(Instance swap)으로 바꿈. 아이콘 구조가 `elements` › `Vector`라 바꿔도 색이 따라감 |
+| SNS 브랜드 색 | 섹션 `11 Icons`의 `apple` · `kakao` 컴포넌트 | 토큰이 아니라 이 컴포넌트에서 값을 가져와요(3장 11) |
 
-다른 라이브러리(iOS UI Kit 등)는 시스템 바·홈 표시줄·공유 시트처럼 **OS가 그리는 화면을 시안에 보여줄 때만** 써요. 꼬끼오 UI에는 쓰지 않아요.
-
-### 1.2 코드 (iOS · SwiftUI)
-
-저장소에는 아직 코드가 없어요. 아래 이름은 **코드가 따라야 하는 계약**이에요. 구현할 때 이 이름을 그대로 써요.
-
-| 무엇 | 코드 위치 (계약) | 예 |
-| --- | --- | --- |
-| 모듈 | `KkokkioDS` (Swift Package) | `import KkokkioDS` |
-| 색 | `KKColor` — Semantic 토큰만 공개. Light/Dark는 Asset Catalog로 자동 전환 | `KKColor.bgBrandSolidEnabled` |
-| Primitive 색 | `KKPalette` — `internal`(모듈 밖에서 못 씀) | `KKPalette.gray900` |
-| 간격 | `KKSpacing`(Semantic), `KKDimension`(Primitive) | `KKSpacing.xGlobalGutter`, `KKDimension.x4` |
-| 둥글기 | `KKRadius` | `KKRadius.r4`, `KKRadius.full` |
-| 글자 | `KKTextStyle` + `.kkTextStyle(_:)` 수정자 | `.kkTextStyle(.labelLg)` |
-| 그림자 | `.kkShadow(.s1)` | |
-| 그라디언트 | `KKGradient` | `KKGradient.photoBottomFade` |
-| 컴포넌트 | 같은 이름의 SwiftUI `View` | `ActionButton`, `MemberCard` |
-| 아이콘 | `KKIcon` (Hugeicons 이름을 camelCase로) | `KKIcon.arrowLeft01Round` |
-
-이름 변환 규칙: Figma 경로의 `/`와 `-`를 지우고 camelCase로 붙여요. `bg/brand/solid/pressed` → `bgBrandSolidPressed`, `dimension/x4_5` → `x4_5`, `text-style/label/lg` → `.labelLg`.
+다른 라이브러리(iOS UI Kit 등)는 상태 바·홈 표시줄·공유 시트·시스템 권한 창처럼 **OS가 그리는 화면을 시안에 보여줄 때만** 써요. 꼬끼오 UI에는 쓰지 않아요.
 
 ---
 
@@ -203,20 +186,6 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | 글자 | 제목에 `text-style/title/md` | 24 Bold를 직접 지정 (스타일 없음) |
 | 새 값 | 없는 값은 담당자에게 알림 → `dimension/x14_5` 추가 후 연결 | 58을 숫자로 넣고 넘어감 |
 
-```swift
-// 정상
-Text("몇 시에 일어날 건가요?")
-    .kkTextStyle(.titleMd)
-    .foregroundStyle(KKColor.fgNeutralDefaultEnabled)
-    .padding(.horizontal, KKSpacing.xGlobalGutter)
-
-// 반례
-Text("몇 시에 일어날 건가요?")
-    .font(.system(size: 24, weight: .bold))          // 스타일 우회
-    .foregroundColor(Color(hex: "#111111"))           // HEX 직접
-    .padding(.horizontal, 18)                          // 숫자 직접
-```
-
 ---
 
 ## 3. 컴포넌트 계약
@@ -225,7 +194,8 @@ Text("몇 시에 일어날 건가요?")
 
 - **인스턴스로만 써요.** Detach하거나 비슷한 걸 새로 그리지 않아요. 이미 있는 컴포넌트를 다시 만들면 반례예요.
 - **속성은 정해진 값만 넣어요.** 아래 표에 없는 값(예: ActionButton Size=xlarge)은 없어요.
-- **State는 디자인용이에요.** `pressed`·`focused`·`loading`은 시안에서 상태를 보여줄 때 고르고, 코드에서는 사용자 동작이나 데이터로 정해져요(4장).
+- **State로 상태를 보여줘요.** 비활성·오류·로딩·눌림·포커스는 해당 State 변형을 골라요. 불투명도나 색을 직접 바꿔 흉내 내지 않아요.
+- **짝으로 움직이는 속성이 있어요.** `Show X` Boolean과 `X`(글자·아이콘)는 한 쌍이에요. 보이게 했으면 내용을 꼭 채우고, 숨겼으면 내용은 신경 쓰지 않아요.
 - **슬롯(Slot)** 에는 레이어·인스턴스를 바로 넣어요. 슬롯이 아닌 곳에 레이어를 끼워 넣지 않아요.
 - **눌리는 영역은 최소 44×44예요.** 보이는 크기가 작으면 눌리는 영역만 넓혀요(6장).
 - **테두리는 레이아웃에서 빼요.** 선택해도 내용이 흔들리지 않아요.
@@ -243,8 +213,9 @@ Text("몇 시에 일어날 건가요?")
 | 06 Presentation · 떠 있는 판 | Grabber, BottomSheet, AlertDialog, Dialog |
 | 07 Communication · 알림·안내 | NotificationBadge, Toast, Snackbar, Banner, Callout, Tooltip, HelpBubble |
 | 08 Status · 진행·로딩 | Loader, ProgressBar, Skeleton |
-| 09 Content · 표시 | Icon/Alarm · Record · Settings, Avatar, ScreenTitle |
+| 09 Content · 표시 | Avatar, ScreenTitle |
 | 10 Kkokkio · 꼬끼오 전용 | InviteButton, MemberCard, CameraShutter, CameraIconButton, PhotoFrame |
+| 11 Icons · 아이콘 | Icon/Alarm · Icon/Record · Icon/Settings (브랜드), apple · kakao (SNS) |
 
 각 컴포넌트는 같은 형식으로 적었어요: **언제 쓰나 · 속성과 값 · 확인 · 정상 · 반례.** 속성 표의 굵은 값이 기본값이에요.
 
@@ -268,7 +239,7 @@ Text("몇 시에 일어날 건가요?")
 
 - 폭: large 366 · medium 314 고정 → 화면에서 FILL. small·xsmall은 글자 길이만큼.
 - 라벨: large `label/lg`, 나머지 `t3-bold`. ghost는 한 단계 가볍게(`label/md` · `label/sm`).
-- **확인:** 한 화면에 brandSolid는 하나. iconOnly에는 접근성 이름이 있음. 작은 버튼의 눌리는 영역 44.
+- **확인:** 한 화면에 brandSolid는 하나. iconOnly에는 무슨 일을 하는지 이름이 있음(6.1). 작은 버튼의 눌리는 영역 44.
 - **정상:** 하단 "다음" = BottomActionBar 안의 brandSolid large. 보조 "요일 반복 건너뛰기" = ghost small.
 - **반례:** 글자 버튼을 텍스트 레이어로 흉내 냄 · 버튼 높이를 54로 늘림 · 한 화면에 노란 버튼 2개 · 로딩을 Loader 인스턴스를 버튼 위에 얹어 표현.
 
@@ -552,7 +523,7 @@ Text("몇 시에 일어날 건가요?")
 | ProgressBar | 진행 정도·남은 시간 | Size **thin** 4 · regular 6 / Tone **brand** · neutral / Align **start** · center / Show Timer **false** / Show Message **true** / Time · Message |
 | Skeleton | 내용 자리를 미리 보여줄 때 | Shape **rect** · circle · text |
 
-- Figma에는 멈춘 모양만 있어요. 회전·막대 줄어듦은 코드에서 처리해요.
+- Figma에는 멈춘 모양만 있어요. 회전이나 막대가 줄어드는 움직임은 그리지 않아요.
 - **반례:** 버튼 로딩에 Loader를 따로 얹음(→ ActionButton State=loading) · 반짝이는 Skeleton 추가.
 
 ---
@@ -561,7 +532,6 @@ Text("몇 시에 일어날 건가요?")
 
 | 컴포넌트 | 언제 쓰나 | 속성 · 값 |
 | --- | --- | --- |
-| Icon/Alarm · Record · Settings | 하단 탭 브랜드 아이콘 | Size **24** · 20 · 16 |
 | Avatar | 사람 표시 (20) | Type **placeholder** · image (둘 다 bg/neutral/muted 바탕) |
 | ScreenTitle | 질문형 화면 제목 블록 | Show Mascot **true** / Mascot (Slot 88×110, 4:5, 움직이는 캐릭터 첫 장면) / Title (`title/md`) / Description (`body/sm`) |
 
@@ -605,261 +575,43 @@ Text("몇 시에 일어날 건가요?")
 
 ---
 
-## 4. Figma 속성 ↔ 코드 Prop 대응표
+### 11 Icons · 아이콘
 
-### 4.1 대응 원칙
+섹션 배경이 흰색이에요. 일반 아이콘은 이 섹션이 아니라 아이콘 팩(4,000+ Free Icons)에서 가져와요.
 
-| Figma | 코드 (SwiftUI) | 이유 |
+| 컴포넌트 | 언제 쓰나 | 속성 · 값 | 색 |
+| --- | --- | --- | --- |
+| Icon/Alarm · Icon/Record · Icon/Settings | 하단 탭 바 브랜드 아이콘 | Size **24** · 20 · 16 | fg 토큰을 따라요 |
+| apple | Apple 로그인 버튼의 심볼 | size sm 16 · md 24 · lg 32 | 심볼 #000000 (브랜드 고정색) |
+| kakao | 카카오 로그인 버튼의 심볼 | Size sm 16 · md 24 · lg 32 | 심볼 `kakao/logo` #000000, 버튼 바탕 #FEE500 (세트 배경에 표시) |
+
+**SNS 브랜드 색은 토큰이 아니에요.** Apple·카카오 색은 각 회사의 브랜드 가이드가 정한 고정색이라 꼬끼오 토큰으로 만들지 않아요. **이 섹션의 `apple`·`kakao` 컴포넌트에서 가져와요.**
+
+- 카카오 로그인 버튼: 바탕 #FEE500 · 심볼과 글자 #000000 (카카오 심볼 색은 `kakao/logo` 변수)
+- Apple 로그인 버튼: 심볼 #000000 (`apple` 컴포넌트 그대로). Apple 쪽에는 바탕색이 따로 정해져 있지 않아요
+- 카카오 노랑(#FEE500)은 `kakao` 컴포넌트 세트의 배경에 표시돼 있어서 **인스턴스에는 따라오지 않아요.** 버튼 바탕을 칠할 때 세트에서 값을 확인해요.
+- 꼬끼오 노랑(`bg/brand/solid` #FFED76)으로 카카오 버튼을 칠하지 않아요. 반대로 카카오 노랑을 꼬끼오 버튼에 쓰지도 않아요.
+- 시안의 소셜 로그인 버튼 모양은 임시예요. 실제 앱은 Apple·카카오 공식 버튼을 써요(4장).
+
+- **반례:** 카카오 버튼을 `brandSolid` 노랑으로 칠함 · SNS 색을 토큰으로 새로 만듦 · 카카오 노랑을 꼬끼오 화면 강조색으로 씀 · 아이콘 팩의 비슷한 아이콘으로 SNS 심볼을 대신함.
+
+
+---
+
+## 4. 개발자에게 전할 디자인 규칙
+
+디자인에서 확정해서 개발에도 그대로 지켜야 하는 규칙이에요. 화면을 만들 때도 이 규칙대로 그려요.
+
+| 규칙 | 내용 | 자세히 |
 | --- | --- | --- |
-| Variant (모양·크기·종류) | `enum` 파라미터 | 고를 수 있는 값이 정해져 있어요 |
-| Variant `State=pressed` | **Prop 없음** — `ButtonStyle`의 `configuration.isPressed` | 눌림은 사용자 손가락이 정해요. 코드에서 고를 일이 없어요 |
-| Variant `State=disabled` | **Prop 없음** — `.disabled(_:)` 수정자 | SwiftUI의 비활성은 환경값으로 아래까지 전해져요. 접근성 상태도 자동으로 붙어요 |
-| Variant `State=focused` | **Prop 없음** — `@FocusState` | 포커스는 시스템이 관리해요 |
-| Variant `State=loading` | `isLoading: Bool` | 데이터 상태라 호출하는 쪽이 정해요. 눌림·비활성과 겹칠 수 있어서 enum이 아니라 Bool이에요 |
-| Variant `Selected` · `Checked` | `Binding<Bool>` 또는 선택값 `Binding` | 사용자가 바꾸는 값이라 양방향이에요 |
-| Boolean `Show X` | 옵셔널 파라미터 (`nil`이면 숨김) | 내용이 없으면 보이지 않는 게 자연스러워요. Bool과 내용을 따로 받으면 어긋날 수 있어요 |
-| Text | `String` / `LocalizedStringKey` | |
-| Instance swap (아이콘) | `KKIcon?` | 아이콘 팩 밖의 이미지를 넣지 못하게 막아요 |
-| Slot | `@ViewBuilder` 클로저 | 어떤 뷰든 넣을 수 있는 자리예요 |
-| 안쪽 인스턴스 노출 | 해당 컴포넌트의 파라미터를 그대로 받음 (`primary: ActionButton.Config`) | 중첩 구조를 외우지 않아도 되게 해요 |
-
-### 4.2 컴포넌트별 대응표
-
-`=`는 일대일, `≠`는 일대일이 아님. `≠`의 이유는 오른쪽 칸에 있어요.
-
-#### ActionButton
-
-```swift
-ActionButton(_ label: LocalizedStringKey?, icon: KKIcon? = nil,
-             variant: Variant = .brandSolid, size: Size = .large,
-             isLoading: Bool = false, action: () -> Void)
-```
-
-| Figma | 코드 | | 이유 |
-| --- | --- | --- | --- |
-| Variant | `variant: .brandSolid …` | = | |
-| Size | `size: .large/.medium/.small/.xsmall` | = | |
-| Layout | (없음) `label == nil && icon != nil` → iconOnly | ≠ | 라벨 유무로 결정돼요. 따로 받으면 "iconOnly인데 라벨 있음" 같은 모순이 생겨요 |
-| State enabled·pressed·disabled | (없음) isPressed · `.disabled()` | ≠ | 4.1 |
-| State loading | `isLoading` | ≠ | 4.1 |
-| Show Prefix Icon + Icon | `icon: KKIcon?` | ≠ | 두 속성이 하나로 합쳐져요(nil = 숨김) |
-| Label | `label` | = | iconOnly에서는 `accessibilityLabel`로 반드시 이름을 줘요 |
-
-#### BottomActionBar
-
-```swift
-BottomActionBar(primary: ActionButton.Config, secondary: ActionButton.Config? = nil)
-```
-
-| Figma | 코드 | | 이유 |
-| --- | --- | --- | --- |
-| Layout single·double | (없음) `secondary == nil` → single | ≠ | 버튼 개수로 결정돼요 |
-| 안쪽 ActionButton | `primary` · `secondary` | ≠ | 노출된 중첩 속성을 설정값으로 받아요. secondary는 neutralWeak로 고정이라 variant를 받지 않아요 |
-
-#### Checkbox · Radio · Switch
-
-```swift
-Checkbox(isOn: Binding<Bool>, shape: .box, label: LocalizedStringKey)
-Radio(selection: Binding<Value>, value: Value, label: LocalizedStringKey)
-Switch(isOn: Binding<Bool>, label: LocalizedStringKey)   // Toggle 래퍼
-```
-
-| Figma | 코드 | | 이유 |
-| --- | --- | --- | --- |
-| Checked | `isOn` / `selection == value` | ≠ | 사용자가 바꾸는 값이라 Binding. Radio는 묶음 하나의 선택값으로 정해져요 |
-| Shape | `shape` | = | Checkbox만 |
-| State | (없음) | ≠ | 4.1 |
-| (없음) | `label` | ≠ | Figma에서는 옆 글자를 ListRow가 그리지만, 코드에서는 스크린리더 이름이 꼭 필요해요 |
-
-#### Chip · WeekdayToggle · SelectBox
-
-```swift
-Chip(_ label:, icon: KKIcon? = .tick02, variant: .solid, size: .medium, isSelected: Binding<Bool>)
-WeekdayPicker(selection: Binding<Set<Weekday>>)            // WeekdayToggle 7개
-SelectBox(_ label:, isSelected: Bool, action: () -> Void)
-```
-
-| Figma | 코드 | | 이유 |
-| --- | --- | --- | --- |
-| Chip Selected | `isSelected` | ≠ | Binding |
-| Chip Size 기본 large | `size` 기본 `.medium` | ≠ | Figma 세트의 기본 변형이 large로 잡혀 있어요. 스펙의 기본은 medium이라 코드는 스펙을 따라요 (7장) |
-| Show Prefix Icon + Prefix Icon | `icon: KKIcon?` | ≠ | 합침 |
-| WeekdayToggle 1개 | `WeekdayPicker` 1개 | ≠ | 요일은 항상 7개를 한 묶음으로 써요. 코드에서는 선택 집합 하나로 다뤄서 키보드 화살표 이동과 "월, 화 선택됨" 같은 읽기를 묶음 단위로 해요 |
-| SelectBox Selected | `isSelected` (단방향) + `action` | ≠ | 목록 전체가 선택을 관리해요(하나만 선택) |
-
-#### TextField
-
-```swift
-KKTextField(_ label: LocalizedStringKey?, text: Binding<String>,
-            placeholder: LocalizedStringKey, helper: LocalizedStringKey? = nil,
-            error: LocalizedStringKey? = nil, maxLength: Int? = nil,
-            prefixIcon: KKIcon? = nil, showsClear: Bool = false,
-            trailingButton: ActionButton.Config? = nil)
-```
-
-| Figma | 코드 | | 이유 |
-| --- | --- | --- | --- |
-| Filled | (없음) `text.isEmpty` | ≠ | 입력값으로 결정돼요 |
-| State focused | (없음) `@FocusState` | ≠ | 4.1 |
-| State error | `error != nil` | ≠ | 오류 문장이 있으면 error. 상태와 문장을 따로 받으면 "error인데 문장 없음"이 생겨요 |
-| State disabled | `.disabled()` | ≠ | 4.1 |
-| Label + Show Label | `label: …?` | ≠ | 합침 |
-| Value | `text` | ≠ | Binding |
-| Helper + Show Helper | `helper` · `error` | ≠ | error가 있으면 helper 대신 error를 보여줘요 |
-| Count + Show Count | `maxLength` | ≠ | "3/10"은 코드가 계산해요 |
-| Show Clear | `showsClear` | = | |
-| Show Button | `trailingButton` | ≠ | 합침 |
-| Show Prefix Icon + Prefix Icon | `prefixIcon` | ≠ | 합침 |
-
-#### QuantityPicker · Slider
-
-```swift
-QuantityPicker(value: Binding<Int>, in range: ClosedRange<Int>, format: (Int) -> String)
-KKSlider(value: Binding<Double>, in range: ClosedRange<Double>, showsIcons: Bool = true)
-```
-
-| Figma | 코드 | | 이유 |
-| --- | --- | --- | --- |
-| QuantityPicker Limit | (없음) `value == range.lowerBound/upperBound` | ≠ | 값과 범위로 결정돼요 |
-| Value ("4명") | `value` + `format` | ≠ | 숫자와 표시 글자를 나눠요 (읽기: "4명") |
-| Slider State | (없음) | ≠ | 4.1 |
-| Show Icons | `showsIcons` | = | |
-| (Figma에서 Active 폭 조절) | `value` | ≠ | Figma는 채움 폭을 직접 조절해요 |
-
-#### StepIndicator · TopNavigation · BottomNavigation
-
-```swift
-StepIndicator(current: Int, total: Int = 5)
-TopNavigation(step: Int? = nil, onBack: (() -> Void)? = nil)
-BottomNavigation(selection: Binding<Tab>)   // .alarm .record .settings, badges: Set<Tab>
-```
-
-| Figma | 코드 | | 이유 |
-| --- | --- | --- | --- |
-| StepIndicator Current 1~5 | `current: Int` | ≠ | 숫자로 받아요. `total`은 코드에만 있어요(Figma 5칸 고정, 7장) |
-| TopNavigation Show Back | `onBack != nil` | ≠ | 돌아갈 곳이 있으면 보여요 |
-| Show Step Indicator + 안쪽 Current | `step: Int?` | ≠ | 합침 |
-| Icon | (없음, `arrowLeft01Round` 고정) | ≠ | 뒤로 가기 아이콘은 바꾸지 않아요. Figma의 swap은 더미를 바꾸려고 둔 거예요 |
-| BottomNavigation Selected | `selection` | ≠ | Binding |
-| BottomNavigationItem | (공개 안 함) | ≠ | 탭 바 안에서만 쓰는 부품이에요 |
-| Item Show Badge | `badges: Set<Tab>` | ≠ | 탭 바가 한꺼번에 받아요 |
-
-#### Divider · ListHeader · ListRow
-
-```swift
-KKDivider(_ type: .full)
-ListHeader(_ title:, size: .small, action: ActionButton.Config? = nil)
-ListRow(_ title:, description: LocalizedStringKey? = nil,
-        @ViewBuilder leading: () -> some View = { EmptyView() },
-        trailing: Trailing = .none)  // .chevron(action) .switch(Binding) .checkbox(Binding) .radio(…) .value(String, action)
-```
-
-| Figma | 코드 | | 이유 |
-| --- | --- | --- | --- |
-| Divider Type | `type` | = | |
-| ListHeader Size · Title | `size` · `title` | = | |
-| Show Action | `action: Config?` | ≠ | 합침 |
-| ListRow Trailing | `trailing: Trailing` (값을 품은 enum) | ≠ | 오른쪽 요소마다 필요한 데이터(Binding, 값 글자)가 달라서 enum에 함께 담아요 |
-| Value | `.value(String, …)` 안 | ≠ | Trailing=value에서만 의미가 있어요 |
-| Leading + Show Leading | `leading` 클로저 | ≠ | 슬롯. 비우면 숨김 |
-| Description + Show Description | `description` | ≠ | 합침 |
-| State | (없음) | ≠ | 4.1 |
-
-#### Grabber · BottomSheet · AlertDialog · Dialog
-
-```swift
-.kkBottomSheet(isPresented:, title:, description:, showsGrabber: false,
-               primary:, secondary:) { content }
-.kkAlert(isPresented:, title:, message:, primary:, secondary: nil)
-.kkDialog(isPresented:, title:, description:, primary:, secondary: nil) { content }
-```
-
-| Figma | 코드 | | 이유 |
-| --- | --- | --- | --- |
-| 컴포넌트 자체 | **View가 아니라 수정자** | ≠ | 떠 있는 판은 화면 위에 나타나고 사라지는 동작이라 `isPresented`로 다뤄요. 딤도 수정자가 그려요 |
-| Grabber · Show Grabber | `showsGrabber` → `.presentationDragIndicator` | ≠ | 시스템 시트 손잡이를 써요 |
-| Content | 뒤 클로저 | ≠ | 슬롯 |
-| Actions single·double / 안쪽 버튼 | `primary` · `secondary?` | ≠ | 개수로 결정 |
-
-#### NotificationBadge · Toast · Snackbar · Banner · Callout · Tooltip · HelpBubble
-
-```swift
-.kkBadge(isVisible: Bool)
-.kkToast(item: Binding<ToastItem?>)                    // 3초
-.kkSnackbar(item: Binding<SnackbarItem?>)              // 5초, action
-Banner(tone:, title:, description:, icon:, action:, onClose:)
-Callout(tone:, title:, message:, icon:, link: (String, URL)?)
-.kkTooltip(isPresented:, message:, edge: .top, alignment: .leading)
-.kkHelpBubble(isPresented:, title:, description:, edge: .top, alignment: .leading)
-```
-
-| Figma | 코드 | | 이유 |
-| --- | --- | --- | --- |
-| NotificationBadge | `.kkBadge(isVisible:)` | ≠ | 아이콘에 붙는 장식이라 수정자예요 |
-| Toast · Snackbar | 수정자 + 항목 Binding | ≠ | 떴다 사라지는 동작과 시간을 코드가 관리해요 |
-| Show Icon + Icon | `icon: KKIcon?` | ≠ | 합침 |
-| Snackbar Show Action | `action: (label, closure)?` | ≠ | 합침 |
-| Show Close | `onClose: (() -> Void)?` | ≠ | 닫기 동작이 있으면 보여요 |
-| Banner·Callout Tone | `tone` | = | |
-| Show Title · Show Description · Show Link | 옵셔널 파라미터 | ≠ | 합침 |
-| Tooltip·HelpBubble Placement | `edge: .top/.bottom` | ≠ | 이름만 달라요. 공간이 모자라면 코드가 반대쪽으로 뒤집어요 |
-| Arrow start·center·end | `alignment: .leading/.center/.trailing` | ≠ | 오른쪽에서 왼쪽으로 쓰는 언어에서 자동으로 뒤집히게 leading·trailing을 써요 |
-
-#### Loader · ProgressBar · Skeleton
-
-```swift
-Loader(size: .small, tone: .neutral)
-ProgressBar(value: Double, size: .thin, tone: .brand,
-            timer: TimeInterval? = nil, message: LocalizedStringKey? = nil, alignment: .leading)
-.kkSkeleton(isActive: Bool, shape: .rect)
-```
-
-| Figma | 코드 | | 이유 |
-| --- | --- | --- | --- |
-| Loader Size · Tone | `size` · `tone` | = | |
-| ProgressBar Size · Tone | `size` · `tone` | = | |
-| Align | `alignment` | ≠ | 이름만 다름 |
-| Show Timer + Time | `timer: TimeInterval?` | ≠ | 남은 초를 받아 "09:40"으로 바꿔요 |
-| Show Message + Message | `message?` | ≠ | 합침 |
-| (Figma Fill 폭) | `value` 0…1 | ≠ | |
-| Skeleton | `.kkSkeleton` 수정자 | ≠ | 실제 뷰 모양을 따라가야 해서 수정자로 씌워요. Shape는 따로 그려야 할 때만 써요 |
-
-#### Icon · Avatar · ScreenTitle
-
-```swift
-KKIcon.alarm.image(size: 24)
-Avatar(image: Image?)
-ScreenTitle(_ title:, description:, @ViewBuilder mascot: () -> some View)
-```
-
-| Figma | 코드 | | 이유 |
-| --- | --- | --- | --- |
-| Icon Size 24·20·16 | `size` | = | |
-| Avatar Type | (없음) `image == nil` → placeholder | ≠ | 데이터로 결정 |
-| ScreenTitle Show Mascot + Mascot | `mascot` 클로저 (비우면 숨김) | ≠ | 슬롯. 움직이는 캐릭터(Lottie·Rive)를 넣어요 |
-| Title · Description | = | = | |
-
-#### MemberCard · InviteButton · 카메라
-
-```swift
-MemberCard(member: Member, isMine: Bool, size: .regular)   // status는 member에서
-InviteButton(action:)
-CameraShutter(state: Binding<CaptureState>, action:)
-CameraIconButton(_ label:, icon:, tone: .neutral, showsLabel: true, action:)
-PhotoFrame(image: Image?, isCaptured: Bool)
-```
-
-| Figma | 코드 | | 이유 |
-| --- | --- | --- | --- |
-| MemberCard Status | (없음) `member.status` | ≠ | 서버 데이터로 결정돼요 |
-| Size regular·compact | `size` — 또는 그리드가 인원 수로 정함 | ≠ | 5~8명이면 compact. 그리드(`MemberGrid`)를 쓰면 자동이에요 |
-| Name · Time · Photo | `member.name` · `member.verifiedAt` · `member.photo` | ≠ | 데이터에서 와요. 시각은 코드가 "07:05"로 바꿔요 |
-| Mine | `isMine` | = | |
-| Invite Label | (없음, 고정 문구) | ≠ | empty에서는 "친구 초대하기"로 고정. 바꾸려면 디자인 검토 |
-| InviteButton State | (없음) | ≠ | 4.1 |
-| CameraShutter captured·disabled | `state` | ≠ | 촬영 흐름의 상태라 enum Binding |
-| CameraIconButton Tone · Show Label · Icon · Label | 각 파라미터 | = | |
-| PhotoFrame State · Photo | `isCaptured` · `image` | ≠ | Bool과 데이터 |
+| 사라지는 시간 | Toast 3초, Snackbar 5초(버튼을 누르면 바로 닫힘). 하단 버튼이 있으면 그 위로 12 | 3장 07 |
+| 글자 수 | 방 이름 최대 10자, 닉네임 2~8자, Callout 링크 공백 포함 20자 이내 | 3장, 6.3 |
+| 홈 그리드 | 2명 1열×2 (366×285) · 3명 1열×3 (366×187.3) · 4명 1열×4 (366×138.5) · 5·6명 2열×3 · 7·8명 2열×4 (179×138.5). 5명 이상이면 MemberCard compact. 한 화면의 카드는 모두 같은 크기, 화면 높이 874 고정, 스크롤 없음, 홀수면 마지막 카드는 왼쪽 칸 | 3장 10 |
+| 눌리는 영역 | 모든 누를 수 있는 요소는 최소 44×44. 보이는 크기가 작으면 영역만 넓혀요 | 6.1 |
+| 카메라 화면 | 밝은 화면이라 일반 테마 토큰을 써요(어두운 고정 색 아님) | 3장 10 |
+| 다크 모드 | Semantic 색은 Light/Dark 값이 따로 있고, `[고정]` 색은 다크에서도 그대로예요 | 2.2 |
+| 소셜 로그인 | 시안의 로그인 버튼은 임시예요. 실제로는 Apple·카카오 공식 버튼을 쓰고, 브랜드 색과 심볼은 `11 Icons`의 `apple`·`kakao`를 기준으로 해요 | 3장 11 |
+| 시간 휠 피커 | 디자인 시스템에 컴포넌트가 없어요. 시안의 휠 피커는 컴포넌트가 아니에요 | 7장 |
 
 ---
 
@@ -894,128 +646,82 @@ for (const n of frame.findAll(() => true)) {
 }
 ```
 
-### 5.2 코드 — 자동 검사
+### 5.2 정상 사용 예시 (화면 단위)
 
-| # | 점검 | 방법 | 통과 기준 |
-| --- | --- | --- | --- |
-| 1 | HEX·RGB 직접 사용 | SwiftLint 커스텀 규칙 `Color\(red:`, `Color\(hex:`, `UIColor\(red:`, `#[0-9A-Fa-f]{6}` | `KKColor` 밖에서 0개 |
-| 2 | 팔레트 직접 사용 | `KKPalette`는 `internal` | 모듈 밖에서 컴파일 오류 |
-| 3 | 글자 직접 지정 | `\.font\(\.system\(size:` | 0개 (`.kkTextStyle` 사용) |
-| 4 | 숫자 간격 | `\.padding\([^K)]*\d`, `spacing: \d` | 예외(2.5) 말고 0개 |
-| 5 | 컴포넌트 재구현 | 코드 리뷰: `Button`에 노란 배경을 직접 칠한 곳 | 0개 |
-| 6 | 모든 변형 | 스냅샷 테스트: 컴포넌트마다 Variant × State × Light/Dark × Dynamic Type(기본·AX3) | Figma 썸네일과 비교 |
-| 7 | 접근성 | XCUITest `try app.performAccessibilityAudit()` (iOS 17+), Accessibility Inspector | 오류 0개 |
-| 8 | 토큰 동기화 | Figma 변수 이름 목록과 `KKColor`·`KKDimension` 케이스 비교 | 차이 0개 |
+방 만들기 · 인원 화면(Figma test 페이지 › 디자인 시스템 변경\_v.03 › 593)의 레이어 구성이에요.
 
-```yaml
-# .swiftlint.yml (예)
-custom_rules:
-  kk_no_raw_color:
-    regex: '(Color|UIColor)\((red|hex|#)'
-    message: "색은 KKColor 토큰만 써요"
-  kk_no_system_font:
-    regex: '\.font\(\.system\(size:'
-    message: "글자는 .kkTextStyle(_:)로 써요"
+```
+화면 프레임 402×874 · 채우기 bg/layer/basement/enabled
+├─ Status Bar (iOS 키트, 위 54)
+├─ TopNavigation · Show Back=true · Show Step Indicator=true · Icon=arrow-left-01-round · StepIndicator Current=4
+├─ 본문 (오토 레이아웃 세로 · 간격 spacing/y/title-to-content)
+│  ├─ ScreenTitle · Title "몇 명이서 함께할까요?" · Description "최대 8명까지 가능해요!" · Mascot 슬롯
+│  └─ QuantityPicker · Limit=none · Value "4명"
+├─ BottomActionBar · Layout=single · ActionButton Label "다음"
+└─ Home Indicator (iOS 키트, 아래 34)
 ```
 
-### 5.3 정상 사용 예시 (화면 단위)
+- 색·간격은 모두 토큰, 글자는 모두 스타일, 컴포넌트는 모두 인스턴스예요.
+- 인원이 2명이면 QuantityPicker를 Limit=min으로, 8명이면 Limit=max로 바꿔요.
 
-```swift
-// 방 만들기 · 인원 화면
-VStack(spacing: KKSpacing.yTitleToContent) {
-    TopNavigation(step: 4, onBack: dismiss.callAsFunction)
-    ScreenTitle("몇 명이서 함께할까요?", description: "최대 8명까지 가능해요!") { MascotView() }
-    QuantityPicker(value: $count, in: 2...8) { "\($0)명" }
-    Spacer()
-}
-.padding(.horizontal, KKSpacing.xGlobalGutter)
-.background(KKColor.bgLayerBasementEnabled)
-.safeAreaInset(edge: .bottom) {
-    BottomActionBar(primary: .init("다음", isLoading: isSaving) { save() })
-}
-```
-
-### 5.4 반례 (시스템 우회) 모음
+### 5.3 반례 (시스템 우회) 모음
 
 | 반례 | 왜 문제인가 | 이렇게 고쳐요 |
 | --- | --- | --- |
-| 노란 버튼을 `Button` + `.background(Color.yellow)`로 만듦 | 눌림·비활성·로딩·다크·접근성이 빠져요 | `ActionButton(variant: .brandSolid)` |
-| 비활성 버튼을 `.opacity(0.4)`로 표현 | 대비가 틀리고 스크린리더에 "흐리게 표시됨"이 안 나와요 | `.disabled(true)` |
-| 로딩 중 버튼 글자를 "로딩 중…"으로 바꿈 | 버튼 폭이 흔들리고 상태가 일관되지 않아요 | `isLoading: true` |
-| Figma에서 Detach 후 색만 바꿈 | 컴포넌트를 고쳐도 반영되지 않아요 | 필요한 변형을 요청 |
+| 노란 사각형 + 글자로 버튼을 그림 | 눌림·비활성·로딩·다크가 빠져요 | ActionButton Variant=brandSolid |
+| 비활성 버튼을 불투명도 40%로 표현 | 대비가 틀리고 상태가 전달되지 않아요 | State=disabled |
+| 로딩 중 버튼 글자를 "로딩 중…"으로 바꿈 | 버튼 폭이 흔들리고 상태가 일관되지 않아요 | State=loading |
+| Detach 후 색만 바꿈 | 컴포넌트를 고쳐도 반영되지 않아요 | 필요한 변형을 요청 |
 | 2단계 온보딩에 StepIndicator 5칸 | 남은 단계가 3개 있는 것처럼 보여요 | 7장 한계, 단계 수 변형 요청 |
 | 항목–값 줄을 ListRow value로 만들어 화살표가 생김 | 누를 수 없는데 누를 수 있어 보여요 | 7장 한계, 텍스트 + 토큰으로 두거나 변형 요청 |
-| 오류를 Toast로 알림 | 3초 뒤 사라져 무엇이 틀렸는지 잊어요 | TextField error 또는 Banner |
+| 오류를 Toast로 알림 | 3초 뒤 사라져 무엇이 틀렸는지 잊어요 | TextField State=error 또는 Banner |
 | 탭 바에 탭 4개 | 폭 282 고정이라 깨져요 | 디자인 검토 |
 | 사진 위 글자에 `fg/neutral/default` | 다크에서 흰 글자가 돼요(사진은 그대로) | `fg/static-white/default` |
 | 칩 라벨에 `label/md` 직접 지정 | 크기 규칙이 깨져요 | Chip의 Size 선택 |
+| 카카오 버튼을 꼬끼오 노랑으로 칠함 | 브랜드 가이드 위반이에요 | `11 Icons`의 `kakao` 색(#FEE500) |
 
 ---
 
 ## 6. 접근성 요구사항
 
-기준: WCAG 2.2 AA, Apple HIG Accessibility. **Figma에 없는 접근성 동작도 코드에서 반드시 구현해요.**
+기준: WCAG 2.2 AA(대비), Apple HIG. 시안에서 지켜야 하는 것만 적었어요.
 
 ### 6.1 공통
 
 | 항목 | 요구사항 |
 | --- | --- |
-| 눌리는 영역 | 모든 누를 수 있는 요소는 최소 44×44. 보이는 크기가 작으면(xsmall·small 버튼, 칩, 체크박스 24, 라디오 24) `.contentShape(Rectangle())` + `.frame(minWidth: 44, minHeight: 44)`로 영역만 넓혀요. 넓힌 영역끼리 겹치지 않게 간격을 둬요 |
-| 이름 | 모든 컨트롤에 스크린리더 이름. iconOnly 버튼, CameraIconButton(Show Label 끔), InviteButton("친구 초대하기"), 뒤로 가기("뒤로")는 `accessibilityLabel` 필수 |
-| 역할·상태 | 버튼 `.isButton`, 선택 `.isSelected`, 제목 `.isHeader`. 비활성은 `.disabled()`로(“흐리게 표시됨”이 읽혀요) |
-| 대비 | 글자 4.5:1, 큰 글자(18 Bold·24 이상)·아이콘·테두리 3:1. 비활성은 예외. ghost 글자 `fg/neutral/subtle`(gray/700) 흰 배경 5.3:1 통과 |
-| 색만으로 전달 금지 | 오류는 빨간 테두리 + 문장, 선택은 색 + 체크 아이콘, MemberCard 상태는 그림 + 읽기 이름("서연, 인증 완료 07:05") |
-| 움직임 | `Reduce Motion`이 켜지면 Loader 회전은 유지하되 Toast·시트·카드 전환 애니메이션을 페이드로 줄여요 |
+| 눌리는 영역 | 모든 누를 수 있는 요소는 최소 44×44. 보이는 크기가 작은 것(xsmall·small 버튼, 칩, 체크박스 24, 라디오 24)은 모양은 두고 눌리는 영역만 넓혀요. 작은 요소끼리 나란히 둘 때는 넓힌 영역이 겹치지 않게 간격을 둬요 |
+| 이름 | 글자 없이 아이콘만 있는 요소는 무슨 일을 하는지 이름이 있어야 해요. 레이어 이름이나 주석에 적어요. 예: iconOnly 버튼, CameraIconButton(Show Label 끔), InviteButton "친구 초대하기", 뒤로 가기 "뒤로" |
+| 대비 | 글자 4.5:1, 큰 글자(18 Bold·24 이상)·아이콘·테두리 3:1. 비활성은 예외. Semantic 색 조합을 그대로 쓰면 통과해요(예: ghost 글자 `fg/neutral/subtle` 흰 배경 5.3:1) |
+| 색만으로 알리지 않기 | 오류는 빨간 테두리 + 문장, 선택은 색 + 체크 아이콘, MemberCard 상태는 색이 아니라 그림으로 구분해요 |
+| 장식 | 마스코트·배경 일러스트·Grabber·Divider는 장식이에요. 정보를 담지 않아요 |
 
-### 6.2 키보드 (외부 키보드 · Full Keyboard Access)
-
-| 컴포넌트 | 키 | 동작 |
-| --- | --- | --- |
-| 모든 누를 수 있는 요소 | Tab / Shift+Tab | 다음·이전 요소로 이동. 순서는 읽는 순서(위→아래, 왼→오른) |
-| ActionButton · Chip · SelectBox · ListRow · InviteButton · CameraIconButton · CameraShutter | Space · Return | 실행·선택. loading·disabled 중에는 아무 일도 없음 |
-| Checkbox · Switch | Space | 켜기·끄기 |
-| Radio · WeekdayPicker · BottomNavigation · Chip 묶음 | ←/→ (↑/↓) | 묶음 안에서 이동. Tab은 묶음 밖으로 한 번에 나감 |
-| QuantityPicker · Slider | ←/→ 또는 ↑/↓ | 한 단계 증감 (`accessibilityAdjustableAction`) |
-| TextField | 글자 입력, Return | Return은 다음 입력칸 또는 주요 행동. `submitLabel`을 맞춰요 |
-| AlertDialog · Dialog · BottomSheet | Esc | 닫기(취소와 같은 동작). 되돌릴 수 없는 확인 대화상자에서도 Esc는 "취소" |
-| Tooltip · HelpBubble | Esc | 닫기 |
-| Snackbar | Tab으로 실행 버튼에 갈 수 있어야 함 | 포커스가 버튼에 있는 동안 사라지지 않음 |
-
-### 6.3 포커스
+### 6.2 포커스
 
 | 항목 | 요구사항 |
 | --- | --- |
-| 보이는 포커스 | 키보드 포커스가 있는 요소는 시스템 포커스 링이 보여야 해요. 커스텀 배경으로 가리지 않아요. TextField는 focused 상태(노란 테두리 2, `stroke/brand/solid`)로 보여줘요 |
-| 대화상자·시트 | 열리면 포커스가 제목으로 들어가고(`.accessibilityFocused`), 안에서만 돌아요(`.accessibilityAddTraits(.isModal)`). 닫히면 연 요소로 돌아가요 |
-| Toast · Snackbar | 포커스를 빼앗지 않아요. 나타날 때 `AccessibilityNotification.Announcement`로 읽어요. Snackbar는 VoiceOver가 켜져 있으면 시간을 늘리거나 자동으로 사라지지 않게 해요 |
-| Banner | 화면이 열릴 때 제목 다음에 읽히도록 순서를 둬요 |
-| 오류 | TextField가 error가 되면 오류 문장을 읽어 주고, 제출 버튼을 누른 경우 첫 오류 칸으로 포커스를 옮겨요 |
-| 로딩 | `isLoading`이 되면 버튼 이름 뒤에 "불러오는 중"을 붙이고, 끝나면 결과를 알려요. 포커스는 버튼에 그대로 둬요 |
-| 화면 이동 | 새 화면이 열리면 ScreenTitle의 Title(`.isHeader`)이 처음 읽혀요 |
-| 장식 | 마스코트·배경 일러스트·Grabber·Divider는 `accessibilityHidden(true)` |
+| 보이는 포커스 | 입력 중인 칸은 TextField State=focused(노란 테두리 2, `stroke/brand/solid`)로 보여줘요 |
+| 오류 | 오류가 난 칸은 State=error로 바꾸고 Helper에 무엇이 틀렸는지 문장으로 적어요 |
+| 대화상자·시트 | 떠 있는 판이 있으면 뒤 화면은 딤(`bg/overlay/default`)으로 덮어요. 판 안에서 할 일이 끝나요 |
+| 로딩 | 버튼 로딩은 State=loading. 로딩 중에는 같은 화면의 다른 주요 버튼을 State=disabled로 둬요 |
 
-### 6.4 긴 텍스트 · 글자 크기 (Dynamic Type)
+### 6.3 긴 텍스트
 
-글자 스타일은 Dynamic Type에 맞춰 커져야 해요(`.kkTextStyle`은 `relativeTo:`로 스케일). 고정 크기 컴포넌트는 아래처럼 처리해요.
-
-| 컴포넌트 · 글자 | 기본 크기 | 긴 글자 · 큰 글자일 때 |
+| 컴포넌트 · 글자 | 기본 | 글자가 길 때 |
 | --- | --- | --- |
-| ActionButton 라벨 | 1줄 | large·medium(폭 FILL)은 접근성 크기에서 2줄까지 허용하고 높이를 늘려요(최소 높이 유지). small·xsmall은 폭이 늘어나요. 그래도 넘치면 줄임표 + 전체 이름은 `accessibilityLabel` |
-| BottomActionBar double | 1줄씩 | 접근성 크기(AX1 이상)에서는 두 버튼을 세로로 쌓아요 |
-| Chip · WeekdayToggle | 1줄 | Chip은 폭이 늘어나고 줄바꿈(Flow) 배치. 요일은 한 글자라 44 안에서 커짐 |
-| SelectBox · ListRow · Banner · Callout 설명 · AlertDialog·Dialog·BottomSheet 설명 | 줄바꿈 | 높이가 늘어나요. 내용이 화면 80%를 넘으면 판 안에서 스크롤 |
-| TextField 입력 글자 | 1줄 | 가로 스크롤. 도움말은 줄바꿈 |
-| 방 이름 | 최대 10자 | `maxLength`로 막고 Count에 표시 |
-| 닉네임 | 2~8자 | |
-| Callout 링크 | 1줄 | 공백 포함 20자 이내로 써요(글자 영역 302에서 한글 최대 약 24자) |
+| ActionButton 라벨 | 1줄 | large·medium은 화면 폭(FILL)에 맞춰요. small·xsmall은 폭이 늘어나요. 짧게 써요 |
+| Chip · WeekdayToggle | 1줄 | Chip은 폭이 늘어나요. 칩이 많으면 다음 줄로 넘겨 배치해요. 요일은 한 글자 |
+| SelectBox · ListRow · Banner · Callout 설명 · AlertDialog·Dialog·BottomSheet 설명 | 줄바꿈 | 높이가 늘어나요 |
+| TextField 입력 글자 | 1줄 | 도움말은 줄바꿈 |
+| 방 이름 | 최대 10자 | Count에 "0/10"으로 표시 |
+| 닉네임 | 2~8자 | 2자 미만이면 State=error |
+| Callout 링크 | 1줄 | 공백 포함 20자 이내(글자 영역 302에서 한글 최대 약 24자, 넘으면 잘려요) |
 | Tooltip | 1줄, 최대 폭 없음 | 짧은 한 문장만. 화면 폭 402를 넘을 글자면 HelpBubble을 써요 |
 | HelpBubble | 폭 260, 줄바꿈 | 높이가 늘어나요 |
-| BottomNavigationItem 라벨 | 탭 폭 86 | 짧은 이름만(지금 2글자). 접근성 크기에서는 라벨을 숨기고 아이콘 + `accessibilityLabel`로, 길게 누르면 큰 라벨(Large Content Viewer) |
-| MemberCard 이름 | 1줄 줄임표 | 전체 이름은 `accessibilityLabel` |
-| MemberCard 초대 안내 | compact 약 9자 · regular 약 25자 | 그 이상이면 잘려요. 문구는 고정 |
+| BottomNavigationItem 라벨 | 탭 폭 86 | 짧은 이름만(지금 2글자). 86을 넘으면 탭 밖으로 나가요 |
+| MemberCard 이름 | 1줄 | 길면 줄임표 |
+| MemberCard 초대 안내 | compact 약 9자 · regular 약 25자 | 그 이상이면 잘려요. 문구는 "친구 초대하기" |
 | ScreenTitle | 줄바꿈 | 아래로 늘어나요. 마스코트는 크기 고정 |
-| QuantityPicker 값 | `t13-bold` 42 | 접근성 크기에서는 더 커지지 않게 상한을 둬요(이미 큰 글자) |
-| 카메라 남은 시간 | `t13-bold` 42 | 상한을 둬요. 값이 바뀌어도 매초 읽지 않고 1분마다 알려요 |
 
 ---
 
@@ -1025,7 +731,7 @@ VStack(spacing: KKSpacing.yTitleToContent) {
 
 | 한계 | 지금 할 일 | 고칠 방향 (제안) |
 | --- | --- | --- |
-| StepIndicator가 5칸 고정 | 5단계 흐름에만 써요 | 칸 수 변형 또는 코드의 `total` |
+| StepIndicator가 5칸 고정 | 5단계 흐름에만 써요 | 칸 수 변형 |
 | 항목–값 줄(확인 시트) 컴포넌트 없음 | 텍스트 + 글자 스타일 + 토큰으로 그려요 | ListRow Trailing에 화살표 없는 `text` 추가 |
 | TextField Count가 도움말 줄 안에 있음 | 도움말을 숨기면 글자 수도 숨겨져요 | Count를 Label 줄로 옮기거나 별도 Boolean |
 | Dialog Content 슬롯 최소 높이 120 | 입력칸 하나만 넣으면 아래가 비어요 | 최소 높이 제거 |
@@ -1034,8 +740,8 @@ VStack(spacing: KKSpacing.yTitleToContent) {
 | Callout 기본 아이콘이 더미 | 아이콘을 바꾸거나 Show Icon 끔 | Tone별 기본 아이콘 |
 | CameraIconButton 흰 원 | 흰 배경 위에서 잘 안 보여요 | 카메라 화면 밖에서는 쓰지 않아요 |
 | Chip 기본 변형이 large | 놓을 때 Size를 medium으로 바꿔요 | 속성 패널에서 옵션 순서 정리 |
-| 시간 휠 피커 없음 | iOS 기본 `DatePicker(.wheel)`을 써요 | 필요해지면 제작 |
+| 시간 휠 피커 없음 | 시안에서는 기존 휠 그림을 그대로 둬요 | 필요해지면 제작 |
 | 로고·일러스트 자산 없음 | 글자 워드마크, 빈 자리 | 브랜드 자산 등록 |
-| 소셜 로그인 버튼 | 시안은 우리 버튼으로 대신. 개발은 Apple·카카오 공식 버튼 | 공식 가이드 따름 |
+| 카카오 노랑이 인스턴스에 없음 | `kakao` 세트 배경(#FEE500)에서 값을 확인해 버튼 바탕에 써요 | 카카오 버튼 컴포넌트 또는 색을 포함한 변형 |
 
-출처: Figma Kkokkio\_01\_Exploration › Components 페이지(섹션 01~10) 변수·스타일·컴포넌트 속성(2026-11-09 다시 읽음), [design-tokens.md](design-tokens.md), [naming-rules.md](naming-rules.md), Apple HIG Accessibility, WCAG 2.2.
+출처: Figma Kkokkio\_01\_Exploration › Components 페이지(섹션 01~11) 변수·스타일·컴포넌트 속성(2026-11-09 다시 읽음), [design-tokens.md](design-tokens.md), [naming-rules.md](naming-rules.md), Apple HIG, WCAG 2.2.
