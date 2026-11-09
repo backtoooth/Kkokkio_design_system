@@ -2,7 +2,7 @@
 
 > 토큰 정리안: Primitive·Semantic 값, 글자·간격·모서리·그림자·그라디언트, 컴포넌트 규칙, 검토 기록
 >
-> 기준 Figma 파일: [Kkokkio_01_Exploration](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration) · 2026-11-06 기준
+> 기준 Figma 파일: [Kkokkio_01_Exploration](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration) · 2026-11-09 기준
 
 SEED 구조를 참고한 계획이에요. 원본값 층은 **Primitive**, 의미 층은 **Semantic**이에요. 층 이름은 토큰 경로에 넣지 않아요. 결정하신 내용을 모두 반영했어요.
 
@@ -46,13 +46,14 @@ SEED 구조를 참고한 계획이에요. 원본값 층은 **Primitive**, 의미
 - **brand** 브랜드·주요 행동
 - **critical · warning · positive · informative** 상태 알림
 - **overlay** 딤
-- **on-brand** 브랜드 면 위 글자
+- **on-brand · on-neutral · on-critical** 진한 브랜드·검정·빨강 면 위 글자
+- **transparent** 판 위에 겹치는 눌림 덧칠
 - **static-white** 항상 흰색 (사진·색 배경 위 글자와 반투명 흰 면)
 
 ③ 변형 solid
 
 - 글자: **default** → **muted** → **subtle** (진함 → 옅음)
-- 채움: **solid** 진한 면, **weak** 옅은 면
+- 채움: **solid** 진한 면, **muted** 중간 면, **weak** 옅은 면
 - layer: **basement** 바닥 → **default** 기본 → **floating** 떠 있는 면
 
 ④ 상태 pressed
@@ -108,7 +109,7 @@ SEED도 같은 방식이에요. **역할 칸이 `layer`면 면, 그 외는 채�
 
 ## 색 · Primitive
 
-계열 안에서 숫자가 작을수록 밝아요. 모든 계열이 900까지예요. 다크 모드를 위해 gray에 650·850과 반투명 800-a80을, 상태 색에 밝은 단계를 더했어요.
+계열 안에서 숫자가 작을수록 밝아요. 모든 계열이 900까지예요. 다크 모드를 위해 gray에 650·850과 반투명 800-a80을, 상태 색에 밝은 단계를 더했어요. Banner·Callout 연한 배경을 위해 red·orange·green·sky에 /100(라이트)과 /900(다크)을 더했어요.
 
 | 이름 | 값 | 쓰임 |
 | --- | --- | --- |
@@ -137,25 +138,35 @@ SEED도 같은 방식이에요. **역할 칸이 `layer`면 면, 그 외는 채�
 | palette/yellow/800 | #6C6112 | 흰 배경 6.3:1 (예비) |
 | palette/yellow/900 | #554C0E | 노랑 위 글자, 선택 글자 |
 | 빨강 | | |
+| palette/red/100 [새로] | #FFEFEF | Banner·Callout critical 연한 배경 |
 | palette/red/300 [새로] | #FF8A8A | 다크 critical 글자·테두리 (#3F3F3F 위 4.6:1) |
 | palette/red/500 | #F84E4F | 배경 그라디언트 시작색 |
 | palette/red/700 [새로] | #CC3334 | critical 글자·테두리 (#D93A3B → 진하게) |
+| palette/red/800 [새로] | #A8292A | 빨간 버튼 눌림 |
+| palette/red/900 [새로] | #3B1B1B | 다크: critical 연한 배경 |
 | 주황 | | |
+| palette/orange/100 [새로] | #FFF3E6 | Banner·Callout warning 연한 배경 |
 | palette/orange/300 [새로] | #F5A35C | 다크 warning 글자 (#3F3F3F 위 5.2:1) |
 | palette/orange/700 [새로] | #A8550A | warning 글자 (#BA530B → 진하게) |
+| palette/orange/900 [새로] | #3A2614 | 다크: warning 연한 배경 |
 | 초록 | | |
+| palette/green/100 [새로] | #E8F6EE | Banner·Callout positive 연한 배경 |
 | palette/green/300 [새로] | #4CC98F | 다크 positive 글자 (#3F3F3F 위 5.0:1) |
 | palette/green/700 [새로] | #1A7F52 | positive 글자 |
+| palette/green/900 [새로] | #14301F | 다크: positive 연한 배경 |
 | 하늘 | | |
+| palette/sky/100 [새로] | #EAF5FE | Banner·Callout informative 연한 배경 |
 | palette/sky/300 | #A0D6FC | 배경 그라디언트 |
 | palette/sky/400 [새로] | #66B5F2 | 다크 informative 글자 (#3F3F3F 위 4.7:1) |
 | palette/sky/700 [새로] | #1F6FB5 | informative 글자 |
+| palette/sky/900 [새로] | #122B42 | 다크: informative 연한 배경 |
 | 크림 | | |
 | palette/cream/200 | #FEEABA | 배경 그라디언트 끝색 |
 | 고정 (static) | | |
 | palette/static-white/default [고정] | #FFFFFF | 사진 위 글자 |
 | palette/static-white/a80 [고정] | #FFFFFF α0.8 | 반투명 흰 면 (진함) |
 | palette/static-white/a60 [고정] [새로] | #FFFFFF α0.6 | 반투명 흰 면 (옅음). α0.7을 합침 |
+| palette/static-white/a10 [고정] [새로] | #FFFFFF α0.1 | 다크: 판 위 눌림 덧칠 |
 | palette/static-black/a50 [고정] [새로] | #000000 α0.5 | 사진 카드 하단 페이드 |
 | palette/static-black/a13 [고정] | #000000 α0.13 | 그림자 s1·s3 |
 | palette/static-black/a05 [고정] | #000000 α0.05 | 그림자 s2 |
@@ -169,7 +180,7 @@ SEED도 같은 방식이에요. **역할 칸이 `layer`면 면, 그 외는 채�
 | fg/neutral/default/enabled | gray/900 | gray/00 | 제목, 본문, 설명 (팝업·시트 포함), 카드 이름, 15·14 화면 글자 |
 | fg/neutral/muted/enabled [새로] | gray/700 | gray/100 | 회색 버튼 글자 (검토 결과 gray/800 → 한 단계 옅은 gray/700) |
 | fg/neutral/subtle/enabled | gray/700 | gray/500 | 보조 링크, 항목명, 요일·칩·탭 비선택, 꺼진 요일, 빈 카드 안내, 카메라 안내 |
-| fg/neutral/default/disabled [새로] [기억] | gray/600 | gray/700 | 비활성 글자 (gray/700 → 600) |
+| fg/neutral/default/disabled [새로] [기억] | gray/600 | gray/600 | 비활성 글자 (gray/700 → 600, 다크도 Figma 값 gray/600) |
 | fg/brand/default/selected | yellow/900 | yellow/400 | 선택된 옵션·요일·칩 글자 |
 | fg/on-brand/solid/enabled | yellow/900 | yellow/900 | 노란 버튼 라벨 |
 | fg/static-white/default/enabled [고정] | static-white/default | static-white/default | 사진 카드 위 이름·시각 |
@@ -177,6 +188,9 @@ SEED도 같은 방식이에요. **역할 칸이 `layer`면 면, 그 외는 채�
 | fg/warning/default/enabled [새로] | orange/700 | orange/300 | 주의 안내 |
 | fg/positive/default/enabled [새로] | green/700 | green/300 | 성공·완료 안내 |
 | fg/informative/default/enabled [새로] | sky/700 | sky/400 | 정보 안내 |
+| fg/brand/default/enabled [새로] | yellow/900 | yellow/400 | 노란 강조 글자·아이콘, Loader brand |
+| fg/on-neutral/solid/enabled [새로] | gray/00 | gray/900 | 진한 판 위 글자 (Toast, Tooltip, HelpBubble, 검정 버튼) |
+| fg/on-critical/solid/enabled [새로] | static-white/default | static-white/default | 빨간 버튼 라벨 |
 | bg · 면 (layer) | | | |
 | bg/layer/basement/enabled | gray/100 | gray/900 | 화면 배경 |
 | bg/layer/default/enabled | gray/00 | gray/850 | 옵션 항목, 요일 버튼, 칩(비선택), 홈 카드, 토글 손잡이 |
@@ -192,13 +206,27 @@ SEED도 같은 방식이에요. **역할 칸이 `layer`면 면, 그 외는 채�
 | bg/brand/solid/pressed | yellow/500 | yellow/500 | 노란 버튼 눌림 |
 | bg/brand/solid/selected | yellow/400 | yellow/400 | "평일" 칩 선택, 토글 켜짐 |
 | bg/brand/weak/selected | yellow/100 | yellow/900 | 요일 버튼·옵션 항목 선택 |
+| bg/neutral/solid/enabled [새로] | gray/900 | gray/00 | 검정 버튼, Toast·Tooltip 판, 셔터 안쪽 |
+| bg/neutral/solid/pressed [새로] | gray/800 | gray/300 | 검정 버튼 눌림, 셔터 눌림 |
+| bg/neutral/muted/enabled [새로] | gray/400 | gray/650 | 토글 꺼짐, Avatar 바탕, 촬영 후 셔터 |
+| bg/brand/weak/enabled [새로] | yellow/100 | yellow/900 | Banner·Callout brand 배경 |
+| bg/critical/solid/enabled [새로] | red/700 | red/700 | 빨간 버튼, 알림 점 |
+| bg/critical/solid/pressed [새로] | red/800 | red/800 | 빨간 버튼 눌림 |
+| bg/critical/weak/enabled [새로] | red/100 | red/900 | Banner·Callout critical 배경 |
+| bg/warning/weak/enabled [새로] | orange/100 | orange/900 | Banner·Callout warning 배경 |
+| bg/positive/weak/enabled [새로] | green/100 | green/900 | Banner·Callout positive 배경 |
+| bg/informative/weak/enabled [새로] | sky/100 | sky/900 | Banner·Callout informative 배경 |
+| bg/transparent/default/pressed [새로] | static-black/a05 | static-white/a10 | 판 위 눌림 덧칠 (ListRow 눌림, 칩·옵션 선택+눌림) |
 | bg/static-white/solid/enabled [고정] [새로] | static-white/a80 | static-white/a80 | 잠금화면 슬라이더·방 이름 캡슐 (bg/glass/strong에서 변경) |
 | bg/static-white/weak/enabled [고정] [새로] | static-white/a60 | static-white/a60 | 하늘색 화면 빈 카드, 빈 카드 "+" 원 (탭 바는 bg/layer/glass로 옮김) |
 | bg/overlay/default/enabled [고정] | static-dim/a65 | static-dim/a65 | 모달·팝업 뒤 딤, 바텀시트 뒤 딤 |
 | stroke · 테두리 | | | |
 | stroke/brand/weak/selected | yellow/400 | yellow/400 | 요일 버튼·옵션 항목 선택 테두리, 카메라 프리뷰 테두리 |
 | stroke/brand/solid/enabled | yellow/500 | yellow/500 | 홈 본인 카드 강조 |
-| stroke/critical/default/enabled [새로] | red/700 | red/300 | 입력창 오류 테두리 (자리만, 시안에 없음) |
+| stroke/critical/default/enabled [새로] | red/700 | red/300 | 입력창 오류 테두리 (TextField error) |
+| stroke/neutral/default/enabled [새로] | gray/600 | gray/500 | outlineStrong 버튼·칩, 체크박스·라디오 테두리 |
+| stroke/neutral/default/disabled [새로] | gray/300 | gray/800 | 비활성 테두리 (TextField·Checkbox·Radio) |
+| stroke/neutral/muted/enabled [새로] | gray/400 | gray/700 | 구분선, outlineWeak 칩, 촬영 후 셔터 고리 |
 
 ### 상태 색을 이렇게 고른 이유
 
@@ -206,7 +234,7 @@ SEED도 같은 방식이에요. **역할 칸이 `layer`면 면, 그 외는 채�
 - **warning** `#A8550A` — 꼬끼오는 브랜드가 노랑이에요. 경고까지 노랑이면 주요 버튼과 경고가 구분되지 않아서 진한 주황으로 옮겼어요. 화면 배경 위에서도 4.5:1을 넘게 #BA530B에서 바꿨어요. SEED는 warning이 노랑이에요.
 - **positive** `#1A7F52` — 노랑·하늘·크림 위에서 튀지 않는 차분한 초록이에요.
 - **informative** `#1F6FB5` — 하늘색(#A0D6FC)과 같은 파랑 계열이라 기존 배경과 이어져요.
-- 넷 다 흰 배경에서 4.5:1을 넘어요. 연한 배경(`weak`)은 화면에서 필요해지면 같은 방식으로 만들게요.
+- 넷 다 흰 배경에서 4.5:1을 넘어요. 연한 배경(`bg/{tone}/weak/enabled`)은 Banner·Callout용으로 추가했어요(라이트 /100, 다크 /900).
 
 ## 그라디언트
 
@@ -319,7 +347,7 @@ font-weight/regular 400 · font-weight/medium 500 · font-weight/semibold 600 ·
 
 ### Primitive · SEED 방식 (x1 = 4px)
 
-dimension/x0\_5 = 2 · dimension/x1 = 4 · dimension/x1\_5 = 6 · dimension/x2 = 8 · dimension/x2\_5 = 10 · dimension/x3 = 12 · dimension/x3\_5 = 14 · dimension/x4 = 16 · dimension/x4\_5 = 18 · dimension/x5 = 20 · dimension/x6 = 24 · dimension/x7 = 28 · dimension/x8 = 32 · dimension/x9 = 36 · dimension/x12 = 48 · dimension/x13 = 52 · dimension/x16 = 64 · dimension/x18 = 72
+dimension/x0\_5 = 2 · dimension/x1 = 4 · dimension/x1\_5 = 6 · dimension/x2 = 8 · dimension/x2\_5 = 10 · dimension/x3 = 12 · dimension/x3\_5 = 14 · dimension/x4 = 16 · dimension/x4\_5 = 18 · dimension/x5 = 20 · dimension/x6 = 24 · dimension/x7 = 28 · dimension/x8 = 32 · dimension/x9 = 36 · dimension/x10 = 40 · dimension/x11 = 44 · dimension/x12 = 48 · dimension/x13 = 52 · dimension/x16 = 64 · dimension/x18 = 72
 
 ### Semantic 4개
 
@@ -357,8 +385,8 @@ dimension/x0\_5 = 2 · dimension/x1 = 4 · dimension/x1\_5 = 6 · dimension/x2 =
 
 | 이름 | 값 | 쓰는 곳 |
 | --- | --- | --- |
-| shadow/s1 [고정] | 0 1 4 0 · static-black/a13 | 잠금화면 정지 버튼 |
-| shadow/s2 [고정] | 0 4 10 3 · static-black/a05 | 하단 탭 바 |
+| shadow/s1 [고정] | 0 1 4 0 · static-black/a13 | 잠금화면 정지 버튼, Slider 손잡이, CameraIconButton, InviteButton |
+| shadow/s2 [고정] | 0 4 10 3 · static-black/a05 | 하단 탭 바, Toast, Snackbar |
 | shadow/s3 [고정] | 0 4 16 0 · static-black/a13 | 예비 (모달은 딤 위라 쓰지 않음) |
 
 | 층 단계 | 꼬끼오 요소 | 배경 | 그림자 |
@@ -369,7 +397,7 @@ dimension/x0\_5 = 2 · dimension/x1 = 4 · dimension/x1\_5 = 6 · dimension/x2 =
 | Global 3 · 대화상자 | 권한 팝업 (09–12), 미션 성공 모달 (19) | bg/overlay/default + bg/layer/floating | 없음 (딤으로 구분) |
 | Local 2 · 떠 있는 요소 | 하단 탭 바 | bg/layer/glass | shadow/s2 |
 | Local 2 · 떠 있는 버튼 | 잠금화면 정지 버튼 | bg/neutral/weak | shadow/s1 |
-| Local 3 · 잠깐 뜨는 알림 | 시안에 없음 (토스트 등) | — | — |
+| Local 3 · 잠깐 뜨는 알림 | Toast, Snackbar | bg/neutral/solid (Toast) · bg/layer/floating (Snackbar) | shadow/s2 |
 
 ## 컴포넌트로 넘길 값
 
@@ -382,5 +410,20 @@ dimension/x0\_5 = 2 · dimension/x1 = 4 · dimension/x1\_5 = 6 · dimension/x2 =
 | **홈 카드 (멤버 그리드)** | 인원별 배치 **확정**. 2명: 1열×2, 366×285 · 3명: 1열×3, 366×187.3 · 4명: 1열×4, 366×138.5 · 5·6명: 2열×3, 179×138.5 · 7·8명: 2열×4, 179×138.5. 5~8명은 `Size=compact`. 한 화면의 카드는 모두 같은 크기, 화면 높이 874 고정·스크롤 없음. 2~4명·7~8명은 하단 탭 위 여백 8, 5·6명은 7·8명과 같은 카드 크기를 써서 아래가 남아요. 홀수면 마지막 카드는 왼쪽 칸. 세로로 찍은 사진을 카드에 꽉 채워 잘라 보여줘요 | dimension/x2, spacing/x/global-gutter, radius/r5 |
 | **홈 카드 배경 일러스트** | 캔버스 **1440 × 1120 (9:7)**, 중심 (720, 560). 카드를 꽉 채우고(FILL) 가운데 기준으로 잘림. 보이는 세로 범위: 2명·5~8명 거의 전체, 3명 y 192~928, 4명 y 288~832. **잘리지 않는 영역**(필수) 가로 전체 × y 288~832. **얼굴 안전영역**(권장) 가로 전체 × y 445~675 → 마스코트 얼굴은 중심에 지름 230 이하. 위 y 288~445·아래 y 675~832는 배지·이름 글자 자리(4명 카드 기준). empty 카드에는 얼굴 그림을 쓰지 않음. **크기별 확대**: 이미지는 1장, MemberCard `Size=regular`(2~4명, 1배)와 `Size=compact`(5~8명, 179×138.5, 같은 이미지를 가운데 기준 **2배 확대**). 2배일 때 보이는 범위 x 360~1080 · y 281~839, 얼굴(지름 230)은 약 58px로 2~4명 카드와 같은 크기이고 위·아래 글자 자리와 겹치지 않음. 바깥 장식은 잘려도 됨. 카드 글자 자리가 바뀌면 다시 계산 | Figma: Components › Illustration Guide · MemberCard 배경 (9:7) |
 | **옵션 목록 항목** | 높이 **72** (74에서 4의 배수로 맞춤) | dimension/x18, radius/r3, text-style/body/lg |
+| **ActionButton 높이** | xsmall 32 · small 36 · medium 44 · large 52. 눌리는 영역은 최소 44×44 | dimension/x8 · x9 · x11 · x13 |
+| **Chip 높이** | small 32 · medium 36 · large 40. 칩은 medium 버튼(44)보다 작게 써요 | dimension/x8 · x9 · x10 |
+| **ActionButton loading** | 크기·색은 enabled와 같고, 아이콘·라벨은 숨기고 가운데 Loader(xsmall·small 16, medium·large 24)를 라벨 색으로 보여줘요. 누를 수 없어요 | Loader |
+| **Toast** | 버튼 없음, 3초 뒤 사라짐. 화면 아래쪽, BottomActionBar가 있으면 그 위로 12. 폭은 좌우 18을 뺀 FILL | bg/neutral/solid, fg/on-neutral/solid, text-style/body/sm, radius/r3, shadow/s2 |
+| **Snackbar** | 실행 버튼 1개(ActionButton ghost). 5초 뒤 사라지고 버튼을 누르면 바로 닫혀요. 위치는 Toast와 같아요. Tone은 앞 아이콘 색만 바꿔요 | bg/layer/floating, text-style/body/sm, radius/r3, shadow/s2 |
+| **Tooltip · HelpBubble** | Tooltip: 짧은 한 줄, 글자 길이만큼 늘어나요. HelpBubble: 폭 260, 설명은 줄바꿈, 닫기를 누를 때까지 남아요. Placement top·bottom × Arrow start·center·end | bg/neutral/solid, fg/on-neutral/solid, radius/r2 · r3, text-style/caption/md · label/sm |
+| **Banner** | 화면 위쪽(TopNavigation 아래), 폭 402 꽉 참, 둥글기 없음. 해결하거나 닫을 때까지 남아요. Tone 6가지 | bg/{tone}/weak/enabled, fg/{tone}/default/enabled, spacing/x/global-gutter |
+| **Callout** | 본문 폭 366(FILL) 둥근 판, 닫기 없음. **링크 글자는 한 줄이라 줄바꿈되지 않아요. 공백 포함 20자 이내**로 써요(글자 영역 302 기준 한글 최대 약 24자, 넘으면 잘려요) | bg/{tone}/weak/enabled, radius/r3, text-style/label/sm · caption/md |
+| **TextField** | 높이 52. 방 이름은 10자 제한이라 Count에 "0/10"처럼 보여줘요. focused 노란 테두리 2, error 빨간 테두리 + 빨간 도움말 | dimension/x13, radius/r3, stroke/brand/solid · stroke/critical · stroke/neutral/default/disabled, text-style/body/sm |
+| **ListRow · ListHeader** | 폭 402(화면 폭), 좌우 18. ListRow 위아래 16, 줄 구분은 Divider inset을 아래에. ListHeader small 위 24·아래 8, large 위 32·아래 12 | spacing/x/global-gutter, dimension/x4, bg/transparent/default/pressed, text-style/label/md · title/sm |
+| **Checkbox · Radio** | 24, 눌리는 영역은 44×44로 넓혀요. Checkbox box는 radius/r2, line은 체크만 | bg/brand/solid, fg/on-brand/solid, stroke/neutral/default · disabled |
+| **Loader · Skeleton** | Loader small 16 · medium 24 · large 40, Figma에는 멈춘 모양만(1바퀴 약 0.8초). Skeleton은 회색 판 하나, 반짝임 없음 | fg/neutral/subtle · fg/brand/default · fg/on-brand, bg/neutral/weak |
+| **ProgressBar · Slider** | ProgressBar thin 4 · regular 6, Fill 폭으로 남은 양을 표시. 카메라 인증은 neutral + Align center + Show Timer, 막대가 줄어들어요. Slider 막대 6, 손잡이 24(누르면 28), 값 말풍선은 Tooltip | dimension/x1 · x1_5, text-style/t13-bold · caption/md, bg/brand/solid, bg/neutral/weak, shadow/s1 |
+| **카메라 화면** | CameraShutter 72, CameraIconButton 원 48 + 라벨, PhotoFrame 366×458(4:5), 찍은 뒤 노란 테두리 4. 밝은 화면이라 일반 테마 토큰을 써요 | dimension/x18 · x12, radius/r6, stroke/brand/solid |
+| **MemberCard 상태** | Status waiting·done·missed·off·empty, Size regular·compact. Mine 노란 테두리 2(empty에는 없음, 레이아웃에서 뺌). done은 사진 + 하단 페이드 + 이름·시각. empty는 InviteButton(44)을 누르면 바로 초대 공유 | stroke/brand/solid, gradient/photo/bottom-fade, text-style/label/sm |
 
-출처: Figma Kkokkio\_01\_Exploration › "디자인 시스템" 섹션, test 페이지 검토 보드, SEED Design System(seed-design.io) Foundations 문서. AI용 문서(tokens.json, llms.txt)는 아직 만들지 않았어요. 이 페이지는 계획이고, Figma 변수·스타일로는 아직 등록하지 않았어요.
+출처: Figma Kkokkio\_01\_Exploration › "디자인 시스템" 섹션, test 페이지 검토 보드, SEED Design System(seed-design.io) Foundations 문서. AI용 문서(tokens.json, llms.txt)는 아직 만들지 않았어요. 여기 적은 토큰은 모두 Figma 변수·스타일로 등록돼 있어요(2026-11-09 Figma와 대조).

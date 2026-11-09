@@ -2,7 +2,7 @@
 
 > 이름 규칙과 사용 규칙: 토큰 이름 읽는 법, 고르는 법, 지금 있는 토큰 목록
 >
-> 기준 Figma 파일: [Kkokkio_01_Exploration](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration) · 2026-11-06 기준
+> 기준 Figma 파일: [Kkokkio_01_Exploration](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration) · 2026-11-09 기준
 
 꼬끼오 디자인 시스템의 층 구조와 이름 짓는 법을 한 곳에 모았어요. 정리안 문서의 결정을 기준으로 했고, 값의 자세한 근거는 토큰 정리안에 있어요. 새 토큰을 만들거나 AI에게 화면을 맡길 때 이 페이지를 기준으로 보면 돼요.
 
@@ -92,18 +92,19 @@ palette/{계열}/{단계}
 - **layer** 밑에 깔리는 면
 - **neutral** 일반 요소
 - **brand** 브랜드·주요 행동
-- **on-brand** 브랜드 면 위 글자
+- **on-brand · on-neutral · on-critical** 진한 브랜드·검정·빨강 면 위 글자
 - **critical** 오류
 - **warning** 주의
 - **positive** 성공
 - **informative** 안내
 - **overlay** 딤
+- **transparent** 판 위에 겹치는 눌림 덧칠
 - **static-white** 항상 흰색 (사진·색 배경 위 글자, 반투명 흰 면)
 
 ③ 변형 얼마나 진한가
 
 - 글자: **default** → **muted** → **subtle**
-- 채움: **solid** 진한 면 · **weak** 옅은 면
+- 채움: **solid** 진한 면 · **muted** 중간 면 · **weak** 옅은 면
 - layer: **basement** 바닥 · **default** 기본 · **floating** 떠 있는 면
 - **default**는 어느 역할에서든 "따로 정하지 않으면 쓰는 기본값"이에요 (SEED와 같음)
 
@@ -129,7 +130,7 @@ palette/{계열}/{단계}
 | fg/neutral/default/enabled | gray/900 | gray/00 | 제목, 본문, 설명 |
 | fg/neutral/muted/enabled | gray/700 | gray/100 | 회색 버튼 글자 |
 | fg/neutral/subtle/enabled | gray/700 | gray/500 | 보조 글자, 비선택 글자 |
-| fg/neutral/default/disabled | gray/600 | gray/700 | 비활성 글자 |
+| fg/neutral/default/disabled | gray/600 | gray/600 | 비활성 글자 |
 | fg/brand/default/selected | yellow/900 | yellow/400 | 선택된 옵션·요일·칩 글자 |
 | fg/on-brand/solid/enabled | yellow/900 | yellow/900 | 노란 버튼 라벨 |
 | fg/static-white/default/enabled | static-white/default | static-white/default | 사진 위 글자 |
@@ -137,6 +138,9 @@ palette/{계열}/{단계}
 | fg/warning/default/enabled | orange/700 | orange/300 | 주의 안내 |
 | fg/positive/default/enabled | green/700 | green/300 | 성공 안내 |
 | fg/informative/default/enabled | sky/700 | sky/400 | 정보 안내 |
+| fg/brand/default/enabled | yellow/900 | yellow/400 | 노란 강조 글자·아이콘, Loader brand |
+| fg/on-neutral/solid/enabled | gray/00 | gray/900 | 진한 판 위 글자 (Toast, Tooltip, HelpBubble, 검정 버튼) |
+| fg/on-critical/solid/enabled | static-white/default | static-white/default | 빨간 버튼 라벨 |
 | bg · 면 (layer) | | | |
 | bg/layer/basement/enabled | gray/100 | gray/900 | 화면 배경 |
 | bg/layer/default/enabled | gray/00 | gray/850 | 옵션 항목, 요일 버튼, 칩, 홈 카드 |
@@ -152,13 +156,27 @@ palette/{계열}/{단계}
 | bg/brand/solid/pressed | yellow/500 | yellow/500 | 노란 버튼 눌림 |
 | bg/brand/solid/selected | yellow/400 | yellow/400 | 칩 선택, 토글 켜짐 |
 | bg/brand/weak/selected | yellow/100 | yellow/900 | 요일 버튼·옵션 항목 선택 |
+| bg/neutral/solid/enabled | gray/900 | gray/00 | 검정 버튼, Toast·Tooltip 판, 셔터 안쪽 |
+| bg/neutral/solid/pressed | gray/800 | gray/300 | 검정 버튼 눌림, 셔터 눌림 |
+| bg/neutral/muted/enabled | gray/400 | gray/650 | 토글 꺼짐, Avatar 바탕, 촬영 후 셔터 |
+| bg/brand/weak/enabled | yellow/100 | yellow/900 | Banner·Callout brand 배경 |
+| bg/critical/solid/enabled | red/700 | red/700 | 빨간 버튼, 알림 점 |
+| bg/critical/solid/pressed | red/800 | red/800 | 빨간 버튼 눌림 |
+| bg/critical/weak/enabled | red/100 | red/900 | Banner·Callout critical 배경 |
+| bg/warning/weak/enabled | orange/100 | orange/900 | Banner·Callout warning 배경 |
+| bg/positive/weak/enabled | green/100 | green/900 | Banner·Callout positive 배경 |
+| bg/informative/weak/enabled | sky/100 | sky/900 | Banner·Callout informative 배경 |
+| bg/transparent/default/pressed | static-black/a05 | static-white/a10 | 판 위 눌림 덧칠 (ListRow 눌림, 칩·옵션 선택+눌림) |
 | bg/static-white/solid/enabled | static-white/a80 | static-white/a80 | 잠금화면 슬라이더·캡슐 |
 | bg/static-white/weak/enabled | static-white/a60 | static-white/a60 | 하늘색 화면 빈 카드, 빈 카드 "+" 원 |
 | bg/overlay/default/enabled | static-dim/a65 | static-dim/a65 | 모달·바텀시트 뒤 딤 |
 | stroke · 테두리 | | | |
 | stroke/brand/weak/selected | yellow/400 | yellow/400 | 선택 테두리, 카메라 프리뷰 |
 | stroke/brand/solid/enabled | yellow/500 | yellow/500 | 홈 본인 카드 강조 |
-| stroke/critical/default/enabled | red/700 | red/300 | 입력창 오류 테두리 (자리만) |
+| stroke/critical/default/enabled | red/700 | red/300 | 입력창 오류 테두리 (TextField error) |
+| stroke/neutral/default/enabled | gray/600 | gray/500 | outlineStrong 버튼·칩, 체크박스·라디오 테두리 |
+| stroke/neutral/default/disabled | gray/300 | gray/800 | 비활성 테두리 (TextField·Checkbox·Radio) |
+| stroke/neutral/muted/enabled | gray/400 | gray/700 | 구분선, outlineWeak 칩, 촬영 후 셔터 고리 |
 
 ## 그라디언트
 
@@ -235,7 +253,7 @@ dimension/x{배수}
 
 `x1` = 4px. 반 단계는 `_5`예요. 간격과 크기가 같은 단계를 같이 써요.
 
-x0\_5 2 · x1 4 · x1\_5 6 · x2 8 · x2\_5 10 · x3 12 · x3\_5 14 · x4 16 · x4\_5 18 · x5 20 · x6 24 · x7 28 · x8 32 · x9 36 · x12 48 · x13 52 · x16 64 · x18 72
+x0\_5 2 · x1 4 · x1\_5 6 · x2 8 · x2\_5 10 · x3 12 · x3\_5 14 · x4 16 · x4\_5 18 · x5 20 · x6 24 · x7 28 · x8 32 · x9 36 · x10 40 · x11 44 · x12 48 · x13 52 · x16 64 · x18 72
 
 ### Semantic · 간격
 
@@ -272,8 +290,8 @@ SEED처럼 한 층만 있어요. 숫자가 클수록 둥글고, 그림자는 숫
 | radius/r6 | 28 | 바텀시트 |
 | radius/full | 9999 | 칩, 탭 바, 토글, 원형 |
 | 그림자 | | |
-| shadow/s1 | 0 1 4 0 · black α0.13 | 떠 있는 버튼 |
-| shadow/s2 | 0 4 10 3 · black α0.05 | 하단 탭 바 |
+| shadow/s1 | 0 1 4 0 · black α0.13 | 떠 있는 버튼, Slider 손잡이, 카메라 원형 버튼, 초대 + 버튼 |
+| shadow/s2 | 0 4 10 3 · black α0.05 | 하단 탭 바, Toast, Snackbar |
 | shadow/s3 | 0 4 16 0 · black α0.13 | 예비 |
 
 ## 컴포넌트 규칙 (토큰 아님)
@@ -289,6 +307,19 @@ SEED처럼 한 층만 있어요. 숫자가 클수록 둥글고, 그림자는 숫
 | 옵션 목록 항목 | 높이 72 (74에서 4의 배수로 맞춤) | dimension/x18, radius/r3, text-style/body/lg |
 | ActionButton 높이 | xsmall 32 · small 36 · medium 44 · large 52 | dimension/x8 · x9 · x11 · x13 |
 | Chip 높이 | small 32 · medium 36 · large 40. 칩은 medium 버튼(44)보다 작게 써요 | dimension/x8 · x9 · x10 |
+| ActionButton loading | 크기·색은 enabled와 같고, 아이콘·라벨은 숨기고 가운데 Loader(xsmall·small 16, medium·large 24)를 라벨 색으로 보여줘요. 누를 수 없어요 | Loader |
+| Toast | 버튼 없음, 3초 뒤 사라짐. 화면 아래쪽, BottomActionBar가 있으면 그 위로 12. 폭은 좌우 18을 뺀 FILL | bg/neutral/solid, fg/on-neutral/solid, text-style/body/sm, radius/r3, shadow/s2 |
+| Snackbar | 실행 버튼 1개(ActionButton ghost). 5초 뒤 사라지고 버튼을 누르면 바로 닫혀요. 위치는 Toast와 같아요. Tone은 앞 아이콘 색만 바꿔요 | bg/layer/floating, text-style/body/sm, radius/r3, shadow/s2 |
+| Tooltip · HelpBubble | Tooltip: 짧은 한 줄, 글자 길이만큼 늘어나요. HelpBubble: 폭 260, 설명은 줄바꿈, 닫기를 누를 때까지 남아요. Placement top·bottom × Arrow start·center·end | bg/neutral/solid, fg/on-neutral/solid, radius/r2 · r3, text-style/caption/md · label/sm |
+| Banner | 화면 위쪽(TopNavigation 아래), 폭 402 꽉 참, 둥글기 없음. 해결하거나 닫을 때까지 남아요. Tone 6가지 | bg/{tone}/weak/enabled, fg/{tone}/default/enabled, spacing/x/global-gutter |
+| Callout | 본문 폭 366(FILL) 둥근 판, 닫기 없음. **링크 글자는 한 줄이라 줄바꿈되지 않아요. 공백 포함 20자 이내**로 써요(글자 영역 302 기준 한글 최대 약 24자, 넘으면 잘려요) | bg/{tone}/weak/enabled, radius/r3, text-style/label/sm · caption/md |
+| TextField | 높이 52. 방 이름은 10자 제한이라 Count에 "0/10"처럼 보여줘요. focused 노란 테두리 2, error 빨간 테두리 + 빨간 도움말 | dimension/x13, radius/r3, stroke/brand/solid · stroke/critical · stroke/neutral/default/disabled, text-style/body/sm |
+| ListRow · ListHeader | 폭 402(화면 폭), 좌우 18. ListRow 위아래 16, 줄 구분은 Divider inset을 아래에. ListHeader small 위 24·아래 8, large 위 32·아래 12 | spacing/x/global-gutter, dimension/x4, bg/transparent/default/pressed, text-style/label/md · title/sm |
+| Checkbox · Radio | 24, 눌리는 영역은 44×44로 넓혀요. Checkbox box는 radius/r2, line은 체크만 | bg/brand/solid, fg/on-brand/solid, stroke/neutral/default · disabled |
+| Loader · Skeleton | Loader small 16 · medium 24 · large 40, Figma에는 멈춘 모양만(1바퀴 약 0.8초). Skeleton은 회색 판 하나, 반짝임 없음 | fg/neutral/subtle · fg/brand/default · fg/on-brand, bg/neutral/weak |
+| ProgressBar · Slider | ProgressBar thin 4 · regular 6, Fill 폭으로 남은 양을 표시. 카메라 인증은 neutral + Align center + Show Timer, 막대가 줄어들어요. Slider 막대 6, 손잡이 24(누르면 28), 값 말풍선은 Tooltip | dimension/x1 · x1_5, text-style/t13-bold · caption/md, bg/brand/solid, bg/neutral/weak, shadow/s1 |
+| 카메라 화면 | CameraShutter 72, CameraIconButton 원 48 + 라벨, PhotoFrame 366×458(4:5), 찍은 뒤 노란 테두리 4. 밝은 화면이라 일반 테마 토큰을 써요 | dimension/x18 · x12, radius/r6, stroke/brand/solid |
+| MemberCard 상태 | Status waiting·done·missed·off·empty, Size regular·compact. Mine 노란 테두리 2(empty에는 없음, 레이아웃에서 뺌). done은 사진 + 하단 페이드 + 이름·시각. empty는 InviteButton(44)을 누르면 바로 초대 공유 | stroke/brand/solid, gradient/photo/bottom-fade, text-style/label/sm |
 
 ### 터치 영역
 
