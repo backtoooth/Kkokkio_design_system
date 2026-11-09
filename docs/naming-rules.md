@@ -307,7 +307,7 @@ SEED처럼 한 층만 있어요. 숫자가 클수록 둥글고, 그림자는 숫
 | 옵션 목록 항목 | 높이 72 (74에서 4의 배수로 맞춤) | dimension/x18, radius/r3, text-style/body/lg |
 | ActionButton 높이 | xsmall 32 · small 36 · medium 50 · large 58 | dimension/x8 · x9 · x12_5 · x14_5 |
 | Chip 높이 | small 32 · medium 36 · large 40. 칩은 medium 버튼(44)보다 작게 써요 | dimension/x8 · x9 · x10 |
-| ActionButton ghost | 글자색은 fg/neutral/subtle (default에서 두 단계 약하게). disabled는 fg/neutral/default/disabled | fg/neutral/subtle |
+| ActionButton ghost | 글자색은 fg/neutral/subtle (default에서 두 단계 약하게), 굵기는 한 단계 낮춰 large text-style/label/md · 나머지 text-style/label/sm (SemiBold). disabled 글자색은 fg/neutral/default/disabled | fg/neutral/subtle |
 | ActionButton loading | 크기·색은 enabled와 같고, 아이콘·라벨은 숨기고 가운데 Loader(xsmall·small 16, medium·large 24)를 라벨 색으로 보여줘요. 누를 수 없어요 | Loader |
 | Toast | 버튼 없음, 3초 뒤 사라짐. 화면 아래쪽, BottomActionBar가 있으면 그 위로 12. 폭은 좌우 18을 뺀 FILL | bg/neutral/solid, fg/on-neutral/solid, text-style/body/sm, radius/r3, shadow/s2 |
 | Snackbar | 실행 버튼 1개(ActionButton ghost). 5초 뒤 사라지고 버튼을 누르면 바로 닫혀요. 위치는 Toast와 같아요. Tone은 앞 아이콘 색만 바꿔요 | bg/layer/floating, text-style/body/sm, radius/r3, shadow/s2 |
