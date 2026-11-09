@@ -161,7 +161,6 @@ SEED도 같은 방식이에요. **역할 칸이 `layer`면 면, 그 외는 채�
 | palette/sky/700 [새로] | #1F6FB5 | informative 글자 |
 | palette/sky/900 [새로] | #122B42 | 다크: informative 연한 배경 |
 | 크림 | | |
-| palette/cream/100 [새로] | #FBF9F4 | 화면 배경 (bg/layer/basement Light) |
 | palette/cream/200 | #FEEABA | 배경 그라디언트 끝색 |
 | 고정 (static) | | |
 | palette/static-white/default [고정] | #FFFFFF | 사진 위 글자 |
@@ -193,16 +192,16 @@ SEED도 같은 방식이에요. **역할 칸이 `layer`면 면, 그 외는 채�
 | fg/on-neutral/solid/enabled [새로] | gray/00 | gray/900 | 진한 판 위 글자 (Toast, Tooltip, HelpBubble, 검정 버튼) |
 | fg/on-critical/solid/enabled [새로] | static-white/default | static-white/default | 빨간 버튼 라벨 |
 | bg · 면 (layer) | | | |
-| bg/layer/basement/enabled [새로] | cream/100 | gray/900 | 화면 배경 (흰 카드·회색 판과 구분되게 크림) |
+| bg/layer/basement/enabled | gray/100 | gray/900 | 화면 배경 |
 | bg/layer/default/enabled | gray/00 | gray/850 | 옵션 항목, 요일 버튼, 칩(비선택), 홈 카드, 토글 손잡이 |
 | bg/layer/default/pressed [새로] | gray/300 | gray/800 | 흰 표면 눌림 (화면 배경과 구분되게 gray/100 → 300) |
 | bg/layer/floating/enabled | gray/00 | gray/800 | 바텀시트, 권한 팝업, 미션 성공 모달 |
 | bg/layer/glass/enabled [새로] | static-white/a60 | gray-alpha/800-a80 | 하단 탭 바 (반투명, 다크에서 어두운 유리로 바뀜) |
 | bg · 채움 | | | |
-| bg/neutral/weak/enabled [새로] | gray/200 | gray/700 | 회색 버튼, 홈 빈 카드, 잠금화면 정지 버튼 |
-| bg/neutral/weak/pressed [새로] | gray/300 | gray/650 | 회색 버튼 눌림 |
-| bg/neutral/weak/selected [새로] | gray/200 | gray/700 | 하단 탭 선택 표시 |
-| bg/neutral/weak/disabled [새로] [기억] | gray/200 | gray/700 | 비활성 버튼 |
+| bg/neutral/weak/enabled [새로] | gray/300 | gray/700 | 회색 버튼, 홈 빈 카드, 잠금화면 정지 버튼 |
+| bg/neutral/weak/pressed [새로] | gray/400 | gray/650 | 회색 버튼 눌림 |
+| bg/neutral/weak/selected [새로] | gray/300 | gray/700 | 하단 탭 선택 표시 |
+| bg/neutral/weak/disabled [새로] [기억] | gray/300 | gray/700 | 비활성 버튼 |
 | bg/brand/solid/enabled | yellow/400 | yellow/400 | 주요 버튼, 허용 버튼, 카메라 업로드 |
 | bg/brand/solid/pressed | yellow/500 | yellow/500 | 노란 버튼 눌림 |
 | bg/brand/solid/selected | yellow/400 | yellow/400 | "평일" 칩 선택, 토글 켜짐 |

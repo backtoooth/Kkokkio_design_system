@@ -142,16 +142,16 @@ palette/{계열}/{단계}
 | fg/on-neutral/solid/enabled | gray/00 | gray/900 | 진한 판 위 글자 (Toast, Tooltip, HelpBubble, 검정 버튼) |
 | fg/on-critical/solid/enabled | static-white/default | static-white/default | 빨간 버튼 라벨 |
 | bg · 면 (layer) | | | |
-| bg/layer/basement/enabled | cream/100 | gray/900 | 화면 배경 (흰 카드·회색 판과 구분되게 크림) |
+| bg/layer/basement/enabled | gray/100 | gray/900 | 화면 배경 |
 | bg/layer/default/enabled | gray/00 | gray/850 | 옵션 항목, 요일 버튼, 칩, 홈 카드 |
 | bg/layer/default/pressed | gray/300 | gray/800 | 흰 표면 눌림 |
 | bg/layer/floating/enabled | gray/00 | gray/800 | 바텀시트, 모달 |
 | bg/layer/glass/enabled | static-white/a60 | gray-alpha/800-a80 | 하단 탭 바 (반투명) |
 | bg · 채움 | | | |
-| bg/neutral/weak/enabled | gray/200 | gray/700 | 회색 버튼, 홈 빈 카드, 정지 버튼 |
-| bg/neutral/weak/pressed | gray/300 | gray/650 | 회색 버튼 눌림 |
-| bg/neutral/weak/selected | gray/200 | gray/700 | 하단 탭 선택 표시 |
-| bg/neutral/weak/disabled | gray/200 | gray/700 | 비활성 버튼 |
+| bg/neutral/weak/enabled | gray/300 | gray/700 | 회색 버튼, 홈 빈 카드, 정지 버튼 |
+| bg/neutral/weak/pressed | gray/400 | gray/650 | 회색 버튼 눌림 |
+| bg/neutral/weak/selected | gray/300 | gray/700 | 하단 탭 선택 표시 |
+| bg/neutral/weak/disabled | gray/300 | gray/700 | 비활성 버튼 |
 | bg/brand/solid/enabled | yellow/400 | yellow/400 | 주요 버튼 |
 | bg/brand/solid/pressed | yellow/500 | yellow/500 | 노란 버튼 눌림 |
 | bg/brand/solid/selected | yellow/400 | yellow/400 | 칩 선택, 토글 켜짐 |
