@@ -521,11 +521,11 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | 컴포넌트 | 언제 쓰나 | 속성 · 값 |
 | --- | --- | --- |
 | Loader | 끝을 모르는 짧은 기다림 | Size **small** 16 · medium 24 · large 40 / Tone **neutral** · brand · onSolid (노란 버튼 위) |
-| ProgressBar | 진행 정도·남은 시간 | Orientation **horizontal** · vertical / Size **thin** 4 · regular 6 · thick 8 (세로형 전용) / Tone **brand** · neutral · critical (남은 시간 3분 이하) / Align **start** · center · end (세로형 전용) / Show Timer **false** / Show Message **true** (가로형만) / Time · Message |
+| ProgressBar | 진행 정도·남은 시간 | Orientation **horizontal** · vertical / Size **regular** 6 (하나뿐) / Tone **brand** · critical (남은 시간 3분 이하) / Align **start** · center (가로형) · end (세로형) / Show Timer **false** / Show Message **true** (가로형만) / Time · Message |
 | Skeleton | 내용 자리를 미리 보여줄 때 | Shape **rect** · circle · text |
 
 - Figma에는 멈춘 모양만 있어요. 회전이나 막대가 줄어드는 움직임은 그리지 않아요.
-- **세로형 ProgressBar:** 카메라 미리보기 오른쪽에 세로로 놓아요(Orientation=vertical, Size=thick 두께 8, Align=end). 높이는 미리보기 높이에 맞춰 FILL. 막대는 아래에서부터 남은 만큼 채워져요. Show Timer를 켜면 시간 배지(`title/lg`, 세로로 회전, 알약 모양)가 막대 아래쪽 옆에 붙어요.
+- **세로형 ProgressBar:** 카메라 미리보기 오른쪽에 세로로 놓아요(Orientation=vertical, Size=regular 두께 6, Align=end). 높이는 미리보기 높이에 맞춰 FILL. 막대는 아래에서부터 남은 만큼 채워져요. 남은 양은 Track의 위쪽 여백으로 조절해요(위쪽 여백 = 전체 높이 × 지난 비율, 예: 3:00이면 높이 660 × 0.7 = 462). Show Timer를 켜면 시간 배지(`title/lg`, 세로로 회전, 알약 모양)가 막대 아래쪽 옆에 붙어요.
 - **카메라 인증 시간:** 10분이에요. 촬영 화면에서 업로드 확인 화면까지 같은 10분이 계속 흘러요(업로드 확인 화면은 가로형 ProgressBar). 남은 시간이 **3분 이하**가 되면 Tone=critical로 바꿔요: 막대와 시간 배지 배경이 빨강(`bg/critical/solid`), 배지 글자는 `fg/on-critical`, 가로형 시간 글자는 `fg/critical`.
 - **반례:** 버튼 로딩에 Loader를 따로 얹음(→ ActionButton State=loading) · 반짝이는 Skeleton 추가.
 
