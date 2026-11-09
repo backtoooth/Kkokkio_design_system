@@ -214,7 +214,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | 07 Communication · 알림·안내 | NotificationBadge, Toast, Snackbar, Banner, Callout, Tooltip, HelpBubble |
 | 08 Status · 진행·로딩 | Loader, ProgressBar, Skeleton |
 | 09 Content · 표시 | Avatar, ScreenTitle |
-| 10 Kkokkio · 꼬끼오 전용 | InviteButton, MemberCard, CameraShutter, CameraIconButton, PhotoFrame |
+| 10 Kkokkio · 꼬끼오 전용 | InviteButton, MemberCard, CameraShutter, CameraIconButton, CameraFrame, PhotoThumbnail |
 | 11 Icons · 아이콘 | Icon/Alarm · Icon/Record · Icon/Settings (브랜드), apple · kakao (SNS) |
 
 각 컴포넌트는 같은 형식으로 적었어요: **언제 쓰나 · 속성과 값 · 확인 · 정상 · 반례.** 속성 표의 굵은 값이 기본값이에요.
@@ -566,13 +566,14 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 
 빈자리 카드의 "+" (44, 흰 원 + shadow/s1). State **enabled** · pressed. 누르면 바로 공유 시트를 열어요.
 
-#### CameraShutter · CameraIconButton · PhotoFrame
+#### CameraShutter · CameraIconButton · CameraFrame · PhotoThumbnail
 
 | 컴포넌트 | 속성 · 값 |
 | --- | --- |
 | CameraShutter (88) | State **enabled** · pressed · captured (찍은 뒤 회색) · disabled |
 | CameraIconButton (원 48 + 라벨) | Tone **neutral** · brand (올리기) / State **enabled** · pressed · disabled / Label · Show Label (**true**) · Icon (선 굵기 2) |
-| PhotoFrame (366×458, 4:5, r6) | State **preview** · captured (노란 테두리 4) / Photo Slot |
+| CameraFrame (402×509, 사진 382×509 = 4:3, r6) | 촬영 미리보기 틀. Photo Slot(카메라 화면) + 오른쪽 세로 ProgressBar(노출: Tone · Show Timer · Time, 남은 양은 Track 위쪽 여백). 3·4명 방 카드 가이드는 **포함하지 않고** 인스턴스의 Photo 슬롯 안, 사진 위에 얹어요 |
+| PhotoThumbnail (366×275, 4:3, r6) | 업로드 확인 화면의 찍은 사진. Photo Slot + 노란 테두리 1(`stroke/brand/weak/selected`). 폭 FILL, 비율 4:3 유지 |
 
 - **반례:** 카메라 화면을 고정 검정 토큰으로 만듦(카메라 화면은 밝은 화면이라 일반 테마 토큰을 써요) · 셔터를 ActionButton으로 대체.
 
