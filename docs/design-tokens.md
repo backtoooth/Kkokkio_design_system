@@ -161,6 +161,7 @@ SEED도 같은 방식이에요. **역할 칸이 `layer`면 면, 그 외는 채�
 | palette/sky/700 [새로] | #1F6FB5 | informative 글자 |
 | palette/sky/900 [새로] | #122B42 | 다크: informative 연한 배경 |
 | 크림 | | |
+| palette/cream/100 [새로] | #FBF9F4 | 화면 배경 (bg/layer/basement Light) |
 | palette/cream/200 | #FEEABA | 배경 그라디언트 끝색 |
 | 고정 (static) | | |
 | palette/static-white/default [고정] | #FFFFFF | 사진 위 글자 |
@@ -192,7 +193,7 @@ SEED도 같은 방식이에요. **역할 칸이 `layer`면 면, 그 외는 채�
 | fg/on-neutral/solid/enabled [새로] | gray/00 | gray/900 | 진한 판 위 글자 (Toast, Tooltip, HelpBubble, 검정 버튼) |
 | fg/on-critical/solid/enabled [새로] | static-white/default | static-white/default | 빨간 버튼 라벨 |
 | bg · 면 (layer) | | | |
-| bg/layer/basement/enabled | gray/100 | gray/900 | 화면 배경 |
+| bg/layer/basement/enabled [새로] | cream/100 | gray/900 | 화면 배경 (흰 카드·회색 판과 구분되게 크림) |
 | bg/layer/default/enabled | gray/00 | gray/850 | 옵션 항목, 요일 버튼, 칩(비선택), 홈 카드, 토글 손잡이 |
 | bg/layer/default/pressed [새로] | gray/300 | gray/800 | 흰 표면 눌림 (화면 배경과 구분되게 gray/100 → 300) |
 | bg/layer/floating/enabled | gray/00 | gray/800 | 바텀시트, 권한 팝업, 미션 성공 모달 |
@@ -314,7 +315,7 @@ font-weight/regular 400 · font-weight/medium 500 · font-weight/semibold 600 ·
 | text-style/title/md | text-style/t8-bold | 24 / 32 Bold | 온보딩 질문 제목, 바텀시트 제목, 내용 대화상자(Dialog) 제목 (미션 성공 포함) |
 | text-style/title/sm | text-style/t7-bold | 22 / 30 Bold | 확인 대화상자(AlertDialog) 제목 (권한 팝업) |
 | 버튼·라벨 (크기별) | | | |
-| text-style/label/lg | text-style/t5-bold | 18 / 24 Bold | 큰 버튼 (높이 64·52) |
+| text-style/label/lg | text-style/t5-bold | 18 / 24 Bold | 큰 버튼 (large 58) |
 | text-style/label/md | text-style/t5-semibold | 18 / 24 Semibold | 중간 버튼 (높이 44): 요일 버튼 선택 |
 | text-style/label/sm | text-style/t3-semibold | 14 / 19 Semibold | 작은 버튼: 칩 선택, 카드 이름 |
 | text-style/label/xs | text-style/t1-semibold | 11 / 15 Semibold | 하단 탭 라벨 선택 |
@@ -347,7 +348,7 @@ font-weight/regular 400 · font-weight/medium 500 · font-weight/semibold 600 ·
 
 ### Primitive · SEED 방식 (x1 = 4px)
 
-dimension/x0\_5 = 2 · dimension/x1 = 4 · dimension/x1\_5 = 6 · dimension/x2 = 8 · dimension/x2\_5 = 10 · dimension/x3 = 12 · dimension/x3\_5 = 14 · dimension/x4 = 16 · dimension/x4\_5 = 18 · dimension/x5 = 20 · dimension/x6 = 24 · dimension/x7 = 28 · dimension/x8 = 32 · dimension/x9 = 36 · dimension/x10 = 40 · dimension/x11 = 44 · dimension/x12 = 48 · dimension/x13 = 52 · dimension/x16 = 64 · dimension/x18 = 72
+dimension/x0\_5 = 2 · dimension/x1 = 4 · dimension/x1\_5 = 6 · dimension/x2 = 8 · dimension/x2\_5 = 10 · dimension/x3 = 12 · dimension/x3\_5 = 14 · dimension/x4 = 16 · dimension/x4\_5 = 18 · dimension/x5 = 20 · dimension/x6 = 24 · dimension/x7 = 28 · dimension/x8 = 32 · dimension/x9 = 36 · dimension/x10 = 40 · dimension/x11 = 44 · dimension/x12 = 48 · dimension/x12\_5 = 50 · dimension/x13 = 52 · dimension/x14\_5 = 58 · dimension/x16 = 64 · dimension/x18 = 72
 
 ### Semantic 4개
 
@@ -406,19 +407,20 @@ dimension/x0\_5 = 2 · dimension/x1 = 4 · dimension/x1\_5 = 6 · dimension/x2 =
 | 컴포넌트 | 규칙 | 쓰는 토큰 |
 | --- | --- | --- |
 | **바텀시트** | 화면 좌우 바깥 8, 안쪽 좌우 28. 폭 = 화면 폭 − 16 (402에서 386). 뒤에 딤, 그림자 없음 | dimension/x2 · x7, radius/r6, bg/layer/floating, bg/overlay/default |
-| **모달·팝업** [SEED 방식] | 폰: 폭 = 안전 영역 폭의 **90%** (402에서 362, 양옆 20). 태블릿(md 이상): 폭 **480**, 화면 끝과 최소 20. 최대 높이 화면의 80%, 넘치면 안쪽 스크롤. 안쪽 24, 설명–버튼 32. **AlertDialog**(확인): 제목 title/sm, 제목–설명 10, **가운데 정렬**. **Dialog**(내용): 제목 title/md, 제목–설명 6, 왼쪽 정렬, 내용 슬롯(최소 높이 120). 버튼은 ActionButton large(높이 52), 2개면 꽉 채움·간격 8. 뒤에 딤, 그림자 없음 | dimension/x6 · x8 · x2_5 · x1_5 · x2 · x13 (버튼 높이), radius/r5 · r4 (버튼), text-style/title/sm · title/md, text-style/body/md, bg/layer/floating, bg/overlay/default |
+| **모달·팝업** [SEED 방식] | 폰: 폭 = 안전 영역 폭의 **90%** (402에서 362, 양옆 20). 태블릿(md 이상): 폭 **480**, 화면 끝과 최소 20. 최대 높이 화면의 80%, 넘치면 안쪽 스크롤. 안쪽 24, 설명–버튼 32. **AlertDialog**(확인): 제목 title/sm, 제목–설명 10, **가운데 정렬**. **Dialog**(내용): 제목 title/md, 제목–설명 6, 왼쪽 정렬, 내용 슬롯(최소 높이 120). 버튼은 ActionButton large(높이 58), 2개면 꽉 채움·간격 8. 뒤에 딤, 그림자 없음 | dimension/x6 · x8 · x2_5 · x1_5 · x2 · x14_5 (버튼 높이), radius/r5 · r4 (버튼), text-style/title/sm · title/md, text-style/body/md, bg/layer/floating, bg/overlay/default |
 | **홈 카드 (멤버 그리드)** | 인원별 배치 **확정**. 2명: 1열×2, 366×285 · 3명: 1열×3, 366×187.3 · 4명: 1열×4, 366×138.5 · 5·6명: 2열×3, 179×138.5 · 7·8명: 2열×4, 179×138.5. 5~8명은 `Size=compact`. 한 화면의 카드는 모두 같은 크기, 화면 높이 874 고정·스크롤 없음. 2~4명·7~8명은 하단 탭 위 여백 8, 5·6명은 7·8명과 같은 카드 크기를 써서 아래가 남아요. 홀수면 마지막 카드는 왼쪽 칸. 세로로 찍은 사진을 카드에 꽉 채워 잘라 보여줘요 | dimension/x2, spacing/x/global-gutter, radius/r5 |
 | **홈 카드 배경 일러스트** | 캔버스 **1440 × 1120 (9:7)**, 중심 (720, 560). 카드를 꽉 채우고(FILL) 가운데 기준으로 잘림. 보이는 세로 범위: 2명·5~8명 거의 전체, 3명 y 192~928, 4명 y 288~832. **잘리지 않는 영역**(필수) 가로 전체 × y 288~832. **얼굴 안전영역**(권장) 가로 전체 × y 445~675 → 마스코트 얼굴은 중심에 지름 230 이하. 위 y 288~445·아래 y 675~832는 배지·이름 글자 자리(4명 카드 기준). empty 카드에는 얼굴 그림을 쓰지 않음. **크기별 확대**: 이미지는 1장, MemberCard `Size=regular`(2~4명, 1배)와 `Size=compact`(5~8명, 179×138.5, 같은 이미지를 가운데 기준 **2배 확대**). 2배일 때 보이는 범위 x 360~1080 · y 281~839, 얼굴(지름 230)은 약 58px로 2~4명 카드와 같은 크기이고 위·아래 글자 자리와 겹치지 않음. 바깥 장식은 잘려도 됨. 카드 글자 자리가 바뀌면 다시 계산 | Figma: Components › Illustration Guide · MemberCard 배경 (9:7) |
 | **옵션 목록 항목** | 높이 **72** (74에서 4의 배수로 맞춤) | dimension/x18, radius/r3, text-style/body/lg |
-| **ActionButton 높이** | xsmall 32 · small 36 · medium 44 · large 52. 눌리는 영역은 최소 44×44 | dimension/x8 · x9 · x11 · x13 |
+| **ActionButton 높이** | xsmall 32 · small 36 · medium 50 · large 58. 눌리는 영역은 최소 44×44 | dimension/x8 · x9 · x12_5 · x14_5 |
 | **Chip 높이** | small 32 · medium 36 · large 40. 칩은 medium 버튼(44)보다 작게 써요 | dimension/x8 · x9 · x10 |
+| **ActionButton ghost** | 글자색은 fg/neutral/subtle (default에서 두 단계 약하게). disabled는 fg/neutral/default/disabled | fg/neutral/subtle |
 | **ActionButton loading** | 크기·색은 enabled와 같고, 아이콘·라벨은 숨기고 가운데 Loader(xsmall·small 16, medium·large 24)를 라벨 색으로 보여줘요. 누를 수 없어요 | Loader |
 | **Toast** | 버튼 없음, 3초 뒤 사라짐. 화면 아래쪽, BottomActionBar가 있으면 그 위로 12. 폭은 좌우 18을 뺀 FILL | bg/neutral/solid, fg/on-neutral/solid, text-style/body/sm, radius/r3, shadow/s2 |
 | **Snackbar** | 실행 버튼 1개(ActionButton ghost). 5초 뒤 사라지고 버튼을 누르면 바로 닫혀요. 위치는 Toast와 같아요. Tone은 앞 아이콘 색만 바꿔요 | bg/layer/floating, text-style/body/sm, radius/r3, shadow/s2 |
 | **Tooltip · HelpBubble** | Tooltip: 짧은 한 줄, 글자 길이만큼 늘어나요. HelpBubble: 폭 260, 설명은 줄바꿈, 닫기를 누를 때까지 남아요. Placement top·bottom × Arrow start·center·end | bg/neutral/solid, fg/on-neutral/solid, radius/r2 · r3, text-style/caption/md · label/sm |
 | **Banner** | 화면 위쪽(TopNavigation 아래), 폭 402 꽉 참, 둥글기 없음. 해결하거나 닫을 때까지 남아요. Tone 6가지 | bg/{tone}/weak/enabled, fg/{tone}/default/enabled, spacing/x/global-gutter |
 | **Callout** | 본문 폭 366(FILL) 둥근 판, 닫기 없음. **링크 글자는 한 줄이라 줄바꿈되지 않아요. 공백 포함 20자 이내**로 써요(글자 영역 302 기준 한글 최대 약 24자, 넘으면 잘려요) | bg/{tone}/weak/enabled, radius/r3, text-style/label/sm · caption/md |
-| **TextField** | 높이 52. 방 이름은 10자 제한이라 Count에 "0/10"처럼 보여줘요. focused 노란 테두리 2, error 빨간 테두리 + 빨간 도움말 | dimension/x13, radius/r3, stroke/brand/solid · stroke/critical · stroke/neutral/default/disabled, text-style/body/sm |
+| **TextField** | 높이 52. 입력 칸은 흰 판 + 테두리(enabled stroke/neutral/muted 1, disabled stroke/neutral/default/disabled 1)이고 입력 전후 모양이 같아요. 방 이름은 10자 제한이라 Count에 "0/10"처럼 보여줘요. focused 노란 테두리 2, error 빨간 테두리 + 빨간 도움말 | dimension/x13, radius/r3, stroke/brand/solid · stroke/critical · stroke/neutral/default/disabled · stroke/neutral/muted, bg/layer/default, text-style/body/sm |
 | **ListRow · ListHeader** | 폭 402(화면 폭), 좌우 18. ListRow 위아래 16, 줄 구분은 Divider inset을 아래에. ListHeader small 위 24·아래 8, large 위 32·아래 12 | spacing/x/global-gutter, dimension/x4, bg/transparent/default/pressed, text-style/label/md · title/sm |
 | **Checkbox · Radio** | 24, 눌리는 영역은 44×44로 넓혀요. Checkbox box는 radius/r2, line은 체크만 | bg/brand/solid, fg/on-brand/solid, stroke/neutral/default · disabled |
 | **Loader · Skeleton** | Loader small 16 · medium 24 · large 40, Figma에는 멈춘 모양만(1바퀴 약 0.8초). Skeleton은 회색 판 하나, 반짝임 없음 | fg/neutral/subtle · fg/brand/default · fg/on-brand, bg/neutral/weak |
