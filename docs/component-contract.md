@@ -521,7 +521,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | 컴포넌트 | 언제 쓰나 | 속성 · 값 |
 | --- | --- | --- |
 | Loader | 끝을 모르는 짧은 기다림 | Size **small** 16 · medium 24 · large 40 / Tone **neutral** · brand · onSolid (노란 버튼 위) |
-| ProgressBar | 진행 정도·남은 시간 | Orientation **horizontal** · vertical / Size **regular** 6 (하나뿐) / Tone **brand** · critical (남은 시간 3분 이하) / Align **start** · center (가로형) · end (세로형) / Show Timer **false** / Show Message **true** (가로형만) / Time · Message |
+| ProgressBar | 진행 정도·남은 시간 | Orientation **horizontal** · vertical / Size **regular** 6 (하나뿐) / Tone **brand** · neutral · critical (남은 시간 3분 이하) / Align **start** · center (가로형) · end (세로형) / Show Timer **false** / Show Message **true** (가로형만) / Time · Message |
 | Skeleton | 내용 자리를 미리 보여줄 때 | Shape **rect** · circle · text |
 
 - Figma에는 멈춘 모양만 있어요. 회전이나 막대가 줄어드는 움직임은 그리지 않아요.
