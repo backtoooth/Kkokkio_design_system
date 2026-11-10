@@ -208,7 +208,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | 섹션 | 컴포넌트 |
 | --- | --- |
 | 01 Actions · 버튼 | ActionButton, BottomActionBar |
-| 02 Selection · 고르기 | Checkbox, Radio, Switch, Chip, WeekdayToggle, SelectBox |
+| 02 Selection · 고르기 | Checkbox, Radio, Switch, Chip, WeekdayToggle, SelectBox, RadioBox |
 | 03 Input · 입력 | TextField, HeroTextField, QuantityPicker, Slider |
 | 04 Navigation · 이동 | StepIndicator, StepNavigation, TopNavigation, BottomNavigationItem, BottomNavigation |
 | 05 Layout · 목록·구분 | Divider, ListHeader, ListRow |
@@ -330,6 +330,23 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | Label | Text (길면 줄바꿈) |
 
 - **반례:** "직접 입력하기"를 SelectBox 안에 입력칸으로 바꿈 → TextField를 따로 씀.
+
+#### RadioBox
+
+**언제 쓰나:** 화면에서 갈 길처럼 큰 선택지 중 하나를 고를 때(분기점: 방 만들기 / 초대 링크로 참여하기). 제목 + 설명 + 오른쪽 라디오. 폭 FILL. 업계에서는 Radio Card, SEED에서는 Radio Select Box라고 불러요. 짧은 옵션 목록은 SelectBox.
+
+| 속성 | 종류 | 값 |
+| --- | --- | --- |
+| Title | Text | 선택지 이름 |
+| Description | Text | 한두 줄 설명, 길면 줄바꿈 |
+| Show Description | Boolean | **true** |
+| Selected | Variant | **false** · true (안의 Radio가 Checked=true) |
+| State | Variant | **enabled** · pressed |
+
+- 선택 안 됨: 바탕 `bg/layer/default`(눌림 `bg/layer/default/pressed`), 테두리 없음. 선택됨: 바탕 `bg/brand/weak/selected` + 테두리 1 `stroke/brand/weak/selected`, 눌림은 `bg/transparent/default/pressed` 덧칠.
+- 여백 좌우 `dimension/x5`(20)·위아래 `dimension/x8`(32), 제목–설명 `dimension/x1_5`, 글자–라디오 `dimension/x3`, 둥글기 `radius/r5`. 제목 `label/lg`, 설명 `caption/md`.
+- 카드 사이는 `spacing/y/between-list`. 06 분기점은 고르면 바로 다음 화면으로 넘어가서 Selected=false로 시작해요.
+- 나중에 SelectBox와 합칠지 검토해요(SEED는 한 컴포넌트로 체크·라디오를 나눠요).
 
 ---
 

@@ -214,7 +214,7 @@ rounded:
 | 섹션 | 컴포넌트 | 언제 써요 |
 | --- | --- | --- |
 | [01 Actions](docs/component-contract.md#01-actions--버튼) | ActionButton, BottomActionBar | 행동을 실행할 때. 화면 맨 아래 행동은 BottomActionBar |
-| [02 Selection](docs/component-contract.md#02-selection--고르기) | Checkbox, Radio, Switch, Chip, WeekdayToggle, SelectBox | 고를 때. 바로 적용되는 켜기·끄기는 Switch, 큰 선택지는 SelectBox |
+| [02 Selection](docs/component-contract.md#02-selection--고르기) | Checkbox, Radio, Switch, Chip, WeekdayToggle, SelectBox, RadioBox | 고를 때. 바로 적용되는 켜기·끄기는 Switch, 옵션 목록은 SelectBox, 화면의 갈림길처럼 큰 선택지(제목 + 설명)는 RadioBox |
 | [03 Input](docs/component-contract.md#03-input--입력) | TextField, HeroTextField, QuantityPicker, Slider | 입력할 때. 글자 쓰기가 화면의 주요 행동이면 HeroTextField |
 | [04 Navigation](docs/component-contract.md#04-navigation--이동) | StepIndicator, StepNavigation, TopNavigation, BottomNavigation(Item) | 단계가 있는 흐름의 상단은 StepNavigation, 단계 없는 화면의 상단(뒤로 가기·화면 이름·닫기)은 TopNavigation, 홈 하단은 BottomNavigation |
 | [05 Layout](docs/component-contract.md#05-layout--목록구분) | Divider, ListHeader, ListRow | 설정 같은 목록 |
