@@ -585,7 +585,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | 컴포넌트 | 언제 쓰나 | 속성 · 값 |
 | --- | --- | --- |
 | Avatar | 사람 표시 (20) | Type **placeholder** · image (둘 다 bg/neutral/muted 바탕) |
-| ScreenTitle | 질문형 화면 제목 블록 | Size **regular** (마스코트 88×110) · small (마스코트 48×60, 제목 묶음 높이에 맞춤) / Show Mascot **true** / Mascot (Slot, 4:5, 움직이는 캐릭터 첫 장면) / Title (`title/md`) / Description (`body/sm`) / Show Description **true** (끄면 제목만) |
+| ScreenTitle | 질문형 화면 제목 블록 | Size **regular** (마스코트 88×110) · small (마스코트 60×60 정사각형, 제목 묶음 높이에 맞춤) / Show Mascot **true** / Mascot (Slot, regular 4:5, 움직이는 캐릭터 첫 장면) / Title (`title/md`) / Description (`body/sm`) / Show Description **true** (끄면 제목만) |
 
 - **반례:** 제목을 텍스트 레이어로 따로 쌓음 · 마스코트를 슬롯 밖에 겹쳐 놓음.
 
