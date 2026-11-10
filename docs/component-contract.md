@@ -529,7 +529,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | --- | --- |
 | Actions | **single** · double |
 | Title · Description | Text |
-| Content | Slot (최소 높이 120) |
+| Content | Slot (최소 높이 없음, 내용 높이에 맞춰요) |
 
 - **시각 보정:** BottomSheet·AlertDialog·Dialog의 제목·설명·내용 슬롯은 버튼보다 좌우 2(`dimension/x0_5`) 안쪽에 둬요. 버튼 모서리가 둥글어 글자가 바깥으로 나와 보이는 것을 맞춰요.
 - **공통 반례:** 딤을 컴포넌트 안에 넣음 · 그림자 추가 · 버튼을 직접 그림 · AlertDialog에 이미지를 넣음(→ Dialog).
@@ -841,7 +841,6 @@ Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 �
 | StepIndicator가 5칸 고정 | 5단계 흐름에만 써요 | 칸 수 변형 |
 | 항목–값 줄(확인 시트) 컴포넌트 없음 | 텍스트 + 글자 스타일 + 토큰으로 그려요 | ListRow Trailing에 화살표 없는 `text` 추가 |
 | TextField Count가 도움말 줄 안에 있음 | 도움말을 숨기면 글자 수도 숨겨져요 | Count를 Label 줄로 옮기거나 별도 Boolean |
-| Dialog Content 슬롯 최소 높이 120 | 입력칸 하나만 넣으면 아래가 비어요 | 최소 높이 제거 |
 | Callout 아이콘이 Tone마다 같음 | 기본 아이콘은 모든 Tone이 `information-circle`이에요(Icon 속성을 Tone이 함께 써요). 오류는 화면에서 Icon을 `alert-circle`로 바꿔요 | Tone별 기본 아이콘 |
 | Callout Message 색이 토큰이 아님 | 예외로 #111111 · 70%. 다크 모드에서 바뀌지 않아요 | 다크 모드를 쓰기 전에 토큰 연결 검토 |
 | CameraIconButton 흰 원 | 흰 배경 위에서 잘 안 보여요 | 카메라 화면 밖에서는 쓰지 않아요 |
