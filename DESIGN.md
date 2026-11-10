@@ -52,6 +52,7 @@ colors:
   "stroke/neutral/default/enabled": "#949494"  # palette/gray/600
   "stroke/neutral/default/disabled": "#E8E8E8" # palette/gray/300
   "stroke/neutral/muted/enabled": "#DDDDDD"    # palette/gray/400
+  "stroke/neutral/weak/enabled": "#C4C4C4"     # palette/gray/500
   "stroke/brand/solid/enabled": "#F5E054"      # palette/yellow/500
   "stroke/brand/weak/selected": "#FFED76"      # palette/yellow/400
   "stroke/critical/default/enabled": "#CC3334" # palette/red/700
@@ -162,7 +163,7 @@ rounded:
 
 ## Colors
 
-- **Semantic만 써요.** Primitive(`palette/…`)는 화면에 직접 쓰지 않아요. 이름은 `속성/역할/변형/상태` 순서예요. 읽는 법은 [Component Contract › 2.2](docs/component-contract.md#22-색-semantic-47개-넣을-수-있는-값-전부)에 있어요.
+- **Semantic만 써요.** Primitive(`palette/…`)는 화면에 직접 쓰지 않아요. 이름은 `속성/역할/변형/상태` 순서예요. 읽는 법은 [Component Contract › 2.2](docs/component-contract.md#22-색-semantic-48개-넣을-수-있는-값-전부)에 있어요.
 - **노랑(brand)은 주요 행동과 선택에 써요.** 한 화면에 노란 주요 버튼(`bg/brand/solid`)은 하나예요.
 - **화면 배경은 화면 유형에 따라 정해요.** 방 만들기 질문, 홈 알람 대기, 촬영은 `bg/layer/basement`예요. 과업을 끝낸 화면(방 생성 완료, 업로드 확인)과 권한 시작·알림은 `gradient/screen/yellow`예요. 카메라 권한은 `gradient/screen/sky`, 미션 시작 안내와 홈 미션 인증 후는 `gradient/screen/sky-cream`이에요. 전체 표는 [Component Contract › 5.2](docs/component-contract.md#52-정상-사용-예시-화면-단위)에 있어요.
 - **상태 색은 역할대로 써요.** `critical` 오류·위험, `warning` 주의, `positive` 성공, `informative` 안내예요. 카메라 남은 시간이 3분 이하가 되면 `critical`로 바뀌어요.
@@ -170,7 +171,7 @@ rounded:
 - **카메라 화면도 밝은 화면이라 일반 테마 토큰을 써요.**
 - **소셜 로그인(Apple · 카카오)은 토큰을 쓰지 않아요.** 각 브랜드의 고유 색을 그대로 써요. 기준은 `11 Icons`의 `apple` · `kakao` 컴포넌트예요.
 - **Callout Message 글자색은 예외예요.** 토큰이 아닌 지정 색(#111111 · 70%)이라 다크 모드에서 바뀌지 않아요. Callout 테두리와 아이콘은 Tone 색을 따라가요.
-- **글자 대비:** 글자 4.5:1, 큰 글자·아이콘·테두리 3:1(비활성 제외)이에요. Semantic 조합을 그대로 쓰면 통과해요.
+- **글자 대비:** 글자 4.5:1, 큰 글자·아이콘·테두리 3:1(비활성 제외)이에요. Radio 선택 안 됨 테두리(`stroke/neutral/weak`)는 결정에 따른 예외예요. Semantic 조합을 그대로 쓰면 통과해요.
 
 ## Typography
 

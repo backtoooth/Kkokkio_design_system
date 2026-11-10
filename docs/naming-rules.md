@@ -177,6 +177,7 @@ palette/{계열}/{단계}
 | stroke/neutral/default/enabled | gray/600 | gray/500 | outlineStrong 버튼·칩, 체크박스·라디오 테두리 |
 | stroke/neutral/default/disabled | gray/300 | gray/800 | 비활성 테두리 (TextField·Checkbox·Radio) |
 | stroke/neutral/muted/enabled | gray/400 | gray/700 | 구분선, outlineWeak 칩, 촬영 후 셔터 고리 |
+| stroke/neutral/weak/enabled | gray/500 | gray/650 | Radio 선택 안 됨 테두리 |
 
 ## 그라디언트
 
