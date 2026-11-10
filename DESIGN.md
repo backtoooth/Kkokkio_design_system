@@ -221,7 +221,7 @@ rounded:
 | [06 Presentation](docs/component-contract.md#06-presentation--떠-있는-판) | Grabber, BottomSheet, AlertDialog, Dialog | 화면 위에 떠서 확인·선택을 받을 때. 이미지가 있으면 Dialog |
 | [07 Communication](docs/component-contract.md#07-communication--알림안내) | NotificationBadge, Toast, Snackbar, Banner, Callout, Tooltip, HelpBubble | 알리거나 안내할 때. 사라지는 시간과 위치로 고름 |
 | [08 Status](docs/component-contract.md#08-status--진행로딩) | Loader, ProgressBar, Skeleton | 기다림과 진행·남은 시간 |
-| [09 Content](docs/component-contract.md#09-content--표시) | Avatar, ScreenTitle | 질문형 화면의 제목 묶음은 ScreenTitle |
+| [09 Content](docs/component-contract.md#09-content--표시) | Avatar, ScreenTitle, Character | 질문형 화면의 제목 묶음은 ScreenTitle, 시트 맨 위 작은 캐릭터는 Character |
 | [10 Kkokkio](docs/component-contract.md#10-kkokkio--꼬끼오-전용) | MemberCard, InviteButton, CameraShutter, CameraIconButton, CameraFrame, PhotoThumbnail | 홈 멤버 카드와 카메라 인증 |
 | [11 Icons](docs/component-contract.md#11-icons--아이콘) | Icon/Alarm · Record · Settings, apple, kakao | 하단 탭 아이콘과 소셜 로그인 심볼. 일반 아이콘은 아이콘 팩 |
 

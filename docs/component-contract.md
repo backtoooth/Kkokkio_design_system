@@ -215,7 +215,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | 06 Presentation · 떠 있는 판 | Grabber, BottomSheet, AlertDialog, Dialog |
 | 07 Communication · 알림·안내 | NotificationBadge, Toast, Snackbar, Banner, Callout, Tooltip, HelpBubble |
 | 08 Status · 진행·로딩 | Loader, ProgressBar, Skeleton |
-| 09 Content · 표시 | Avatar, ScreenTitle |
+| 09 Content · 표시 | Avatar, ScreenTitle, Character |
 | 10 Kkokkio · 꼬끼오 전용 | InviteButton, MemberCard, CameraShutter, CameraIconButton, CameraFrame, PhotoThumbnail |
 | 11 Icons · 아이콘 | Icon/Alarm · Icon/Record · Icon/Settings (브랜드), apple · kakao (SNS) |
 
@@ -507,6 +507,8 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | 속성 | 값 |
 | --- | --- |
 | Show Grabber | **false** · true |
+| Show Character | **false** · true (제목 위 왼쪽에 캐릭터, 캐릭터–제목 `dimension/x3`) |
+| Character | Instance swap (기본: Character 닭 마스코트 · 목록: Character) |
 | Title · Description | Text |
 | Show Description | **true** · false (끄면 제목만) |
 | Content | Slot (최소 높이 120, 길면 늘어남) |
@@ -588,6 +590,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | 컴포넌트 | 언제 쓰나 | 속성 · 값 |
 | --- | --- | --- |
 | Avatar | 사람 표시 (20) | Type **placeholder** · image (둘 다 bg/neutral/muted 바탕) |
+| Character | 시트·안내 맨 위의 작은 캐릭터 (48×48 `dimension/x12`) | 속성 없음. BottomSheet의 Character 스왑 기본값. 다른 캐릭터는 같은 크기의 컴포넌트로 추가해요 |
 | ScreenTitle | 질문형 화면 제목 블록 | Size **regular** (마스코트 88×110) · small (마스코트 60×60 정사각형, 제목 묶음 높이에 맞춤) / Show Mascot **true** / Mascot (Slot, regular 4:5, 움직이는 캐릭터 첫 장면) / Title (`title/md`) / Description (`body/sm`) / Show Description **true** (끄면 제목만) |
 
 - **반례:** 제목을 텍스트 레이어로 따로 쌓음 · 마스코트를 슬롯 밖에 겹쳐 놓음.
