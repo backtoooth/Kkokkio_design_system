@@ -511,7 +511,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | Character | Instance swap (기본: Character 닭 마스코트 · 목록: Character) |
 | Title · Description | Text |
 | Show Description | **true** · false (끄면 제목만) |
-| Content | Slot (최소 높이 120, 길면 늘어남) |
+| Content | Slot (최소 높이 없음, 넣은 내용 높이에 맞춰 늘고 줄어요) |
 | 안쪽 BottomActionBar | 노출됨 — Layout(single·double)과 버튼 글자 |
 
 #### AlertDialog
