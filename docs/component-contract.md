@@ -120,10 +120,10 @@
 | bg/static-white/weak/enabled [고정] | static-white/a60 | static-white/a60 | 색 배경 위 옅은 흰 면 | |
 | bg/overlay/default/enabled [고정] | static-dim/a65 | static-dim/a65 | 대화상자·시트 뒤 딤 | |
 | **stroke · 테두리** | | | | 선 색 |
-| stroke/neutral/default/enabled | gray/600 | gray/500 | outlineStrong, 체크박스 테두리 | |
+| stroke/neutral/default/enabled | gray/600 | gray/500 | outlineStrong | |
 | stroke/neutral/default/disabled | gray/300 | gray/800 | 비활성 테두리 | |
 | stroke/neutral/muted/enabled | gray/400 | gray/700 | 구분선, outlineWeak, 입력칸 테두리 | |
-| stroke/neutral/weak/enabled | gray/500 | gray/650 | Radio 선택 안 됨 테두리 (접근성 예외, 6.1) | |
+| stroke/neutral/weak/enabled | gray/500 | gray/650 | Radio·Checkbox(box) 선택 안 됨 테두리 (접근성 예외, 6.1) | |
 | stroke/brand/solid/enabled | yellow/500 | yellow/500 | 포커스, 내 카드, 찍은 사진 | |
 | stroke/brand/weak/selected | yellow/400 | yellow/400 | 요일·옵션 선택 테두리 | |
 | stroke/critical/default/enabled | red/700 | red/300 | 입력 오류 테두리 | |
@@ -264,7 +264,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 
 #### Checkbox
 
-**언제 쓰나:** 여러 개를 고를 때(약관 동의). 하나만 고를 때는 Radio.
+**언제 쓰나:** 여러 개를 고를 때(약관 동의). 하나만 고를 때는 Radio. box의 선택 안 됨 테두리는 `stroke/neutral/weak`(enabled·pressed).
 
 | 속성 | 값 |
 | --- | --- |
@@ -765,7 +765,7 @@ Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 �
 | --- | --- |
 | 눌리는 영역 | 모든 누를 수 있는 요소는 최소 44×44. 보이는 크기가 작은 것(xsmall·small 버튼, 칩, 체크박스 24, 라디오 24)은 모양은 두고 눌리는 영역만 넓혀요. 작은 요소끼리 나란히 둘 때는 넓힌 영역이 겹치지 않게 간격을 둬요 |
 | 이름 | 글자 없이 아이콘만 있는 요소는 무슨 일을 하는지 이름이 있어야 해요. 레이어 이름이나 주석에 적어요. 예: iconOnly 버튼, CameraIconButton(Show Label 끔), InviteButton "친구 초대하기", 뒤로 가기 "뒤로" |
-| 대비 | 글자 4.5:1, 큰 글자(18 Bold·24 이상)·아이콘·테두리 3:1. 비활성은 예외. Radio 선택 안 됨 테두리(`stroke/neutral/weak`, 흰 바탕 약 1.7:1)도 결정에 따른 예외예요. Semantic 색 조합을 그대로 쓰면 통과해요(예: ghost 글자 `fg/neutral/subtle` 흰 배경 5.3:1) |
+| 대비 | 글자 4.5:1, 큰 글자(18 Bold·24 이상)·아이콘·테두리 3:1. 비활성은 예외. Radio·Checkbox 선택 안 됨 테두리(`stroke/neutral/weak`, 흰 바탕 약 1.7:1)도 결정에 따른 예외예요. Semantic 색 조합을 그대로 쓰면 통과해요(예: ghost 글자 `fg/neutral/subtle` 흰 배경 5.3:1) |
 | 색만으로 알리지 않기 | 오류는 빨간 테두리 + 문장, 선택은 색 + 체크 아이콘, MemberCard 상태는 색이 아니라 그림으로 구분해요 |
 | 장식 | 마스코트·배경 일러스트·Grabber·Divider는 장식이에요. 정보를 담지 않아요 |
 
