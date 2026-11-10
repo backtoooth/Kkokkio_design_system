@@ -536,7 +536,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | Show Description | **true** · false (끄면 제목만) |
 | Content | Slot (최소 높이 없음, 내용 높이에 맞춰요) |
 
-- **시각 보정:** BottomSheet·AlertDialog·Dialog의 제목·설명·내용 슬롯은 버튼보다 좌우 2(`dimension/x0_5`) 안쪽에 둬요. 버튼 모서리가 둥글어 글자가 바깥으로 나와 보이는 것을 맞춰요.
+- **시각 보정:** BottomSheet·AlertDialog·Dialog의 캐릭터·제목·설명·내용 슬롯은 버튼보다 좌우 2(`dimension/x0_5`) 안쪽에 둬요. 버튼은 판 안쪽 여백(24) 끝까지, 글자는 26부터예요. 버튼 모서리가 둥글어 글자가 바깥으로 나와 보이는 것을 맞춰요.
 - **공통 반례:** 딤을 컴포넌트 안에 넣음 · 그림자 추가 · 버튼을 직접 그림 · AlertDialog에 이미지를 넣음(→ Dialog).
 
 ---
