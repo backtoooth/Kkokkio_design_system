@@ -484,7 +484,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | --- | --- | --- |
 | Trailing | Variant | **none** · chevron (다음 화면) · switch · checkbox · radio · value (값 + 화살표) |
 | State | Variant | **enabled** · pressed · disabled |
-| Leading | Slot | 아이콘, Avatar, Checkbox |
+| Leading | Instance swap | **Checkbox** (box · 선택 안 됨). 바꾸기 목록에 Checkbox가 있어요. 아이콘으로도 바꿀 수 있어요. 안의 Checkbox는 노출돼 있어 Checked를 밖에서 바꿔요 |
 | Show Leading | Boolean | **true** |
 | Title · Description · Value | Text | Value는 Trailing=value에서만 보임 |
 | Show Description | Boolean | **false** |
