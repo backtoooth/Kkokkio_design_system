@@ -508,6 +508,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | --- | --- |
 | Show Grabber | **false** · true |
 | Title · Description | Text |
+| Show Description | **true** · false (끄면 제목만) |
 | Content | Slot (최소 높이 120, 길면 늘어남) |
 | 안쪽 BottomActionBar | 노출됨 — Layout(single·double)과 버튼 글자 |
 
@@ -519,6 +520,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | --- | --- |
 | Actions | **double** · single |
 | Title · Description | Text |
+| Show Description | **true** · false (끄면 제목만) |
 | 안쪽 ActionButton | 노출됨 |
 
 #### Dialog
@@ -529,6 +531,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | --- | --- |
 | Actions | **single** · double |
 | Title · Description | Text |
+| Show Description | **true** · false (끄면 제목만) |
 | Content | Slot (최소 높이 없음, 내용 높이에 맞춰요) |
 
 - **시각 보정:** BottomSheet·AlertDialog·Dialog의 제목·설명·내용 슬롯은 버튼보다 좌우 2(`dimension/x0_5`) 안쪽에 둬요. 버튼 모서리가 둥글어 글자가 바깥으로 나와 보이는 것을 맞춰요.
