@@ -122,8 +122,8 @@
 | **stroke · 테두리** | | | | 선 색 |
 | stroke/neutral/default/enabled | gray/600 | gray/500 | outlineStrong | |
 | stroke/neutral/default/disabled | gray/300 | gray/800 | 비활성 테두리 | |
-| stroke/neutral/muted/enabled | gray/400 | gray/700 | 구분선, outlineWeak, 입력칸 테두리 | |
-| stroke/neutral/weak/enabled | gray/500 | gray/650 | Radio·Checkbox(box) 선택 안 됨 테두리 (접근성 예외, 6.1) | |
+| stroke/neutral/muted/enabled | gray/400 | gray/700 | 구분선, outlineWeak, 입력칸 테두리, Checkbox 선택 안 됨 테두리 | |
+| stroke/neutral/weak/enabled | gray/500 | gray/650 | Radio 선택 안 됨 테두리(enabled·pressed), Checkbox 선택 안 됨 눌림 (접근성 예외, 6.1) | |
 | stroke/brand/solid/enabled | yellow/500 | yellow/500 | 포커스, 내 카드, 찍은 사진 | |
 | stroke/brand/weak/selected | yellow/400 | yellow/400 | 요일·옵션 선택 테두리 | |
 | stroke/critical/default/enabled | red/700 | red/300 | 입력 오류 테두리 | |
@@ -264,7 +264,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 
 #### Checkbox
 
-**언제 쓰나:** 여러 개를 고를 때(약관 동의). 하나만 고를 때는 Radio. box의 선택 안 됨 테두리는 `stroke/neutral/weak`(enabled·pressed).
+**언제 쓰나:** 여러 개를 고를 때(약관 동의). 하나만 고를 때는 Radio. 테두리: Checkbox box 선택 안 됨: enabled `stroke/neutral/muted` · pressed `stroke/neutral/weak` · disabled `fg/neutral/default/disabled`.
 
 | 속성 | 값 |
 | --- | --- |
@@ -667,6 +667,8 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | 다크 모드 | Semantic 색은 Light/Dark 값이 따로 있고, `[고정]` 색은 다크에서도 그대로예요 | 2.2 |
 | 소셜 로그인 | 시안의 로그인 버튼은 임시예요. 실제로는 Apple·카카오 공식 버튼을 쓰고, 브랜드 색과 심볼은 `11 Icons`의 `apple`·`kakao`를 기준으로 해요 | 3장 11 |
 | 시간 휠 피커 | 디자인 시스템에 컴포넌트가 없어요. 시안의 휠 피커는 컴포넌트가 아니에요 | 7장 |
+| 약관 동의 (예외) | 약관 동의 화면은 하나라서 ListRow 대신 직접 그린 줄을 예외로 써요: 전체 동의는 회색 판(`bg/neutral/weak`, `r4`) + 체크 아이콘, 약관 항목은 Checkbox + "[필수]/[선택]" + 화살표. 제목–목록 간격도 40(`dimension/x10`)으로 예외. 비슷한 화면이 더 생기면 컴포넌트로 만들지 검토해요 | 리디자인 › 04 |
+| 프로필 사진 (예외) | 원 127 · 가운데 아이콘 없음(숫자 예외). 오른쪽 아래에 편집 배지: 36(`dimension/x9`) 흰 원 `bg/layer/default` + `shadow/s1` + `pencil-edit-02` 20 · 선 굵기 2 · `fg/neutral/default`. 누르는 영역은 44. 컴포넌트 아님 | 리디자인 › 05 |
 | 분기점 | 방 만들기 / 초대 링크로 참여하기는 RadioBox 2개로 같은 무게로 보여줘요. Selected=false로 시작하고, 고르면 바로 다음 화면으로 넘어가요. 상단은 TopNavigation(뒤로 가기 · 화면 이름 · 닫기) | 3장 02, 04 |
 | iOS 시스템 화면 | 공유 시트, 권한 창, 잠금화면은 iOS 키트 그림으로만 둬요. 컴포넌트로 만들지 않아요. 권한 창 앞에는 꼬끼오 안내(AlertDialog)를 먼저 보여줘요 | 5.2 |
 | 화면 배경 | 방 만들기 질문·홈 알람 대기·촬영 = `bg/layer/basement`. 과업을 끝낸 화면(방 생성 완료, 업로드 확인)과 권한 시작·알림 = `gradient/screen/yellow`. 카메라 권한 = `gradient/screen/sky`. 홈 미션 인증 후·미션 시작 안내 = `gradient/screen/sky-cream`. 잠금화면은 iOS 그림 | 5.2 |
@@ -797,7 +799,7 @@ Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 �
 | --- | --- |
 | 눌리는 영역 | 모든 누를 수 있는 요소는 최소 44×44. 보이는 크기가 작은 것(xsmall·small 버튼, 칩, 체크박스 24, 라디오 24)은 모양은 두고 눌리는 영역만 넓혀요. 작은 요소끼리 나란히 둘 때는 넓힌 영역이 겹치지 않게 간격을 둬요 |
 | 이름 | 글자 없이 아이콘만 있는 요소는 무슨 일을 하는지 이름이 있어야 해요. 레이어 이름이나 주석에 적어요. 예: iconOnly 버튼, CameraIconButton(Show Label 끔), InviteButton "친구 초대하기", 뒤로 가기 "뒤로" |
-| 대비 | 글자 4.5:1, 큰 글자(18 Bold·24 이상)·아이콘·테두리 3:1. 비활성은 예외. Radio·Checkbox 선택 안 됨 테두리(`stroke/neutral/weak`, 흰 바탕 약 1.7:1)도 결정에 따른 예외예요. Semantic 색 조합을 그대로 쓰면 통과해요(예: ghost 글자 `fg/neutral/subtle` 흰 배경 5.3:1) |
+| 대비 | 글자 4.5:1, 큰 글자(18 Bold·24 이상)·아이콘·테두리 3:1. 비활성은 예외. Radio 선택 안 됨 테두리(`stroke/neutral/weak`, 흰 바탕 약 1.7:1)와 Checkbox 선택 안 됨 테두리(`stroke/neutral/muted`, 약 1.4:1)도 결정에 따른 예외예요. Semantic 색 조합을 그대로 쓰면 통과해요(예: ghost 글자 `fg/neutral/subtle` 흰 배경 5.3:1) |
 | 색만으로 알리지 않기 | 오류는 빨간 테두리 + 문장, 선택은 색 + 체크 아이콘, MemberCard 상태는 색이 아니라 그림으로 구분해요 |
 | 장식 | 마스코트·배경 일러스트·Grabber·Divider는 장식이에요. 정보를 담지 않아요 |
 

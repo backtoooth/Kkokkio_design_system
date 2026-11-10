@@ -171,7 +171,7 @@ rounded:
 - **카메라 화면도 밝은 화면이라 일반 테마 토큰을 써요.**
 - **소셜 로그인(Apple · 카카오)은 토큰을 쓰지 않아요.** 각 브랜드의 고유 색을 그대로 써요. 기준은 `11 Icons`의 `apple` · `kakao` 컴포넌트예요.
 - **Callout Message 글자색은 예외예요.** 토큰이 아닌 지정 색(#111111 · 70%)이라 다크 모드에서 바뀌지 않아요. Callout 테두리와 아이콘은 Tone 색을 따라가요.
-- **글자 대비:** 글자 4.5:1, 큰 글자·아이콘·테두리 3:1(비활성 제외)이에요. Radio·Checkbox 선택 안 됨 테두리(`stroke/neutral/weak`)는 결정에 따른 예외예요. Semantic 조합을 그대로 쓰면 통과해요.
+- **글자 대비:** 글자 4.5:1, 큰 글자·아이콘·테두리 3:1(비활성 제외)이에요. Radio(`stroke/neutral/weak`)와 Checkbox(`stroke/neutral/muted`)의 선택 안 됨 테두리는 결정에 따른 예외예요. Semantic 조합을 그대로 쓰면 통과해요.
 
 ## Typography
 

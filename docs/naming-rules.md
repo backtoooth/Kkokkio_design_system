@@ -177,7 +177,7 @@ palette/{계열}/{단계}
 | stroke/neutral/default/enabled | gray/600 | gray/500 | outlineStrong 버튼·칩 |
 | stroke/neutral/default/disabled | gray/300 | gray/800 | 비활성 테두리 (TextField·Checkbox·Radio) |
 | stroke/neutral/muted/enabled | gray/400 | gray/700 | 구분선, outlineWeak 칩, 촬영 후 셔터 고리 |
-| stroke/neutral/weak/enabled | gray/500 | gray/650 | Radio·Checkbox(box) 선택 안 됨 테두리 |
+| stroke/neutral/weak/enabled | gray/500 | gray/650 | Radio 선택 안 됨 테두리, Checkbox 선택 안 됨 눌림 |
 
 ## 그라디언트
 
@@ -318,7 +318,7 @@ SEED처럼 한 층만 있어요. 숫자가 클수록 둥글고, 그림자는 숫
 | TextField | 높이 58(ActionButton large와 같음). 입력 칸은 흰 판 + 테두리(enabled stroke/neutral/muted 1, disabled stroke/neutral/default/disabled 1)이고 입력 전후 모양이 같아요. 방 이름은 10자 제한이라 Count에 "0/10"처럼 보여줘요. focused 노란 테두리 2, error 빨간 테두리 + 빨간 도움말 | dimension/x14_5, radius/r3, stroke/brand/solid · stroke/critical · stroke/neutral/default/disabled · stroke/neutral/muted, bg/layer/default, text-style/body/sm |
 | HeroTextField | 한 화면에서 글자 쓰기가 주요 행동일 때(예: 방 이름). 테두리 없이 가운데 큰 글자(t13-medium 42) + 아래 글자 수. Filled × State(enabled·focused·error·disabled)는 TextField와 같고, focused는 커서 2×44, error는 도움말·글자 수 빨강 | text-style/t13-medium · caption/md, fg/neutral/default · muted · subtle, fg/critical, fg/brand/default, dimension/x5 · x2 · x0_5 · x11 |
 | ListRow · ListHeader | 폭 402(화면 폭), 좌우 18. ListRow 위아래 16, 줄 구분은 Divider inset을 아래에. ListHeader small 위 24·아래 8, large 위 32·아래 12 | spacing/x/global-gutter, dimension/x4, bg/transparent/default/pressed, text-style/label/md · title/sm |
-| Checkbox · Radio | 24, 눌리는 영역은 44×44로 넓혀요. Checkbox box는 radius/r2, line은 체크만 | bg/brand/solid, fg/on-brand/solid, stroke/neutral/weak (선택 안 됨) · stroke/neutral/default/disabled |
+| Checkbox · Radio | 24, 눌리는 영역은 44×44로 넓혀요. Checkbox box는 radius/r2, line은 체크만 | bg/brand/solid, fg/on-brand/solid, Radio stroke/neutral/weak · Checkbox stroke/neutral/muted (선택 안 됨) · 비활성 fg/neutral/default/disabled |
 | Loader · Skeleton | Loader small 16 · medium 24 · large 40, Figma에는 멈춘 모양만(1바퀴 약 0.8초). Skeleton은 회색 판 하나, 반짝임 없음 | fg/neutral/subtle · fg/brand/default · fg/on-brand, bg/neutral/weak |
 | ProgressBar · Slider | ProgressBar 두께는 regular 6 하나, Tone은 brand·neutral·critical. 가로형과 세로형(카메라 미리보기 오른쪽, 아래에서부터 채움, 시간 배지는 세로 회전 title/lg)이 있어요. Fill로 남은 양을 표시. 카메라 인증 시간은 10분이고 촬영→업로드 확인까지 계속 흘러요. 남은 시간 3분 이하면 Tone=critical(막대·시간 배경 빨강). Slider 막대 6, 손잡이 24(누르면 28), 값 말풍선은 Tooltip | dimension/x1_5, text-style/t13-bold · title/lg · caption/md, bg/brand/solid, bg/critical/solid, fg/on-critical, bg/neutral/weak, shadow/s1 |
 | 카메라 화면 | CameraShutter 88(고정 크기), CameraIconButton 원 48 + 라벨(아이콘 선 굵기 2), CameraFrame(미리보기 4:3, 382×509, radius/r6, 세로 ProgressBar 포함), PhotoThumbnail(찍은 사진 4:3, 366×275, radius/r6, 노란 테두리 1). 밝은 화면이라 일반 테마 토큰을 써요 | dimension/x12, radius/r6, stroke/brand/weak/selected |
