@@ -436,6 +436,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | 속성 | 값 |
 | --- | --- |
 | Title | Text (화면 이름, 짧게) |
+| Show Title | **true** · false (끄면 뒤로 가기·닫기만) |
 | Show Back | **true** · false |
 | Show Close | **true** · false |
 
