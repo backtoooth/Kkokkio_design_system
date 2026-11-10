@@ -346,7 +346,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 - 선택 안 됨: 바탕 `bg/layer/default`(눌림 `bg/layer/default/pressed`), 테두리 없음. 선택됨: 바탕 `bg/brand/weak/selected` + 테두리 1 `stroke/brand/weak/selected`, 눌림은 `bg/transparent/default/pressed` 덧칠.
 - 여백 좌우 `dimension/x5`(20)·위아래 `dimension/x8`(32), 제목–설명 `dimension/x1_5`, 글자–라디오 `dimension/x3`, 둥글기 `radius/r5`. 제목 `label/lg`, 설명 `caption/md`.
 - 카드 사이는 `spacing/y/between-list`. 06 분기점은 고르면 바로 다음 화면으로 넘어가서 Selected=false로 시작해요.
-- 나중에 SelectBox와 합칠지 검토해요(SEED는 한 컴포넌트로 체크·라디오를 나눠요).
+- SelectBox와 합치지 않아요. 짧은 옵션 목록은 SelectBox, 화면의 갈림길처럼 큰 선택지는 RadioBox로 나눠 써요.
 
 ---
 
@@ -666,6 +666,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | 다크 모드 | Semantic 색은 Light/Dark 값이 따로 있고, `[고정]` 색은 다크에서도 그대로예요 | 2.2 |
 | 소셜 로그인 | 시안의 로그인 버튼은 임시예요. 실제로는 Apple·카카오 공식 버튼을 쓰고, 브랜드 색과 심볼은 `11 Icons`의 `apple`·`kakao`를 기준으로 해요 | 3장 11 |
 | 시간 휠 피커 | 디자인 시스템에 컴포넌트가 없어요. 시안의 휠 피커는 컴포넌트가 아니에요 | 7장 |
+| 분기점 | 방 만들기 / 초대 링크로 참여하기는 RadioBox 2개로 같은 무게로 보여줘요. Selected=false로 시작하고, 고르면 바로 다음 화면으로 넘어가요. 상단은 TopNavigation(뒤로 가기 · 화면 이름 · 닫기) | 3장 02, 04 |
 | iOS 시스템 화면 | 공유 시트, 권한 창, 잠금화면은 iOS 키트 그림으로만 둬요. 컴포넌트로 만들지 않아요. 권한 창 앞에는 꼬끼오 안내(AlertDialog)를 먼저 보여줘요 | 5.2 |
 | 화면 배경 | 방 만들기 질문·홈 알람 대기·촬영 = `bg/layer/basement`. 과업을 끝낸 화면(방 생성 완료, 업로드 확인)과 권한 시작·알림 = `gradient/screen/yellow`. 카메라 권한 = `gradient/screen/sky`. 홈 미션 인증 후·미션 시작 안내 = `gradient/screen/sky-cream`. 잠금화면은 iOS 그림 | 5.2 |
 
@@ -839,7 +840,6 @@ Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 �
 | TextField Count가 도움말 줄 안에 있음 | 도움말을 숨기면 글자 수도 숨겨져요 | Count를 Label 줄로 옮기거나 별도 Boolean |
 | Dialog Content 슬롯 최소 높이 120 | 입력칸 하나만 넣으면 아래가 비어요 | 최소 높이 제거 |
 | ScreenTitle 설명을 끌 수 없음 | 설명을 항상 써요 | Show Description 추가 |
-| 강조 선택 카드 없음 | 분기점 선택을 ListRow 2개로 같은 무게로 보여줘요 | 강조 Variant |
 | Callout 아이콘이 Tone마다 같음 | 기본 아이콘은 모든 Tone이 `information-circle`이에요(Icon 속성을 Tone이 함께 써요). 오류는 화면에서 Icon을 `alert-circle`로 바꿔요 | Tone별 기본 아이콘 |
 | Callout Message 색이 토큰이 아님 | 예외로 #111111 · 70%. 다크 모드에서 바뀌지 않아요 | 다크 모드를 쓰기 전에 토큰 연결 검토 |
 | CameraIconButton 흰 원 | 흰 배경 위에서 잘 안 보여요 | 카메라 화면 밖에서는 쓰지 않아요 |
