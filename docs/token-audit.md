@@ -157,7 +157,7 @@ Type 문제는 아니지만 이름 규칙에서 벗어난 것이 하나 있어�
 | spacing/x/global-gutter | FLOAT | → dimension/x4\_5 (18) | GAP | Value | 예 |
 | spacing/x/between-chips | FLOAT | → dimension/x3\_5 (14) | GAP | Value | 예 |
 | spacing/y/between-list | FLOAT | → dimension/x4 (16) | GAP | Value | 예 |
-| spacing/y/title-to-content | FLOAT | → dimension/x12 (48) | GAP | Value | 예 |
+| spacing/y/title-to-content | FLOAT | → dimension/x14\_5 (58) | GAP | Value | 예 |
 | Dimension — 18개, 모드 Value | | | | | |
 | dimension/x0\_5 | FLOAT | 2 | WIDTH\_HEIGHT · GAP | Value | — (원본 값) |
 | dimension/x1 | FLOAT | 4 | WIDTH\_HEIGHT · GAP | Value | — (원본 값) |

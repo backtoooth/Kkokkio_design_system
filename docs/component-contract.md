@@ -127,7 +127,7 @@
 | stroke/brand/weak/selected | yellow/400 | yellow/400 | 요일·옵션 선택 테두리 | |
 | stroke/critical/default/enabled | red/700 | red/300 | 입력 오류 테두리 | |
 
-Primitive 팔레트(52개)는 [design-tokens.md › 색 · Primitive](design-tokens.md#색--primitive)에 있어요. 화면에서는 쓰지 않아요.
+Primitive 팔레트(51개)는 [design-tokens.md › 색 · Primitive](design-tokens.md#색--primitive)에 있어요. 화면에서는 쓰지 않아요.
 
 ### 2.3 크기 · 간격 · 둥글기
 
@@ -173,7 +173,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 2. 색은 **Semantic만** 써요. 팔레트(`palette/…`)를 화면에서 직접 쓰지 않아요.
 3. 글자는 **스타일을 붙여요.** 크기·행간·굵기 변수를 글자에 따로 연결하지 않아요.
 4. 필요한 토큰이 없으면 **새로 만들지 말고 먼저 알려요.** 반복되는 값이면 Primitive를 먼저 추가하고 Semantic을 만들어요.
-5. **예외(직접 넣어도 되는 값):** 고정 크기(화면 402×874, 안전 영역 54·34, 아이콘 16·20·24), 최소·최대 크기, 선 굵기(1·2·4), 불투명도(Switch 비활성 40%, StepIndicator 남은 칸 10%, loading 내용 0%).
+5. **예외(직접 넣어도 되는 값):** 고정 크기(화면 402×874, 안전 영역 59·34, 아이콘 16·20·24), 최소·최대 크기, 선 굵기(1·2·4), 불투명도(Switch 비활성 40%, StepIndicator 남은 칸 10%, loading 내용 0%).
 
 ### 2.6 토큰 정상 사용 vs 반례
 
@@ -200,6 +200,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 - **눌리는 영역은 최소 44×44예요.** 보이는 크기가 작으면 눌리는 영역만 넓혀요(6장).
 - **테두리는 레이아웃에서 빼요.** 선택해도 내용이 흔들리지 않아요.
 - 아이콘 자리 기본값 `dashed-line-02`(점선 네모)는 **더미**예요. 실제 화면에 남기면 반례예요.
+- **Figma 컴포넌트 설명은 세 줄이에요.** 언제 쓰나 / 속성(바꿀 수 있는 값) / 주의(하면 안 되는 것, 대신 쓸 것). 토큰 이름·여백 같은 내부 수치는 설명에 쓰지 않고 이 문서에 둬요.
 
 ### 3.2 컴포넌트 목록 (섹션 순서)
 
@@ -207,7 +208,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | --- | --- |
 | 01 Actions · 버튼 | ActionButton, BottomActionBar |
 | 02 Selection · 고르기 | Checkbox, Radio, Switch, Chip, WeekdayToggle, SelectBox |
-| 03 Input · 입력 | TextField, RoomNameField, QuantityPicker, Slider |
+| 03 Input · 입력 | TextField, HeroTextField, QuantityPicker, Slider |
 | 04 Navigation · 이동 | StepIndicator, TopNavigation, BottomNavigationItem, BottomNavigation |
 | 05 Layout · 목록·구분 | Divider, ListHeader, ListRow |
 | 06 Presentation · 떠 있는 판 | Grabber, BottomSheet, AlertDialog, Dialog |
@@ -297,7 +298,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | 속성 | 값 |
 | --- | --- |
 | Variant | **solid** · outlineStrong · outlineWeak |
-| Size | small 32 · medium 36 · **large** 40 (Figma 기본 변형) |
+| Size | small 32 · **medium** 36 · large 40 |
 | Selected | **false** · true |
 | State | **enabled** · pressed |
 | Show Prefix Icon | false · **true** |
@@ -335,7 +336,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 
 #### TextField
 
-**언제 쓰나:** 글자를 입력할 때(방 이름, 닉네임, 초대 링크). 입력칸 높이 58(ActionButton large와 같음), 흰 판 + 테두리, 폭 FILL.
+**언제 쓰나:** 글자를 입력하는 일반 입력칸(닉네임, 초대 링크). 글자 쓰기가 화면의 주요 행동이면 HeroTextField를 써요. 입력칸 높이 58(ActionButton large와 같음), 흰 판 + 테두리, 폭 FILL.
 
 | 속성 | 종류 | 값 |
 | --- | --- | --- |
@@ -350,9 +351,9 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 - **정상:** 닉네임 2자 미만 → State=error, Helper "2자 이상 입력해주세요".
 - **반례:** 오류를 Callout으로 따로 표시 · 회색 판 입력칸을 직접 그림 · 테두리 색을 바꿔 error 흉내.
 
-#### RoomNameField
+#### HeroTextField
 
-**언제 쓰나:** 방 만들기의 방 이름 입력 화면에서만 써요(전용). 테두리 없이 가운데 큰 글자(`t13-medium` 42)로 입력하고 아래에 글자 수를 보여줘요. 다른 입력은 TextField를 써요.
+**언제 쓰나:** 한 화면에서 글자 쓰기가 주요 행동일 때 쓰는 큰 입력칸이에요(예: 방 이름). 테두리 없이 가운데 큰 글자(`t13-medium` 42)로 입력하고 아래에 글자 수를 보여줘요. 다른 입력이나 선택과 함께 있는 화면에서는 TextField를 써요.
 
 | 속성 | 종류 | 값 |
 | --- | --- | --- |
@@ -363,7 +364,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | Show Count | Boolean | **true** |
 
 - 글자가 340을 넘으면 줄바꿈돼요. 위 ScreenTitle과 간격은 `spacing/y/title-to-content`(58).
-- **반례:** 다른 화면의 입력에 씀(→ TextField) · 오류를 Callout이나 Toast로 알림.
+- **반례:** 다른 입력·선택과 함께 있는 화면에 씀(→ TextField) · 오류를 Callout이나 Toast로 알림.
 
 
 
@@ -567,14 +568,14 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | 속성 | 종류 | 값 |
 | --- | --- | --- |
 | Status | Variant | **waiting** (눈 뜬 얼굴) · done (인증 사진) · missed (놀라 넘어진 얼굴) · off (자는 얼굴) · empty (빈자리, + 눌러 초대) |
-| Size | Variant | **regular** (2~4명) · compact (5~8명, 179×138.5, 일러스트 2배 확대) |
+| Size | Variant | **regular** (2~4명) · compact (5~8명, 187×138.5, 일러스트 2배 확대) |
 | Mine | Boolean | **false** · true (노란 테두리 2, empty에는 없음) |
 | Name | Text | 1줄, 길면 줄임표 |
 | Time | Text | done에서만, "07:05" |
 | Photo | Slot | done에서만, 꽉 채워 자름 |
 | Invite Label | Text | empty에서만 |
 
-**홈 그리드 규칙(확정):** 2명 1열×2 (366×285) · 3명 1열×3 (366×187.3) · 4명 1열×4 (366×138.5) · 5·6명 2열×3 · 7·8명 2열×4 (179×138.5). 한 화면의 카드는 모두 같은 크기, 화면 높이 874 고정, 스크롤 없음, 홀수면 마지막 카드는 왼쪽 칸.
+**홈 그리드 규칙(확정):** 2명 1열×2 (382×285) · 3명 1열×3 (382×187.3) · 4명 1열×4 (382×138.5) · 5·6명 2열×3 · 7·8명 2열×4 (187×138.5). 그리드 좌우 여백은 예외로 10(`dimension/x2_5`), 위 문구는 `spacing/x/global-gutter`(18). 카드 사이·줄 사이 8. 한 화면의 카드는 모두 같은 크기, 화면 높이 874 고정, 스크롤 없음, 홀수면 마지막 카드는 왼쪽 칸.
 
 - **반례:** 같은 화면에 크기가 다른 카드 · 5명 이상 화면에 regular · 상태를 글자 배지로 표시.
 
@@ -626,14 +627,16 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | --- | --- | --- |
 | 사라지는 시간 | Toast 3초, Snackbar 5초(버튼을 누르면 바로 닫힘). 하단 버튼이 있으면 그 위로 12 | 3장 07 |
 | 글자 수 | 방 이름 최대 10자, 닉네임 2~8자, Callout 링크 공백 포함 20자 이내 | 3장, 6.3 |
-| 홈 그리드 | 2명 1열×2 (366×285) · 3명 1열×3 (366×187.3) · 4명 1열×4 (366×138.5) · 5·6명 2열×3 · 7·8명 2열×4 (179×138.5). 5명 이상이면 MemberCard compact. 한 화면의 카드는 모두 같은 크기, 화면 높이 874 고정, 스크롤 없음, 홀수면 마지막 카드는 왼쪽 칸 | 3장 10 |
+| 홈 그리드 | 2명 1열×2 (382×285) · 3명 1열×3 (382×187.3) · 4명 1열×4 (382×138.5) · 5·6명 2열×3 · 7·8명 2열×4 (187×138.5). 그리드 좌우 여백은 예외로 10(`dimension/x2_5`), 위 문구는 `spacing/x/global-gutter`(18). 카드 사이·줄 사이 8. 5명 이상이면 MemberCard compact. 한 화면의 카드는 모두 같은 크기, 화면 높이 874 고정, 스크롤 없음, 홀수면 마지막 카드는 왼쪽 칸 | 3장 10 |
 | 눌리는 영역 | 모든 누를 수 있는 요소는 최소 44×44. 보이는 크기가 작으면 영역만 넓혀요 | 6.1 |
 | 카메라 화면 | 밝은 화면이라 일반 테마 토큰을 써요(어두운 고정 색 아님) | 3장 10 |
-| 카메라 촬영 프레임 | 미리보기는 4:3(화면 기준 폭 382 × 높이 509, 화면을 눕혀 쓰므로 사진은 가로 4:3). 3명 방(카드 1.96:1)은 가운데 68%, 4명 방(2.64:1)은 가운데 50%만 카드에 보여서 미리보기에 카드 가이드(바깥은 딤, 경계는 점선)를 보여줘요. 2명·5~8명 방은 거의 전부(96%) 보여서 가이드가 없어요 | 3장 10 |
+| 카메라 촬영 프레임 | 미리보기는 4:3(화면 기준 폭 382 × 높이 509, 화면을 눕혀 쓰므로 사진은 가로 4:3). 3명 방(카드 2.04:1)은 가운데 65%, 4명 방(2.76:1)은 가운데 48%만 카드에 보여서 미리보기에 카드 가이드(바깥은 딤, 경계는 점선)를 보여줘요. 2명·5~8명 방은 거의 전부(99%) 보여서 가이드가 없어요 | 3장 10 |
 | 카메라 인증 시간 | 10분. 촬영 화면에서 업로드 확인 화면까지 같은 시간이 계속 흘러요. 남은 시간 3분 이하면 막대와 시간 배경이 빨강(ProgressBar Tone=critical) | 3장 08 |
 | 다크 모드 | Semantic 색은 Light/Dark 값이 따로 있고, `[고정]` 색은 다크에서도 그대로예요 | 2.2 |
 | 소셜 로그인 | 시안의 로그인 버튼은 임시예요. 실제로는 Apple·카카오 공식 버튼을 쓰고, 브랜드 색과 심볼은 `11 Icons`의 `apple`·`kakao`를 기준으로 해요 | 3장 11 |
 | 시간 휠 피커 | 디자인 시스템에 컴포넌트가 없어요. 시안의 휠 피커는 컴포넌트가 아니에요 | 7장 |
+| iOS 시스템 화면 | 공유 시트, 권한 창, 잠금화면은 iOS 키트 그림으로만 둬요. 컴포넌트로 만들지 않아요. 권한 창 앞에는 꼬끼오 안내(AlertDialog)를 먼저 보여줘요 | 5.2 |
+| 화면 배경 | 방 만들기 질문·홈 알람 대기·촬영 = `bg/layer/basement`. 과업을 끝낸 화면(방 생성 완료, 업로드 확인)과 권한 시작·알림 = `gradient/screen/yellow`. 카메라 권한 = `gradient/screen/sky`. 홈 미션 인증 후·미션 시작 안내 = `gradient/screen/sky-cream`. 잠금화면은 iOS 그림 | 5.2 |
 
 ---
 
@@ -670,18 +673,65 @@ for (const n of frame.findAll(() => true)) {
 
 ### 5.2 정상 사용 예시 (화면 단위)
 
-방 만들기 · 인원 화면(Figma test 페이지 › 디자인 시스템 변경\_v.03 › 593)의 레이어 구성이에요.
+Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 사용 예시예요. 화면 이름은 `번호 흐름 · 화면` 형식이에요(예: `04 방 만들기 · 인원`).
+
+**공통 뼈대**
+
+| 영역 | 위치·크기 | 규칙 |
+| --- | --- | --- |
+| 화면 프레임 | 402×874 | 배경은 아래 화면 유형별 표 |
+| Status Bar | y 0~59 | iOS 키트 `Status Bar / iPhone 17` |
+| TopNavigation | y 59, 높이 74 | 방 만들기 01~05만. 홈·카메라에는 없음 |
+| 본문 | y 149 (TopNavigation 아래 16) | 세로 오토 레이아웃, 제목–본문 `spacing/y/title-to-content`(58). 03 반복 요일(150)·04 인원(176)은 의도된 위치라 예외 |
+| 보조 글자 버튼 | y 700 | ghost ActionButton small을 BottomActionBar 위에 따로 둬요 |
+| BottomActionBar | y 742, 높이 98 | |
+| Home Indicator | y 840, 높이 34 | iOS 키트 |
+| 떠 있는 판 | — | 시트·대화상자는 판만 단독 프레임으로 그려요(06, 08, 21) |
+
+**방 만들기 · 인원 (04)**
 
 ```
-화면 프레임 402×874 · 채우기 bg/layer/basement/enabled
-├─ Status Bar (iOS 키트, 위 54)
-├─ TopNavigation · Show Back=true · Show Step Indicator=true · Icon=arrow-left-01-round · StepIndicator Current=4
-├─ 본문 (오토 레이아웃 세로 · 간격 spacing/y/title-to-content)
-│  ├─ ScreenTitle · Title "몇 명이서 함께할까요?" · Description "최대 8명까지 가능해요!" · Mascot 슬롯
-│  └─ QuantityPicker · Limit=none · Value "4명"
+04 방 만들기 · 인원  402×874 · 채우기 bg/layer/basement/enabled
+├─ Status Bar / iPhone 17 (iOS 키트, 위 59)
+├─ TopNavigation · Show Back=true · Show Step Indicator=true · StepIndicator Current=4
+├─ Content (오토 레이아웃 세로, y 149)
+│  ├─ ScreenTitle · Show Mascot=true · Title "몇 명이서 함께할까요?"
+│  └─ QuantityPicker · Limit=max · Value "8명"
 ├─ BottomActionBar · Layout=single · ActionButton Label "다음"
 └─ Home Indicator (iOS 키트, 아래 34)
 ```
+
+**홈 · 알람 대기 (14)**
+
+```
+14 홈 · 알람 대기  402×874 · 채우기 bg/layer/basement/enabled
+├─ Status Bar / iPhone 17
+├─ Content (x 18, 폭 366 = spacing/x/global-gutter) · 방 이름 · 알람 시각 · 요일 · Switch
+├─ Member Grid (x 0, 폭 402, 좌우 여백 dimension/x2_5 = 10, y 184, 높이 578)
+│  └─ MemberCard × 8 · Size=compact · 187×138.5 · 빈자리는 Status=empty
+├─ BottomNavigation · Selected=alarm (y 774, 가운데)
+└─ Home Indicator
+```
+
+**화면 유형별 구성과 배경**
+
+| 화면 | v.05 | 구성 | 배경 |
+| --- | --- | --- | --- |
+| 방 만들기 질문 | 01~05 | TopNavigation + ScreenTitle + 입력(HeroTextField · 휠 그림 · WeekdayToggle · QuantityPicker · SelectBox) + BottomActionBar | bg/layer/basement |
+| 입력 정보 확인 | 06 | BottomSheet (항목–값 줄은 텍스트) | — (판만) |
+| 방 생성 완료 | 07 | 완료 그림·요약 + BottomActionBar + ghost 버튼 | gradient/screen/yellow |
+| 초대 공유 | 08 | iOS 공유 시트 그림 | — (판만) |
+| 권한 시작·알림 | 09~11 | 안내 글 + AlertDialog double (+ iOS 권한 창 그림) | gradient/screen/yellow |
+| 권한 카메라 | 12~13 | 안내 글 + AlertDialog double (+ iOS 권한 창 그림) | gradient/screen/sky |
+| 홈 · 알람 대기 | 14 | 위 트리 | bg/layer/basement |
+| 잠금화면 | 15 | iOS 그림 | iOS 그림 |
+| 미션 시작 안내 | 16 | 안내 글 + 그림 | gradient/screen/sky-cream |
+| 촬영 | 17~19 | CameraFrame + CameraShutter + CameraIconButton × 2 | bg/layer/basement |
+| 업로드 확인 | 20 | 가로 ProgressBar + PhotoThumbnail + BottomActionBar double | gradient/screen/yellow |
+| 미션 성공 | 21 | Dialog single + 사진 | — (판만) |
+| 홈 · 미션 인증 후 | 22 | 14와 같음 | gradient/screen/sky-cream |
+
+과업을 끝낸 화면(방 생성 완료, 업로드 확인처럼 사용자가 무언가를 해낸 화면)은 `gradient/screen/yellow`를 써요.
 
 - 색·간격은 모두 토큰, 글자는 모두 스타일, 컴포넌트는 모두 인스턴스예요.
 - 인원이 2명이면 QuantityPicker를 Limit=min으로, 8명이면 Limit=max로 바꿔요.
@@ -742,7 +792,7 @@ for (const n of frame.findAll(() => true)) {
 | HelpBubble | 폭 260, 줄바꿈 | 높이가 늘어나요 |
 | BottomNavigationItem 라벨 | 탭 폭 86 | 짧은 이름만(지금 2글자). 86을 넘으면 탭 밖으로 나가요 |
 | MemberCard 이름 | 1줄 | 길면 줄임표 |
-| MemberCard 초대 안내 | compact 약 9자 · regular 약 25자 | 그 이상이면 잘려요. 문구는 "친구 초대하기" |
+| MemberCard 초대 안내 | compact 9자 이내 · regular 25자 이내 | 그 이상이면 잘려요. 문구는 "친구 초대하기" |
 | ScreenTitle | 줄바꿈 | 아래로 늘어나요. 마스코트는 크기 고정 |
 
 ---
@@ -761,9 +811,8 @@ for (const n of frame.findAll(() => true)) {
 | 강조 선택 카드 없음 | 분기점 선택을 ListRow 2개로 같은 무게로 보여줘요 | 강조 Variant |
 | Callout 기본 아이콘이 더미 | 아이콘을 바꾸거나 Show Icon 끔 | Tone별 기본 아이콘 |
 | CameraIconButton 흰 원 | 흰 배경 위에서 잘 안 보여요 | 카메라 화면 밖에서는 쓰지 않아요 |
-| Chip 기본 변형이 large | 놓을 때 Size를 medium으로 바꿔요 | 속성 패널에서 옵션 순서 정리 |
 | 시간 휠 피커 없음 | 시안에서는 기존 휠 그림을 그대로 둬요 | 필요해지면 제작 |
 | 로고·일러스트 자산 없음 | 글자 워드마크, 빈 자리 | 브랜드 자산 등록 |
 | 카카오 노랑이 인스턴스에 없음 | `kakao` 세트 배경(#FEE500)에서 값을 확인해 버튼 바탕에 써요 | 카카오 버튼 컴포넌트 또는 색을 포함한 변형 |
 
-출처: Figma Kkokkio\_01\_Exploration › Components 페이지(섹션 01~11) 변수·스타일·컴포넌트 속성(2026-11-09 다시 읽음), [design-tokens.md](design-tokens.md), [naming-rules.md](naming-rules.md), Apple HIG, WCAG 2.2.
+출처: Figma Kkokkio\_01\_Exploration › Components 페이지(섹션 01~11) 변수·스타일·컴포넌트 속성, test 페이지 디자인 시스템 변경\_v.05(2026-11-10 다시 읽음), [design-tokens.md](design-tokens.md), [naming-rules.md](naming-rules.md), Apple HIG, WCAG 2.2.
