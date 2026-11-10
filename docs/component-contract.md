@@ -480,18 +480,19 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 
 #### ListRow
 
-**언제 쓰나:** 설정 같은 목록 한 줄. ListGroup 카드의 Content에 넣어요. 기본 폭 366, 화면에서는 FILL. 좌우 16(`dimension/x4`), 위아래 14(`dimension/x3_5`), 글자 `text-style/body/sm`. 높이 52(아이콘 24 기준).
+**언제 쓰나:** 설정 같은 목록 한 줄. ListGroup 카드의 Content에 넣어요. 기본 폭 366, 화면에서는 FILL. 좌우 16(`dimension/x4`), 위아래 14(`dimension/x3_5`), 글자 `text-style/body/sm`. Leading 칸은 22(`dimension/x5_5`)로 고정, 높이 50.
 
 | 속성 | 종류 | 값 |
 | --- | --- | --- |
 | Trailing | Variant | **none** · chevron (다음 화면) · switch · checkbox · radio · value (값 + 화살표) |
 | State | Variant | **enabled** · pressed · disabled |
-| Leading | Instance swap | **Checkbox** (box · 선택 안 됨). 아이콘 팩 아이콘(24, 선 굵기 2, `fg/neutral/default`)이나 Avatar로 바꿔요. 바꾼 컴포넌트의 크기를 그대로 따라요(Avatar large면 40) |
+| Leading | Instance swap | **Checkbox** (box · 선택 안 됨). 아이콘 팩 아이콘(22로 줄어듦, 선 굵기 2, 제목 글자와 같은 `fg/neutral/default`)이나 Avatar small로 바꿔요. 칸이 22로 고정이라 큰 컴포넌트를 넣어도 22로 줄어요 |
 | Show Leading | Boolean | **true** |
 | Title · Description · Value | Text | Value는 Trailing=value에서만 보임 |
 | Show Description | Boolean | **false** |
 
 - ListGroup 안에서는 줄 사이에 Divider를 넣지 않아요. 간격으로만 나눠요.
+- 설정 프로필 줄처럼 Avatar 40이 필요한 줄은 ListRow로 만들 수 없어서, ListRow와 같은 토큰으로 직접 그린 줄(Avatar large + 글자 + 화살표)을 예외로 써요(7장).
 - **반례:** 항목–값 줄("기상시간 · 오전 7:00")에 Trailing=value를 써서 화살표가 생김 → 7장 한계 참고 · ListGroup 안에 Divider inset을 끼움.
 
 #### ListGroup
@@ -616,7 +617,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 
 | 컴포넌트 | 언제 쓰나 | 속성 · 값 |
 | --- | --- | --- |
-| Avatar | 사람 표시 | Type **placeholder** · image (둘 다 bg/neutral/muted 바탕) / Size **small** 20 · large 40 (`dimension/x10`, 설정 프로필·멤버 목록) |
+| Avatar | 사람 표시 | Type **placeholder** · image (둘 다 bg/neutral/muted 바탕) / Size **small** 20 · large 40 (`dimension/x10`, 설정 프로필 줄) |
 | Character | 시트·안내 맨 위의 작은 캐릭터 (48×48 `dimension/x12`) | 속성 없음. BottomSheet의 Character 스왑 기본값. 다른 캐릭터는 같은 크기의 컴포넌트로 추가해요 |
 | ScreenTitle | 질문형 화면 제목 블록 | Size **regular** (마스코트 88×110) · small (마스코트 60×60 정사각형, 제목 묶음 높이에 맞춤) / Show Mascot **true** / Mascot (Slot, regular 4:5, 움직이는 캐릭터 첫 장면) / Title (`title/md`) / Description (`body/sm`) / Show Description **true** (끄면 제목만) |
 
@@ -893,5 +894,6 @@ Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 �
 | 로고·일러스트 자산 없음 | 글자 워드마크, 빈 자리 | 브랜드 자산 등록 |
 | `stroke/neutral/weak` 이름 순서 | `weak`(gray/500)가 `muted`(gray/400)보다 진해서, 다른 토큰의 단계 이름 순서(muted → weak로 옅어짐)와 반대예요. 지금은 Radio·Checkbox 눌림에만 써요 | 테두리 토큰 정리 때 이름 재검토 |
 | 카카오 노랑이 인스턴스에 없음 | `kakao` 세트 배경(#FEE500)에서 값을 확인해 버튼 바탕에 써요 | 카카오 버튼 컴포넌트 또는 색을 포함한 변형 |
+| ListRow Leading 22 고정 | 아이콘은 22로 맞지만 Avatar 40 같은 큰 요소는 넣을 수 없어요. 설정 프로필 줄은 같은 토큰으로 직접 그린 줄(예외) | Leading 크기 변형(icon 22 · avatar 40) 또는 Leading을 Slot으로 |
 
 출처: Figma Kkokkio\_01\_Exploration › Components 페이지(섹션 01~11) 변수·스타일·컴포넌트 속성, test 페이지 디자인 시스템 변경\_v.05(2026-11-10 다시 읽음), [design-tokens.md](design-tokens.md), [naming-rules.md](naming-rules.md), Apple HIG, WCAG 2.2.

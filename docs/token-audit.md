@@ -169,6 +169,7 @@ Type 문제는 아니지만 이름 규칙에서 벗어난 것이 하나 있어�
 | dimension/x4 | FLOAT | 16 | WIDTH\_HEIGHT · GAP | Value | — (원본 값) |
 | dimension/x4\_5 | FLOAT | 18 | WIDTH\_HEIGHT · GAP | Value | — (원본 값) |
 | dimension/x5 | FLOAT | 20 | WIDTH\_HEIGHT · GAP | Value | — (원본 값) |
+| dimension/x5\_5 | FLOAT | 22 | WIDTH\_HEIGHT · GAP | Value | — (2026-11-10 추가, ListRow Leading) |
 | dimension/x6 | FLOAT | 24 | WIDTH\_HEIGHT · GAP | Value | — (원본 값) |
 | dimension/x7 | FLOAT | 28 | WIDTH\_HEIGHT · GAP | Value | — (원본 값) |
 | dimension/x8 | FLOAT | 32 | WIDTH\_HEIGHT · GAP | Value | — (원본 값) |

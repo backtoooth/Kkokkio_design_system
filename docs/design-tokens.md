@@ -349,7 +349,7 @@ font-weight/regular 400 · font-weight/medium 500 · font-weight/semibold 600 ·
 
 ### Primitive · SEED 방식 (x1 = 4px)
 
-dimension/x0\_5 = 2 · dimension/x1 = 4 · dimension/x1\_5 = 6 · dimension/x2 = 8 · dimension/x2\_5 = 10 · dimension/x3 = 12 · dimension/x3\_5 = 14 · dimension/x4 = 16 · dimension/x4\_5 = 18 · dimension/x5 = 20 · dimension/x6 = 24 · dimension/x7 = 28 · dimension/x8 = 32 · dimension/x9 = 36 · dimension/x10 = 40 · dimension/x11 = 44 · dimension/x12 = 48 · dimension/x12\_5 = 50 · dimension/x13 = 52 · dimension/x14\_5 = 58 · dimension/x16 = 64 · dimension/x18 = 72
+dimension/x0\_5 = 2 · dimension/x1 = 4 · dimension/x1\_5 = 6 · dimension/x2 = 8 · dimension/x2\_5 = 10 · dimension/x3 = 12 · dimension/x3\_5 = 14 · dimension/x4 = 16 · dimension/x4\_5 = 18 · dimension/x5 = 20 · dimension/x5\_5 = 22 · dimension/x6 = 24 · dimension/x7 = 28 · dimension/x8 = 32 · dimension/x9 = 36 · dimension/x10 = 40 · dimension/x11 = 44 · dimension/x12 = 48 · dimension/x12\_5 = 50 · dimension/x13 = 52 · dimension/x14\_5 = 58 · dimension/x16 = 64 · dimension/x18 = 72
 
 ### Semantic 4개
 

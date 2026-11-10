@@ -138,7 +138,7 @@ spacing:
   "spacing/y/between-list": 16px     # dimension/x4
   "spacing/y/title-to-content": 58px # dimension/x14_5
   # 참고용 Primitive dimension/x{배수} (x1 = 4):
-  # x0_5 2 · x1 4 · x1_5 6 · x2 8 · x2_5 10 · x3 12 · x3_5 14 · x4 16 · x4_5 18 · x5 20 · x6 24
+  # x0_5 2 · x1 4 · x1_5 6 · x2 8 · x2_5 10 · x3 12 · x3_5 14 · x4 16 · x4_5 18 · x5 20 · x5_5 22 · x6 24
   # x7 28 · x8 32 · x9 36 · x10 40 · x11 44 · x12 48 · x12_5 50 · x13 52 · x14_5 58 · x16 64 · x18 72
 rounded:
   # Figma 컬렉션 이름은 Radius
