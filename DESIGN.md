@@ -205,7 +205,7 @@ rounded:
 ## Shapes
 
 - 모서리는 `radius` 토큰만 써요.
-- 홈 카드와 대화상자는 `r5`, 바텀시트·카메라 미리보기·찍은 사진은 `r6`, 입력칸·옵션 항목·Toast는 `r3`, 요일 칸은 `r2`예요.
+- 홈 카드와 대화상자는 `r5`, 설정 목록 카드(ListGroup)는 `r4`, 바텀시트·카메라 미리보기·찍은 사진은 `r6`, 입력칸·옵션 항목·Toast는 `r3`, 요일 칸은 `r2`예요.
 - 칩, 탭 바, 진행 바, 토글, 아바타처럼 캡슐·원 모양은 `radius/full`이에요.
 - 쓰는 곳은 [design-tokens.md › Radius](docs/design-tokens.md#radius--primitive-한-층)에 있어요.
 
@@ -219,7 +219,7 @@ rounded:
 | [02 Selection](docs/component-contract.md#02-selection--고르기) | Checkbox, Radio, Switch, Chip, WeekdayToggle, SelectBox, RadioBox | 고를 때. 바로 적용되는 켜기·끄기는 Switch, 옵션 목록은 SelectBox, 화면의 갈림길처럼 큰 선택지(제목 + 설명)는 RadioBox |
 | [03 Input](docs/component-contract.md#03-input--입력) | TextField, HeroTextField, QuantityPicker, Slider | 입력할 때. 글자 쓰기가 화면의 주요 행동이면 HeroTextField |
 | [04 Navigation](docs/component-contract.md#04-navigation--이동) | StepIndicator, StepNavigation, TopNavigation, BottomNavigation(Item) | 단계가 있는 흐름의 상단은 StepNavigation, 단계 없는 화면의 상단(뒤로 가기·화면 이름·닫기)은 TopNavigation, 홈 하단은 BottomNavigation |
-| [05 Layout](docs/component-contract.md#05-layout--목록구분) | Divider, ListHeader, ListRow | 설정 같은 목록 |
+| [05 Layout](docs/component-contract.md#05-layout--목록구분) | Divider, ListHeader, ListRow, ListGroup | 설정 같은 목록. 줄(ListRow)은 흰 카드(ListGroup)로 묶고, 카드 안에는 구분선을 넣지 않아요 |
 | [06 Presentation](docs/component-contract.md#06-presentation--떠-있는-판) | Grabber, BottomSheet, AlertDialog, Dialog | 화면 위에 떠서 확인·선택을 받을 때. 이미지가 있으면 Dialog |
 | [07 Communication](docs/component-contract.md#07-communication--알림안내) | NotificationBadge, Toast, Snackbar, Banner, Callout, Tooltip, HelpBubble | 알리거나 안내할 때. 사라지는 시간과 위치로 고름 |
 | [08 Status](docs/component-contract.md#08-status--진행로딩) | Loader, ProgressBar, Skeleton | 기다림과 진행·남은 시간 |

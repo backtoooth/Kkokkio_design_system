@@ -211,7 +211,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | 02 Selection · 고르기 | Checkbox, Radio, Switch, Chip, WeekdayToggle, SelectBox, RadioBox |
 | 03 Input · 입력 | TextField, HeroTextField, QuantityPicker, Slider |
 | 04 Navigation · 이동 | StepIndicator, StepNavigation, TopNavigation, BottomNavigationItem, BottomNavigation |
-| 05 Layout · 목록·구분 | Divider, ListHeader, ListRow |
+| 05 Layout · 목록·구분 | Divider, ListHeader, ListRow, ListGroup |
 | 06 Presentation · 떠 있는 판 | Grabber, BottomSheet, AlertDialog, Dialog |
 | 07 Communication · 알림·안내 | NotificationBadge, Toast, Snackbar, Banner, Callout, Tooltip, HelpBubble |
 | 08 Status · 진행·로딩 | Loader, ProgressBar, Skeleton |
@@ -480,10 +480,36 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 
 #### ListRow
 
-**언제 쓰나:** 설정 같은 목록 한 줄. 폭 402, 위아래 16. 줄 구분은 Divider inset.
+**언제 쓰나:** 설정 같은 목록 한 줄. ListGroup 카드의 Content에 넣어요. 기본 폭 366, 화면에서는 FILL. 좌우 16(`dimension/x4`), 위아래 14(`dimension/x3_5`), 글자 `text-style/body/sm`. 높이 52(아이콘 24 기준).
 
 | 속성 | 종류 | 값 |
 | --- | --- | --- |
+| Trailing | Variant | **none** · chevron (다음 화면) · switch · checkbox · radio · value (값 + 화살표) |
+| State | Variant | **enabled** · pressed · disabled |
+| Leading | Instance swap | **Checkbox** (box · 선택 안 됨). 아이콘 팩 아이콘(24, 선 굵기 2, `fg/neutral/default`)이나 Avatar로 바꿔요. 바꾼 컴포넌트의 크기를 그대로 따라요(Avatar large면 40) |
+| Show Leading | Boolean | **true** |
+| Title · Description · Value | Text | Value는 Trailing=value에서만 보임 |
+| Show Description | Boolean | **false** |
+
+- ListGroup 안에서는 줄 사이에 Divider를 넣지 않아요. 간격으로만 나눠요.
+- **반례:** 항목–값 줄("기상시간 · 오전 7:00")에 Trailing=value를 써서 화살표가 생김 → 7장 한계 참고 · ListGroup 안에 Divider inset을 끼움.
+
+#### ListGroup
+
+**언제 쓰나:** 설정처럼 여러 줄을 한 묶음으로 보여줄 때 쓰는 흰 카드(inset grouped list). 2026-11-10 설정 레퍼런스를 보고 추가했어요.
+
+| 속성 | 종류 | 값 |
+| --- | --- | --- |
+| Show Header | Boolean | **true** · false (프로필처럼 한 줄짜리 묶음은 끔) |
+| Header | Text | 묶음 이름 (`text-style/label/sm`, 좌우 16) |
+| Content | Slot | ListRow를 넣어요. 최소 높이 없음 |
+
+- 판 `bg/layer/default`, 모서리 `radius/r4`, 위아래 여백 `dimension/x2`, 기본 폭 366.
+- 화면에서: 폭 FILL, 좌우 `spacing/x/global-gutter`, 카드 사이 `dimension/x3_5`, 화면 배경 `bg/layer/basement`. 카드 아래 안내 글은 카드 밖에 caption + `fg/neutral/muted`로 두고, 왼쪽을 카드 안 글자에 맞춰 16 들여요(카드와 안내 글 사이 `dimension/x2`).
+- 탭 첫 화면(설정 메인)의 제목은 TopNavigation 대신 ListHeader large를 상단에 둬요.
+- **반례:** 카드 안에 Divider를 넣음 · ListHeader small을 카드 밖 제목으로 다시 씀 · 카드를 직접 그림.
+
+--- | --- | --- |
 | Trailing | Variant | **none** · chevron (다음 화면) · switch · checkbox · radio · value (값 + 화살표) |
 | State | Variant | **enabled** · pressed · disabled |
 | Leading | Instance swap | **Checkbox** (box · 선택 안 됨). 바꾸기 목록에 Checkbox가 있어요. 아이콘으로도 바꿀 수 있어요. 안의 Checkbox는 노출돼 있어 Checked를 밖에서 바꿔요 |
@@ -590,7 +616,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 
 | 컴포넌트 | 언제 쓰나 | 속성 · 값 |
 | --- | --- | --- |
-| Avatar | 사람 표시 (20) | Type **placeholder** · image (둘 다 bg/neutral/muted 바탕) |
+| Avatar | 사람 표시 | Type **placeholder** · image (둘 다 bg/neutral/muted 바탕) / Size **small** 20 · large 40 (`dimension/x10`, 설정 프로필·멤버 목록) |
 | Character | 시트·안내 맨 위의 작은 캐릭터 (48×48 `dimension/x12`) | 속성 없음. BottomSheet의 Character 스왑 기본값. 다른 캐릭터는 같은 크기의 컴포넌트로 추가해요 |
 | ScreenTitle | 질문형 화면 제목 블록 | Size **regular** (마스코트 88×110) · small (마스코트 60×60 정사각형, 제목 묶음 높이에 맞춤) / Show Mascot **true** / Mascot (Slot, regular 4:5, 움직이는 캐릭터 첫 장면) / Title (`title/md`) / Description (`body/sm`) / Show Description **true** (끄면 제목만) |
 
