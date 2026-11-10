@@ -506,7 +506,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 
 | 속성 | 값 |
 | --- | --- |
-| Show Grabber | **false** · true |
+| Show Grabber | **true** · false (시트 맨 위 가운데, 위에서 8. 레이아웃에 들어가지 않아 켜고 꺼도 내용이 움직이지 않아요) |
 | Show Character | **false** · true (제목 위 왼쪽에 캐릭터, 캐릭터–제목 `dimension/x3`) |
 | Character | Instance swap (기본: Character 닭 마스코트 · 목록: Character) |
 | Title · Description | Text |
