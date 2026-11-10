@@ -346,6 +346,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 - 선택 안 됨: 바탕 `bg/layer/default`(눌림 `bg/layer/default/pressed`), 테두리 없음. 선택됨: 바탕 `bg/brand/weak/selected` + 테두리 1 `stroke/brand/weak/selected`, 눌림은 `bg/transparent/default/pressed` 덧칠.
 - 여백 좌우 `dimension/x5`(20)·위아래 `dimension/x8`(32), 제목–설명 `dimension/x1_5`, 글자–라디오 `dimension/x3`, 둥글기 `radius/r5`. 제목 `label/lg`, 설명 `caption/md`.
 - 카드 사이는 `spacing/y/between-list`. 06 분기점은 고르면 바로 다음 화면으로 넘어가서 Selected=false로 시작해요.
+- 선택됨의 테두리는 레이아웃에서 빼요(`strokesIncludedInLayout` 끔). 선택해도 높이와 글자 위치가 움직이지 않아요(4개 변형 모두 높이 113).
 - SelectBox와 합치지 않아요. 짧은 옵션 목록은 SelectBox, 화면의 갈림길처럼 큰 선택지는 RadioBox로 나눠 써요.
 
 ---
@@ -641,13 +642,13 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | 컴포넌트 | 언제 쓰나 | 속성 · 값 | 색 |
 | --- | --- | --- | --- |
 | Icon/Alarm · Icon/Record · Icon/Settings | 하단 탭 바 브랜드 아이콘 | Size **24** · 20 · 16 | fg 토큰을 따라요 |
-| apple | Apple 로그인 버튼의 심볼 | size sm 16 · md 24 · lg 32 | 심볼 #000000 (브랜드 고정색) |
+| apple | Apple 로그인 버튼의 심볼 | size sm 16 · md 24 · lg 32 | 버튼 안에서는 흰색 `fg/on-neutral/solid` (컴포넌트 원본은 #000000) |
 | kakao | 카카오 로그인 버튼의 심볼 | Size sm 16 · md 24 · lg 32 | 심볼 `kakao/logo` #000000, 버튼 바탕 #FEE500 (세트 배경에 표시) |
 
 **SNS 브랜드 색은 토큰이 아니에요.** Apple·카카오 색은 각 회사의 브랜드 가이드가 정한 고정색이라 꼬끼오 토큰으로 만들지 않아요. **이 섹션의 `apple`·`kakao` 컴포넌트에서 가져와요.**
 
-- 카카오 로그인 버튼: 바탕 #FEE500 · 심볼과 글자 #000000 (카카오 심볼 색은 `kakao/logo` 변수)
-- Apple 로그인 버튼: 심볼 #000000 (`apple` 컴포넌트 그대로). Apple 쪽에는 바탕색이 따로 정해져 있지 않아요
+- 카카오 로그인 버튼: ActionButton(Show Prefix Icon으로 `kakao` 심볼) 인스턴스의 바탕을 #FEE500, 글자를 #000000으로 **직접 칠해요**(브랜드 색 예외, 레이어 이름에 "브랜드 색 예외"를 붙여요). 심볼 색은 `kakao/logo` 변수. disabled·loading 상태에서는 칠하지 않고 컴포넌트 색을 그대로 써요
+- Apple 로그인 버튼: ActionButton `neutralSolid`(우리 검정 `bg/neutral/solid`) + Show Prefix Icon으로 `apple` 심볼, 심볼과 글자는 흰색 `fg/on-neutral/solid`. **토큰을 따라가요**(브랜드 색 예외 아님)
 - 카카오 노랑(#FEE500)은 `kakao` 컴포넌트 세트의 배경에 표시돼 있어서 **인스턴스에는 따라오지 않아요.** 버튼 바탕을 칠할 때 세트에서 값을 확인해요.
 - 꼬끼오 노랑(`bg/brand/solid` #FFED76)으로 카카오 버튼을 칠하지 않아요. 반대로 카카오 노랑을 꼬끼오 버튼에 쓰지도 않아요.
 - 시안의 소셜 로그인 버튼 모양은 임시예요. 실제 앱은 Apple·카카오 공식 버튼을 써요(4장).
@@ -671,13 +672,15 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | 카메라 촬영 프레임 | 미리보기는 4:3(화면 기준 폭 382 × 높이 509, 화면을 눕혀 쓰므로 사진은 가로 4:3). 3명 방(카드 2.04:1)은 가운데 65%, 4명 방(2.76:1)은 가운데 48%만 카드에 보여서 미리보기에 카드 가이드(바깥은 딤, 경계는 점선)를 보여줘요. 2명·5~8명 방은 거의 전부(99%) 보여서 가이드가 없어요 | 3장 10 |
 | 카메라 인증 시간 | 10분. 촬영 화면에서 업로드 확인 화면까지 같은 시간이 계속 흘러요. 남은 시간 3분 이하면 막대와 시간 배경이 빨강(ProgressBar Tone=critical) | 3장 08 |
 | 다크 모드 | Semantic 색은 Light/Dark 값이 따로 있고, `[고정]` 색은 다크에서도 그대로예요 | 2.2 |
-| 소셜 로그인 | 시안의 로그인 버튼은 임시예요. 실제로는 Apple·카카오 공식 버튼을 쓰고, 브랜드 색과 심볼은 `11 Icons`의 `apple`·`kakao`를 기준으로 해요 | 3장 11 |
+| 소셜 로그인 | Apple = ActionButton neutralSolid + 흰 `apple` 심볼(토큰). 카카오 = ActionButton + `kakao` 심볼 + 바탕 #FEE500·글자 #000000 직접(브랜드 예외). 실제 앱은 각 사 공식 버튼 기준을 따라요 | 3장 11 |
 | 시간 휠 피커 | 디자인 시스템에 컴포넌트가 없어요. 시안의 휠 피커는 컴포넌트가 아니에요 | 7장 |
 | 약관 동의 (예외) | 약관 동의 화면은 하나라서 ListRow 대신 직접 그린 줄을 예외로 써요: 전체 동의는 회색 판(`bg/neutral/weak`, `r4`) + 체크 아이콘, 약관 항목은 Checkbox + "[필수]/[선택]" + 화살표. 제목–목록 간격도 40(`dimension/x10`)으로 예외. 비슷한 화면이 더 생기면 컴포넌트로 만들지 검토해요 | 리디자인 › 04 |
 | 프로필 사진 (예외) | 원 127 · 가운데 아이콘 없음(숫자 예외). 오른쪽 아래에 편집 배지: 36(`dimension/x9`) 흰 원 `bg/layer/default` + `shadow/s1` + `pencil-edit-02` 20 · 선 굵기 2 · `fg/neutral/default`. 누르는 영역은 44. 컴포넌트 아님 | 리디자인 › 05 |
 | 분기점 | 방 만들기 / 초대 링크로 참여하기는 RadioBox 2개로 같은 무게로 보여줘요. Selected=false로 시작하고, 고르면 바로 다음 화면으로 넘어가요. 상단은 TopNavigation(뒤로 가기 · 화면 이름 · 닫기) | 3장 02, 04 |
 | iOS 시스템 화면 | 공유 시트, 권한 창, 잠금화면은 iOS 키트 그림으로만 둬요. 컴포넌트로 만들지 않아요. 권한 창 앞에는 꼬끼오 안내(AlertDialog)를 먼저 보여줘요 | 5.2 |
-| 화면 배경 | 방 만들기 질문·홈 알람 대기·촬영 = `bg/layer/basement`. 과업을 끝낸 화면(방 생성 완료, 업로드 확인)과 권한 시작·알림 = `gradient/screen/yellow`. 카메라 권한 = `gradient/screen/sky`. 홈 미션 인증 후·미션 시작 안내 = `gradient/screen/sky-cream`. 잠금화면은 iOS 그림 | 5.2 |
+| 화면 구조 | 화면 프레임(402×874)은 오토 레이아웃을 쓰지 않아요. Status Bar·상단 바(StepNavigation/TopNavigation)·BottomActionBar·Home Indicator는 프레임에 직접 놓고, 가운데 내용만 오토 레이아웃 컨테이너로 묶어 역할 이름(Content, Brand, Footer, Heading 등)을 붙여요. "Frame 1" 같은 이름은 남기지 않아요 | 5.2 |
+| 입력 + 오류 문구 시트 | 같은 시트가 오류 문구 있음·없음 상태를 오갈 때, 오류가 없는 상태도 TextField Show Helper를 켜고 Helper를 공백 한 칸으로 둬서 높이를 같게 맞춰요(07 링크 붙여넣기) | 5.2 |
+| 화면 배경 | 방 만들기 질문·홈 알람 대기·촬영·약관 동의·프로필 설정·분기점 = `bg/layer/basement`. 로그인 = `gradient/screen/yellow`. 과업을 끝낸 화면(방 생성 완료, 업로드 확인)과 권한 시작·알림 = `gradient/screen/yellow`. 카메라 권한 = `gradient/screen/sky`. 홈 미션 인증 후·미션 시작 안내 = `gradient/screen/sky-cream`. 잠금화면은 iOS 그림 | 5.2 |
 
 ---
 
@@ -772,6 +775,16 @@ Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 �
 | 미션 성공 | 21 | Dialog single + 사진 | — (판만) |
 | 홈 · 미션 인증 후 | 22 | 14와 같음 | gradient/screen/sky-cream |
 
+**가입·시작 흐름 (하네스 테스트 V0.1 · 리디자인, 2026-11-10)** — 01 스플래시·02 온보딩은 수정 중이라 아직 넣지 않아요.
+
+| 화면 | 리디자인 | 구성 | 배경 |
+| --- | --- | --- | --- |
+| 로그인 (기본·로딩·오류) | 03 | Brand(워드마크 + 소개 글) + Footer(Apple·카카오 ActionButton + 안내 글). 로딩은 누른 버튼 loading·다른 버튼 disabled, 오류는 버튼 위 Callout critical + `alert-circle` | gradient/screen/yellow |
+| 약관 동의 | 04 | TopNavigation(약관 동의) + ScreenTitle + 전체 동의 회색 판 + 약관 줄(예외, 4장) + BottomActionBar | bg/layer/basement |
+| 프로필 설정 (비어 있음·입력 완료·오류) | 05 | TopNavigation(프로필 설정) + ScreenTitle + 사진 원 127 + 편집 배지(예외, 4장) + TextField 닉네임 + BottomActionBar | bg/layer/basement |
+| 분기점 | 06 | TopNavigation(시작하기) + ScreenTitle(마스코트) + RadioBox 2개. 고르면 바로 다음 화면 | bg/layer/basement |
+| 링크 붙여넣기 (기본·로딩·오류) | 07 | 06 화면(초대 링크로 참여하기 선택됨) 위 딤 + BottomSheet(캐릭터·그래버·제목·설명 + TextField + double 버튼). 세 상태의 시트 높이가 같아요 | — (06 위 판) |
+
 과업을 끝낸 화면(방 생성 완료, 업로드 확인처럼 사용자가 무언가를 해낸 화면)은 `gradient/screen/yellow`를 써요.
 
 - 색·간격은 모두 토큰, 글자는 모두 스타일, 컴포넌트는 모두 인스턴스예요.
@@ -852,6 +865,7 @@ Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 �
 | CameraIconButton 흰 원 | 흰 배경 위에서 잘 안 보여요 | 카메라 화면 밖에서는 쓰지 않아요 |
 | 시간 휠 피커 없음 | 시안에서는 기존 휠 그림을 그대로 둬요 | 필요해지면 제작 |
 | 로고·일러스트 자산 없음 | 글자 워드마크, 빈 자리 | 브랜드 자산 등록 |
+| `stroke/neutral/weak` 이름 순서 | `weak`(gray/500)가 `muted`(gray/400)보다 진해서, 다른 토큰의 단계 이름 순서(muted → weak로 옅어짐)와 반대예요. 지금은 Radio·Checkbox 눌림에만 써요 | 테두리 토큰 정리 때 이름 재검토 |
 | 카카오 노랑이 인스턴스에 없음 | `kakao` 세트 배경(#FEE500)에서 값을 확인해 버튼 바탕에 써요 | 카카오 버튼 컴포넌트 또는 색을 포함한 변형 |
 
 출처: Figma Kkokkio\_01\_Exploration › Components 페이지(섹션 01~11) 변수·스타일·컴포넌트 속성, test 페이지 디자인 시스템 변경\_v.05(2026-11-10 다시 읽음), [design-tokens.md](design-tokens.md), [naming-rules.md](naming-rules.md), Apple HIG, WCAG 2.2.
