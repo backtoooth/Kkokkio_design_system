@@ -173,7 +173,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 2. 색은 **Semantic만** 써요. 팔레트(`palette/…`)를 화면에서 직접 쓰지 않아요.
 3. 글자는 **스타일을 붙여요.** 크기·행간·굵기 변수를 글자에 따로 연결하지 않아요.
 4. 필요한 토큰이 없으면 **새로 만들지 말고 먼저 알려요.** 반복되는 값이면 Primitive를 먼저 추가하고 Semantic을 만들어요.
-5. **예외(직접 넣어도 되는 값):** 고정 크기(화면 402×874, 안전 영역 59·34, 아이콘 16·20·24), 최소·최대 크기, 선 굵기(1·2·4), 불투명도(Switch 비활성 40%, StepIndicator 남은 칸 10%, loading 내용 0%).
+5. **예외(직접 넣어도 되는 값):** 고정 크기(화면 402×874, 안전 영역 59·34, 아이콘 16·20·24), 최소·최대 크기, 선 굵기(1·2·4), 불투명도(Switch 비활성 40%, StepIndicator 남은 칸 10%, loading 내용 0%). 색 예외: 소셜 로그인 브랜드 색, Callout Message 글자색(#111111 · 70%).
 
 ### 2.6 토큰 정상 사용 vs 반례
 
@@ -523,7 +523,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | | Message · Show Action (**true**) · Show Close (**false**) · Show Icon (**true**) · Icon | 실행 버튼은 ghost 노출 |
 | Banner · Callout | Tone | **neutral** · brand · critical · warning · positive · informative |
 | Banner | Title · Description · Show Icon (**true**) · Show Description (**true**) · Show Action (**true**) · Show Close (**false**) · Icon | |
-| Callout | Title · Message · Link · Show Icon (**true**) · Show Title (**true**) · Show Link (**false**) · Icon | 링크는 한 줄, **공백 포함 20자 이내** |
+| Callout | Title · Message · Link · Show Icon (**true**) · Show Title (**true**) · Show Link (**false**) · Icon (기본 `information-circle`) | 링크는 한 줄, **공백 포함 20자 이내**. 테두리 1과 아이콘은 Tone 색(critical은 `stroke/critical/default`, 나머지는 `fg/{tone}/default`). Message 글자색만 예외로 토큰이 아닌 #111111 불투명도 70%예요(다크 모드에서 바뀌지 않아요) |
 | Tooltip · HelpBubble | Placement | **top** · bottom |
 | | Arrow | **start** · center · end |
 | Tooltip | Message · Show Close (**false**) | |
@@ -809,7 +809,8 @@ Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 �
 | Dialog Content 슬롯 최소 높이 120 | 입력칸 하나만 넣으면 아래가 비어요 | 최소 높이 제거 |
 | ScreenTitle 설명을 끌 수 없음 | 설명을 항상 써요 | Show Description 추가 |
 | 강조 선택 카드 없음 | 분기점 선택을 ListRow 2개로 같은 무게로 보여줘요 | 강조 Variant |
-| Callout 기본 아이콘이 더미 | 아이콘을 바꾸거나 Show Icon 끔 | Tone별 기본 아이콘 |
+| Callout 아이콘이 Tone마다 같음 | 기본 아이콘은 모든 Tone이 `information-circle`이에요(Icon 속성을 Tone이 함께 써요). 오류는 화면에서 Icon을 `alert-circle`로 바꿔요 | Tone별 기본 아이콘 |
+| Callout Message 색이 토큰이 아님 | 예외로 #111111 · 70%. 다크 모드에서 바뀌지 않아요 | 다크 모드를 쓰기 전에 토큰 연결 검토 |
 | CameraIconButton 흰 원 | 흰 배경 위에서 잘 안 보여요 | 카메라 화면 밖에서는 쓰지 않아요 |
 | 시간 휠 피커 없음 | 시안에서는 기존 휠 그림을 그대로 둬요 | 필요해지면 제작 |
 | 로고·일러스트 자산 없음 | 글자 워드마크, 빈 자리 | 브랜드 자산 등록 |

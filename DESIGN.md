@@ -169,6 +169,7 @@ rounded:
 - **다크 모드:** 모든 Semantic 색에 Dark 값이 있어요. 위 값은 Light예요. Dark 값은 Figma Semantic 컬렉션의 Dark 모드와 [design-tokens.md › 색 · Semantic](docs/design-tokens.md#색--semantic)에 있어요. `static-white`, `on-critical`, `overlay`처럼 이름에 고정 색이 들어간 토큰은 다크에서도 같아요. 사진 위 글자는 다크에서 반전되지 않도록 `fg/static-white`를 써요.
 - **카메라 화면도 밝은 화면이라 일반 테마 토큰을 써요.**
 - **소셜 로그인(Apple · 카카오)은 토큰을 쓰지 않아요.** 각 브랜드의 고유 색을 그대로 써요. 기준은 `11 Icons`의 `apple` · `kakao` 컴포넌트예요.
+- **Callout Message 글자색은 예외예요.** 토큰이 아닌 지정 색(#111111 · 70%)이라 다크 모드에서 바뀌지 않아요. Callout 테두리와 아이콘은 Tone 색을 따라가요.
 - **글자 대비:** 글자 4.5:1, 큰 글자·아이콘·테두리 3:1(비활성 제외)이에요. Semantic 조합을 그대로 쓰면 통과해요.
 
 ## Typography
@@ -243,7 +244,7 @@ rounded:
 - Do: 글자 없이 아이콘만 있는 요소는 레이어 이름에 무슨 일을 하는지 적어요.
 - Don't: 한 화면에 노란 주요 버튼을 두 개 두지 않아요.
 - Don't: 컴포넌트를 Detach하거나 비슷한 모양을 새로 그리지 않아요.
-- Don't: HEX나 숫자, `palette/…`를 화면에 직접 넣지 않아요.
+- Don't: HEX나 숫자, `palette/…`를 화면에 직접 넣지 않아요. 예외는 소셜 로그인 브랜드 색과 Callout Message 글자색뿐이에요.
 - Don't: 불투명도나 색을 바꿔 상태를 흉내 내지 않아요.
 - Don't: 오류를 Toast로 알리지 않아요. 3초 뒤 사라져요.
 - Don't: 카카오 버튼을 꼬끼오 노랑으로, 꼬끼오 버튼을 카카오 노랑으로 칠하지 않아요.
