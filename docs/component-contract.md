@@ -210,7 +210,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | 01 Actions · 버튼 | ActionButton, BottomActionBar |
 | 02 Selection · 고르기 | Checkbox, Radio, Switch, Chip, WeekdayToggle, SelectBox |
 | 03 Input · 입력 | TextField, HeroTextField, QuantityPicker, Slider |
-| 04 Navigation · 이동 | StepIndicator, TopNavigation, BottomNavigationItem, BottomNavigation |
+| 04 Navigation · 이동 | StepIndicator, StepNavigation, TopNavigation, BottomNavigationItem, BottomNavigation |
 | 05 Layout · 목록·구분 | Divider, ListHeader, ListRow |
 | 06 Presentation · 떠 있는 판 | Grabber, BottomSheet, AlertDialog, Dialog |
 | 07 Communication · 알림·안내 | NotificationBadge, Toast, Snackbar, Banner, Callout, Tooltip, HelpBubble |
@@ -401,9 +401,9 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 
 - **반례:** 단계 수가 다른 흐름(2단계 온보딩)에 5칸을 써서 남은 단계가 있는 것처럼 보이게 함 → 7장 한계 참고.
 
-#### TopNavigation
+#### StepNavigation
 
-**언제 쓰나:** 온보딩·방 만들기 화면 상단(뒤로 가기 + 진행 단계). 폭 402.
+**언제 쓰나:** 방 만들기처럼 단계가 있는 흐름의 화면 상단(뒤로 가기 + 진행 단계) 전용. 폭 402. (2026-11-10에 TopNavigation에서 이름을 바꿨어요)
 
 | 속성 | 값 |
 | --- | --- |
@@ -411,6 +411,19 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | Show Step Indicator | **true** · false |
 | Icon | 뒤로 가기 아이콘 (arrow-left-01-round) |
 | 안쪽 StepIndicator | 노출됨 — Current를 밖에서 바꿈 |
+
+#### TopNavigation
+
+**언제 쓰나:** 단계 표시가 없는 화면 상단. 뒤로 가기 + 화면 이름 + 닫기. 폭 402, 높이 60. 진행 단계가 필요하면 StepNavigation.
+
+| 속성 | 값 |
+| --- | --- |
+| Title | Text (화면 이름, 짧게) |
+| Show Back | **true** · false |
+| Show Close | **true** · false |
+
+- 뒤로 가기 `arrow-left-01-round`, 닫기 `cancel-01`, 아이콘 24 · 선 굵기 2 · `fg/neutral/default`. 누르는 영역 44(`dimension/x11`). 안쪽 여백 `dimension/x2`, 화면 이름 `text-style/label/md`.
+- 처음 쓴 곳: 하네스 테스트 V0.1 · 리디자인 › 06 분기점. 뒤로 가기·닫기를 누르면 어디로 가는지는 개발과 함께 정해요.
 
 #### BottomNavigationItem · BottomNavigation
 
@@ -512,7 +525,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | NotificationBadge | 새 알림이 있다는 점 (숫자 없음) | 확인하면 | 아이콘 오른쪽 위 |
 | Toast | 짧은 결과 알림, 버튼 없음 | 3초 | 화면 아래, BottomActionBar 위 12 |
 | Snackbar | 결과 + 되돌리기 같은 실행 버튼 1개 | 5초 또는 버튼 | Toast와 같음 |
-| Banner | 해결할 때까지 남는 화면 위 안내 | 해결·닫기 | TopNavigation 아래, 폭 402 |
+| Banner | 해결할 때까지 남는 화면 위 안내 | 해결·닫기 | 상단 바(StepNavigation·TopNavigation) 아래, 폭 402 |
 | Callout | 본문 안 안내 상자 | 안 사라짐 | 본문 폭 366 |
 | Tooltip | 짧은 한 줄 말풍선 | 닫기·다른 곳 누름 | 대상 위·아래 |
 | HelpBubble | 처음 쓰는 기능 안내 (제목 + 설명) | 닫기 | 대상 위·아래, 폭 260 |
@@ -682,8 +695,8 @@ Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 �
 | --- | --- | --- |
 | 화면 프레임 | 402×874 | 배경은 아래 화면 유형별 표 |
 | Status Bar | y 0~59 | iOS 키트 `Status Bar / iPhone 17` |
-| TopNavigation | y 59, 높이 74 | 방 만들기 01~05만. 홈·카메라에는 없음 |
-| 본문 | y 149 (TopNavigation 아래 16) | 세로 오토 레이아웃, 제목–본문 `spacing/y/title-to-content`(58). 03 반복 요일(150)·04 인원(176)은 의도된 위치라 예외 |
+| StepNavigation | y 59, 높이 74 | 방 만들기 01~05만. 홈·카메라에는 없음. 단계가 없는 화면은 TopNavigation(높이 60) |
+| 본문 | y 149 (StepNavigation 아래 16) | 세로 오토 레이아웃, 제목–본문 `spacing/y/title-to-content`(58). 03 반복 요일(150)·04 인원(176)은 의도된 위치라 예외 |
 | 보조 글자 버튼 | y 700 | ghost ActionButton small을 BottomActionBar 위에 따로 둬요 |
 | BottomActionBar | y 742, 높이 98 | |
 | Home Indicator | y 840, 높이 34 | iOS 키트 |
@@ -694,7 +707,7 @@ Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 �
 ```
 04 방 만들기 · 인원  402×874 · 채우기 bg/layer/basement/enabled
 ├─ Status Bar / iPhone 17 (iOS 키트, 위 59)
-├─ TopNavigation · Show Back=true · Show Step Indicator=true · StepIndicator Current=4
+├─ StepNavigation · Show Back=true · Show Step Indicator=true · StepIndicator Current=4
 ├─ Content (오토 레이아웃 세로, y 149)
 │  ├─ ScreenTitle · Show Mascot=true · Title "몇 명이서 함께할까요?"
 │  └─ QuantityPicker · Limit=max · Value "8명"
@@ -718,7 +731,7 @@ Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 �
 
 | 화면 | v.05 | 구성 | 배경 |
 | --- | --- | --- | --- |
-| 방 만들기 질문 | 01~05 | TopNavigation + ScreenTitle + 입력(HeroTextField · 휠 그림 · WeekdayToggle · QuantityPicker · SelectBox) + BottomActionBar | bg/layer/basement |
+| 방 만들기 질문 | 01~05 | StepNavigation + ScreenTitle + 입력(HeroTextField · 휠 그림 · WeekdayToggle · QuantityPicker · SelectBox) + BottomActionBar | bg/layer/basement |
 | 입력 정보 확인 | 06 | BottomSheet (항목–값 줄은 텍스트) | — (판만) |
 | 방 생성 완료 | 07 | 완료 그림·요약 + BottomActionBar + ghost 버튼 | gradient/screen/yellow |
 | 초대 공유 | 08 | iOS 공유 시트 그림 | — (판만) |

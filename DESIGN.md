@@ -216,7 +216,7 @@ rounded:
 | [01 Actions](docs/component-contract.md#01-actions--버튼) | ActionButton, BottomActionBar | 행동을 실행할 때. 화면 맨 아래 행동은 BottomActionBar |
 | [02 Selection](docs/component-contract.md#02-selection--고르기) | Checkbox, Radio, Switch, Chip, WeekdayToggle, SelectBox | 고를 때. 바로 적용되는 켜기·끄기는 Switch, 큰 선택지는 SelectBox |
 | [03 Input](docs/component-contract.md#03-input--입력) | TextField, HeroTextField, QuantityPicker, Slider | 입력할 때. 글자 쓰기가 화면의 주요 행동이면 HeroTextField |
-| [04 Navigation](docs/component-contract.md#04-navigation--이동) | StepIndicator, TopNavigation, BottomNavigation(Item) | 단계가 있는 흐름의 상단은 TopNavigation, 홈 하단은 BottomNavigation |
+| [04 Navigation](docs/component-contract.md#04-navigation--이동) | StepIndicator, StepNavigation, TopNavigation, BottomNavigation(Item) | 단계가 있는 흐름의 상단은 StepNavigation, 단계 없는 화면의 상단(뒤로 가기·화면 이름·닫기)은 TopNavigation, 홈 하단은 BottomNavigation |
 | [05 Layout](docs/component-contract.md#05-layout--목록구분) | Divider, ListHeader, ListRow | 설정 같은 목록 |
 | [06 Presentation](docs/component-contract.md#06-presentation--떠-있는-판) | Grabber, BottomSheet, AlertDialog, Dialog | 화면 위에 떠서 확인·선택을 받을 때. 이미지가 있으면 Dialog |
 | [07 Communication](docs/component-contract.md#07-communication--알림안내) | NotificationBadge, Toast, Snackbar, Banner, Callout, Tooltip, HelpBubble | 알리거나 안내할 때. 사라지는 시간과 위치로 고름 |

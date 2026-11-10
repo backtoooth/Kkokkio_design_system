@@ -12,7 +12,7 @@
 2. **화면 뼈대 규칙 한곳에 모으기**
    - 프레임 402×874, 위 안전 영역 59 · 아래 34, 상태 바·홈 표시줄은 iOS 키트 (계약 5.2)
    - 화면 배경 `bg/layer/basement`, 좌우 `spacing/x/global-gutter`, 제목–본문 `spacing/y/title-to-content`
-   - 하단 BottomActionBar 위치(아래 34 위), TopNavigation 위치(상태 바 아래)
+   - 하단 BottomActionBar 위치(아래 34 위), 상단 바 위치(상태 바 아래, 단계 흐름은 StepNavigation · 그 밖은 TopNavigation)
 3. **화면 유형별 예시 구성 (레이어 트리)**
    - Figma test 페이지 › "디자인 시스템 변경_v.05" 화면 01~22를 기준으로 (계약 5.2에 유형별 표)
 4. **AI 작업 순서**
