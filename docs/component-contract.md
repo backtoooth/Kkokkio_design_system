@@ -474,9 +474,11 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 
 | 속성 | 값 |
 | --- | --- |
-| Size | **small** (label/md, 묶음 제목) · large (title/sm, 구역 제목) |
+| Size | **small** (label/md, 묶음 제목) · large (title/sm, 탭 첫 화면 제목) |
 | Title | Text |
 | Show Action | **false** · true (ghost xsmall 노출) |
+
+- large는 TopNavigation과 같은 높이 60이에요. 위아래 `dimension/x2`, 제목은 44(`dimension/x11`) 칸의 가운데라서 화면을 넘겨도 제목 높이가 같아요. 좌우는 `spacing/x/global-gutter`.
 
 #### ListRow
 
