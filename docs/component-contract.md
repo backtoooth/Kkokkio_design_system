@@ -69,7 +69,7 @@
 
 **이름에 넣지 않는 것:** 화면·컴포넌트 이름, 층 이름(Primitive·Semantic), 색 이름(Semantic 안에), 픽셀 값.
 
-### 2.2 색 Semantic (48개, 넣을 수 있는 값 전부)
+### 2.2 색 Semantic (49개, 넣을 수 있는 값 전부)
 
 `[고정]`은 다크 모드에서도 바뀌지 않는 색이에요.
 
@@ -124,6 +124,7 @@
 | stroke/neutral/default/disabled | gray/300 | gray/800 | 비활성 테두리 | |
 | stroke/neutral/muted/enabled | gray/400 | gray/700 | 구분선, outlineWeak, 입력칸 테두리, Checkbox 선택 안 됨 테두리 | |
 | stroke/neutral/weak/enabled | gray/500 | gray/650 | Radio 선택 안 됨 테두리(enabled·pressed), Checkbox 선택 안 됨 눌림 (접근성 예외, 6.1) | |
+| stroke/neutral/subtle/enabled | gray/300 | gray/800 | 카드 안 얇은 구분선(0.5). 아코디언이 펼쳐질 때 스위치 줄과 펼친 줄 사이 (2026-11-11 추가) | |
 | stroke/brand/solid/enabled | yellow/500 | yellow/500 | 포커스, 내 카드, 찍은 사진 | |
 | stroke/brand/weak/selected | yellow/400 | yellow/400 | 요일·옵션 선택 테두리 | |
 | stroke/critical/default/enabled | red/700 | red/300 | 입력 오류 테두리 | |

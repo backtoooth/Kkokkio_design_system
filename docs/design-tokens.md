@@ -229,6 +229,7 @@ SEED도 같은 방식이에요. **역할 칸이 `layer`면 면, 그 외는 채�
 | stroke/neutral/default/disabled [새로] | gray/300 | gray/800 | 비활성 테두리 (TextField·Checkbox·Radio) |
 | stroke/neutral/muted/enabled [새로] | gray/400 | gray/700 | 구분선, outlineWeak 칩, 촬영 후 셔터 고리 |
 | stroke/neutral/weak/enabled [새로] | gray/500 | gray/650 | Radio 선택 안 됨 테두리, Checkbox 선택 안 됨 눌림 (흰 바탕 약 1.7:1, 접근성 예외) |
+| stroke/neutral/subtle/enabled [새로] | gray/300 | gray/800 | 카드 안 얇은 구분선(0.5, 아코디언 펼침 위) |
 
 ### 상태 색을 이렇게 고른 이유
 

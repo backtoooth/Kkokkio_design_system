@@ -53,6 +53,7 @@ colors:
   "stroke/neutral/default/disabled": "#E8E8E8" # palette/gray/300
   "stroke/neutral/muted/enabled": "#DDDDDD"    # palette/gray/400
   "stroke/neutral/weak/enabled": "#C4C4C4"     # palette/gray/500
+  "stroke/neutral/subtle/enabled": "#E8E8E8"   # palette/gray/300
   "stroke/brand/solid/enabled": "#F5E054"      # palette/yellow/500
   "stroke/brand/weak/selected": "#FFED76"      # palette/yellow/400
   "stroke/critical/default/enabled": "#CC3334" # palette/red/700
@@ -163,7 +164,7 @@ rounded:
 
 ## Colors
 
-- **Semantic만 써요.** Primitive(`palette/…`)는 화면에 직접 쓰지 않아요. 이름은 `속성/역할/변형/상태` 순서예요. 읽는 법은 [Component Contract › 2.2](docs/component-contract.md#22-색-semantic-48개-넣을-수-있는-값-전부)에 있어요.
+- **Semantic만 써요.** Primitive(`palette/…`)는 화면에 직접 쓰지 않아요. 이름은 `속성/역할/변형/상태` 순서예요. 읽는 법은 [Component Contract › 2.2](docs/component-contract.md#22-색-semantic-49개-넣을-수-있는-값-전부)에 있어요.
 - **노랑(brand)은 주요 행동과 선택에 써요.** 한 화면에 노란 주요 버튼(`bg/brand/solid`)은 하나예요.
 - **화면 배경은 화면 유형에 따라 정해요.** 방 만들기 질문, 홈 알람 대기, 촬영, 약관 동의, 프로필 설정, 분기점은 `bg/layer/basement`예요. 로그인은 `gradient/screen/yellow`예요. 과업을 끝낸 화면(방 생성 완료, 업로드 확인)과 권한 시작·알림은 `gradient/screen/yellow`예요. 카메라 권한은 `gradient/screen/sky`, 미션 시작 안내와 홈 미션 인증 후는 `gradient/screen/sky-cream`이에요. 전체 표는 [Component Contract › 5.2](docs/component-contract.md#52-정상-사용-예시-화면-단위)에 있어요.
 - **상태 색은 역할대로 써요.** `critical` 오류·위험, `warning` 주의, `positive` 성공, `informative` 안내예요. 카메라 남은 시간이 3분 이하가 되면 `critical`로 바뀌어요.
