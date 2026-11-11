@@ -467,7 +467,9 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 
 | 속성 | 값 |
 | --- | --- |
-| Type | **full** (폭 꽉 채움) · inset (왼쪽 16) · section (회색 띠 8, 큰 구역 사이) |
+| Type | **full** (폭 꽉 채움) · inset (왼쪽 16) · section (회색 띠 8, 큰 구역 사이) · subtle (카드 안 얇은 선 0.5, `stroke/neutral/subtle`) |
+
+- subtle은 ListGroup 아코디언에서만 써요. 스위치를 켜면 펼쳐지는 줄 위에 한 줄이에요.
 
 #### ListHeader
 
@@ -511,6 +513,8 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 - 판 `bg/layer/default`, 모서리 `radius/r4`, 위아래 여백 `dimension/x2`, 기본 폭 366.
 - 화면에서: 폭 FILL, 좌우 `spacing/x/global-gutter`, 카드 사이 `dimension/x3_5`, 화면 배경 `bg/layer/basement`. 카드 아래 안내 글은 카드 밖에 caption + `fg/neutral/muted`로 두고, 왼쪽을 카드 안 글자에 맞춰 16 들여요(카드와 안내 글 사이 `dimension/x2`).
 - 탭 첫 화면(설정 메인)의 제목은 TopNavigation 대신 ListHeader large를 상단에 둬요.
+- **아코디언:** 스위치 줄(예: 친구 알람음 받기)을 켜면 같은 카드 안에 딸린 줄이 펼쳐지고, 끄면 접혀요. 펼친 줄 위에만 Divider subtle을 넣어요(카드 안 무구분선 규칙의 유일한 예외).
+- 여러 카드로 나눠도 하나만 고르는 Radio는 화면 전체에서 하나만 선택돼요(예: 알람음 목록의 내 녹음 / 시스템 알람음).
 - **반례:** 카드 안에 Divider를 넣음 · ListHeader small을 카드 밖 제목으로 다시 씀 · 카드를 직접 그림.
 
 --- | --- | --- |
@@ -706,6 +710,9 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | 시간 휠 피커 | 디자인 시스템에 컴포넌트가 없어요. 시안의 휠 피커는 컴포넌트가 아니에요 | 7장 |
 | 약관 동의 (예외) | 약관 동의 화면은 하나라서 ListRow 대신 직접 그린 줄을 예외로 써요: 전체 동의는 회색 판(`bg/neutral/weak`, `r4`) + 체크 아이콘, 약관 항목은 Checkbox + "[필수]/[선택]" + 화살표. 제목–목록 간격도 40(`dimension/x10`)으로 예외. 비슷한 화면이 더 생기면 컴포넌트로 만들지 검토해요 | 리디자인 › 04 |
 | 프로필 사진 (예외) | 원 127 · 가운데 아이콘 없음(숫자 예외). 오른쪽 아래에 편집 배지: 36(`dimension/x9`) 흰 원 `bg/layer/default` + `shadow/s1` + `pencil-edit-02` 20 · 선 굵기 2 · `fg/neutral/default`. 누르는 영역은 44. 컴포넌트 아님 | 리디자인 › 05 |
+| 탭 첫 화면 상단 | 하단 탭으로 들어오는 첫 화면(설정)은 TopNavigation 대신 ListHeader large(높이 60)를 둬요. 하위 화면과 제목 높이가 같아요 | 3장 05 |
+| 위험한 행동 | 방 나가기, 회원탈퇴처럼 되돌릴 수 없는 행동은 ActionButton criticalSolid. 확인 AlertDialog의 실행 버튼도 criticalSolid | 3장 01 |
+| 친구 알람음 | 설정 › 알람음. '친구 알람음 받기' 스위치를 켜면 '알람음 설정 · 받을 수 있는 친구'가 펼쳐지고 내 알람음(진동·기본음)은 비활성, 끄면 접히고 내 알람음만 고를 수 있어요. 켠 친구끼리만 서로의 목소리가 랜덤으로 울리고, 누구에게 울릴지는 고를 수 없어요. 스위치 옆 ⓘ를 누르면 HelpBubble로 설명해요 | 5.2 |
 | 분기점 | 방 만들기 / 초대 링크로 참여하기는 RadioBox 2개로 같은 무게로 보여줘요. Selected=false로 시작하고, 고르면 바로 다음 화면으로 넘어가요. 상단은 TopNavigation(뒤로 가기 · 화면 이름 · 닫기) | 3장 02, 04 |
 | iOS 시스템 화면 | 공유 시트, 권한 창, 잠금화면은 iOS 키트 그림으로만 둬요. 컴포넌트로 만들지 않아요. 권한 창 앞에는 꼬끼오 안내(AlertDialog)를 먼저 보여줘요 | 5.2 |
 | 화면 구조 | 화면 프레임(402×874)은 오토 레이아웃을 쓰지 않아요. Status Bar·상단 바(StepNavigation/TopNavigation)·BottomActionBar·Home Indicator는 프레임에 직접 놓고, 가운데 내용만 오토 레이아웃 컨테이너로 묶어 역할 이름(Content, Brand, Footer, Heading 등)을 붙여요. "Frame 1" 같은 이름은 남기지 않아요 | 5.2 |
@@ -815,6 +822,27 @@ Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 �
 | 분기점 | 06 | TopNavigation(시작하기) + ScreenTitle(마스코트) + RadioBox 2개. 고르면 바로 다음 화면 | bg/layer/basement |
 | 링크 붙여넣기 (기본·로딩·오류) | 07 | 06 화면(초대 링크로 참여하기 선택됨) 위 딤 + BottomSheet(캐릭터·그래버·제목·설명 + TextField + double 버튼). 세 상태의 시트 높이가 같아요 | — (06 위 판) |
 
+**설정 흐름 (design system test › 설정 섹션, 2026-11-11)** — 배경은 모두 `bg/layer/basement`, 묶음은 ListGroup 카드예요.
+
+| 화면 | 번호 | 구성 |
+| --- | --- | --- |
+| 설정 메인 | 01 | ListHeader large(설정) + 프로필 카드(직접 그린 줄, Avatar 52) + 알람(알람음 · 방) · 권한(알람 · 카메라, Trailing=value) · 계정(로그아웃 · 회원탈퇴) 카드 + BottomNavigation(settings) |
+| 프로필 | 02 | TopNavigation(프로필) + 사진 원 127(편집 배지 없음, 사진 변경 미정) + TextField 닉네임 + BottomActionBar(저장, 바꾸기 전 disabled) |
+| 방 | 04 | TopNavigation(방) + 방 정보 카드(항목–값 줄, 직접 그림) + 멤버 카드(Avatar small) + 초대 카드(link-01) + 방 나가기 criticalSolid |
+| 회원탈퇴 | 05 | TopNavigation(회원탈퇴) + 탈퇴하면 이렇게 돼요 카드(번호 줄, 직접 그림) + BottomActionBar criticalSolid |
+| 확인 창 | 06~08 | 화면 위 딤 + AlertDialog double(로그아웃 · 방 나가기 · 회원탈퇴). 나가기·탈퇴 실행 버튼은 criticalSolid |
+| 본인 확인 | 09 | 05 위 딤 + BottomSheet(그래버 · 캐릭터, Content 숨김) + double(취소 / Apple로 로그인 neutralSolid + apple) |
+
+**알람음 흐름 (design system test › 알림녹음 섹션, 2026-11-11 리디자인)** — 새로 그린 요소는 아직 컴포넌트가 아니에요(DESIGN.md › 컴포넌트가 없는 요소).
+
+| 화면 | 번호 | 구성 |
+| --- | --- | --- |
+| 알람음 (켬 · 끔) | 03 | 친구 알람음 아코디언 카드(스위치 줄 + ⓘ, 켜면 Divider subtle 아래 '알람음 설정 · 받을 수 있는 친구') + 내 알람음 카드(진동 Switch + 기본음 Radio, 켜면 비활성) |
+| 녹음 전 · 녹음 중 · 녹음 완료 | 03-2 · 03-3 | TopNavigation(알람음 설정) + Segmented(녹음하기 · 목록) + 녹음 이름 + Recording Scrubber + 시간(`t13-bold`, 최대 0:○○) + Record Controls. 녹음 전·중은 노란 원 72 + stop 아이콘(글자 녹음 · 녹음 멈추기), 완료는 다시 녹음하기 · 재생 · 등록하기 |
+| 녹음 등록 | 03-4 | 03-3 위 딤 + BottomSheet(등록할까요?) + 받을 친구 아바타 줄 + double(취소 · 등록하기) |
+| 목록 | 03-5 | Segmented(목록) + 내 녹음 ○/○개 카드 + 시스템 알람음 카드. Radio는 두 카드 합쳐 하나 |
+| 받을 수 있는 친구 | 03-6 | 03 위 딤 + BottomSheet(친구 목록, ListRow + Avatar small) + single(확인) |
+
 과업을 끝낸 화면(방 생성 완료, 업로드 확인처럼 사용자가 무언가를 해낸 화면)은 `gradient/screen/yellow`를 써요.
 
 - 색·간격은 모두 토큰, 글자는 모두 스타일, 컴포넌트는 모두 인스턴스예요.
@@ -825,6 +853,8 @@ Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 �
 | 반례 | 왜 문제인가 | 이렇게 고쳐요 |
 | --- | --- | --- |
 | 노란 사각형 + 글자로 버튼을 그림 | 눌림·비활성·로딩·다크가 빠져요 | ActionButton Variant=brandSolid |
+| 카메라 전용 CameraIconButton을 녹음 화면 버튼으로 씀 | 카메라 밖에서는 흰 원이 잘 안 보이고 의미가 섞여요 | 녹음 화면의 Record Controls(시안) |
+| ListGroup 안 줄 사이마다 Divider를 넣음 | 카드 묶음 패턴이 깨지고 무거워 보여요 | 구분선 없이 간격으로. 아코디언 펼침 위만 Divider subtle |
 | 비활성 버튼을 불투명도 40%로 표현 | 대비가 틀리고 상태가 전달되지 않아요 | State=disabled |
 | 로딩 중 버튼 글자를 "로딩 중…"으로 바꿈 | 버튼 폭이 흔들리고 상태가 일관되지 않아요 | State=loading |
 | Detach 후 색만 바꿈 | 컴포넌트를 고쳐도 반영되지 않아요 | 필요한 변형을 요청 |
@@ -897,6 +927,9 @@ Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 �
 | 로고·일러스트 자산 없음 | 글자 워드마크, 빈 자리 | 브랜드 자산 등록 |
 | `stroke/neutral/weak` 이름 순서 | `weak`(gray/500)가 `muted`(gray/400)보다 진해서, 다른 토큰의 단계 이름 순서(muted → weak로 옅어짐)와 반대예요. 지금은 Radio·Checkbox 눌림에만 써요 | 테두리 토큰 정리 때 이름 재검토 |
 | 카카오 노랑이 인스턴스에 없음 | `kakao` 세트 배경(#FEE500)에서 값을 확인해 버튼 바탕에 써요 | 카카오 버튼 컴포넌트 또는 색을 포함한 변형 |
+| TopNavigation에서 Show Back을 끄면 제목이 왼쪽 8에 붙음 | 녹음 화면은 Show Title을 끄고 ScreenTitle·본문으로 안내해요. 탭 첫 화면은 ListHeader large | Show Back=false일 때 제목 왼쪽을 global-gutter로 |
+| ListRow 제목 옆에 도움말 버튼 자리가 없음 | 알람음 스위치 줄은 같은 토큰으로 직접 그렸어요(Receive Switch Row) | ListRow에 Show Help(help-circle 18 + 누르는 영역 44) |
+| 녹음·오디오·탭 전환 컴포넌트 없음 | Segmented Control, Recording Scrubber, Record Controls, Friend Avatars를 시안으로 그려 써요(등록 대기) | 정책(길이·개수·형식)이 정해지면 컴포넌트로 |
 | ListRow Leading 22 고정 | 아이콘은 22로 맞지만 Avatar 52 같은 큰 요소는 넣을 수 없어요. 설정 프로필 줄은 같은 토큰으로 직접 그린 줄(예외) | Leading 크기 변형(icon 22 · avatar 52) 또는 Leading을 Slot으로 |
 
 출처: Figma Kkokkio\_01\_Exploration › Components 페이지(섹션 01~11) 변수·스타일·컴포넌트 속성, test 페이지 디자인 시스템 변경\_v.05(2026-11-10 다시 읽음), [design-tokens.md](design-tokens.md), [naming-rules.md](naming-rules.md), Apple HIG, WCAG 2.2.

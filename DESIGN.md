@@ -166,7 +166,7 @@ rounded:
 
 - **Semantic만 써요.** Primitive(`palette/…`)는 화면에 직접 쓰지 않아요. 이름은 `속성/역할/변형/상태` 순서예요. 읽는 법은 [Component Contract › 2.2](docs/component-contract.md#22-색-semantic-49개-넣을-수-있는-값-전부)에 있어요.
 - **노랑(brand)은 주요 행동과 선택에 써요.** 한 화면에 노란 주요 버튼(`bg/brand/solid`)은 하나예요.
-- **화면 배경은 화면 유형에 따라 정해요.** 방 만들기 질문, 홈 알람 대기, 촬영, 약관 동의, 프로필 설정, 분기점은 `bg/layer/basement`예요. 로그인은 `gradient/screen/yellow`예요. 과업을 끝낸 화면(방 생성 완료, 업로드 확인)과 권한 시작·알림은 `gradient/screen/yellow`예요. 카메라 권한은 `gradient/screen/sky`, 미션 시작 안내와 홈 미션 인증 후는 `gradient/screen/sky-cream`이에요. 전체 표는 [Component Contract › 5.2](docs/component-contract.md#52-정상-사용-예시-화면-단위)에 있어요.
+- **화면 배경은 화면 유형에 따라 정해요.** 방 만들기 질문, 홈 알람 대기, 촬영, 약관 동의, 프로필 설정, 분기점, 설정·알람음 화면은 `bg/layer/basement`예요. 로그인은 `gradient/screen/yellow`예요. 과업을 끝낸 화면(방 생성 완료, 업로드 확인)과 권한 시작·알림은 `gradient/screen/yellow`예요. 카메라 권한은 `gradient/screen/sky`, 미션 시작 안내와 홈 미션 인증 후는 `gradient/screen/sky-cream`이에요. 전체 표는 [Component Contract › 5.2](docs/component-contract.md#52-정상-사용-예시-화면-단위)에 있어요.
 - **상태 색은 역할대로 써요.** `critical` 오류·위험, `warning` 주의, `positive` 성공, `informative` 안내예요. 카메라 남은 시간이 3분 이하가 되면 `critical`로 바뀌어요.
 - **다크 모드:** 모든 Semantic 색에 Dark 값이 있어요. 위 값은 Light예요. Dark 값은 Figma Semantic 컬렉션의 Dark 모드와 [design-tokens.md › 색 · Semantic](docs/design-tokens.md#색--semantic)에 있어요. `static-white`, `on-critical`, `overlay`처럼 이름에 고정 색이 들어간 토큰은 다크에서도 같아요. 사진 위 글자는 다크에서 반전되지 않도록 `fg/static-white`를 써요.
 - **카메라 화면도 밝은 화면이라 일반 테마 토큰을 써요.**
@@ -234,7 +234,9 @@ rounded:
 | --- | --- |
 | 시간 휠 피커 | 시안의 휠 그림을 그대로 둬요 |
 | 공유 시트, 권한 창, 잠금화면 | iOS 키트 그림으로만 둬요. 권한 창 앞에는 꼬끼오 안내(AlertDialog)를 먼저 보여줘요 |
-| 항목–값 줄(확인 시트) | 텍스트 + 글자 스타일 + 토큰으로 그려요 |
+| 항목–값 줄(확인 시트, 설정 방 정보) | 텍스트 + 글자 스타일 + 토큰으로 그려요 |
+| 탭 전환(Segmented), 녹음 파형·재생 위치, 녹음 버튼, 받을 친구 아바타 줄 | 알람음 시안의 요소를 토큰에 연결해 그려요. 컴포넌트 등록은 대기 중이에요 |
+| 제목 옆 도움말(ⓘ) 줄, 프로필 줄(Avatar 52) | ListRow와 같은 토큰으로 직접 그려요(Component Contract › 7) |
 
 지금 시스템의 한계와 우회 방법은 [Component Contract › 7](docs/component-contract.md#7-알려진-한계)에 있어요.
 
