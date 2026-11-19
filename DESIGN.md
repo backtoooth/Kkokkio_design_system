@@ -15,7 +15,7 @@ colors:
   "fg/on-neutral/solid/enabled": "#FFFFFF"     # palette/gray/00
   "fg/on-critical/solid/enabled": "#FFFFFF"    # palette/static-white/default
   "fg/static-white/default/enabled": "#FFFFFF" # palette/static-white/default
-  "fg/critical/default/enabled": "#CC3334"     # palette/red/700
+  "fg/critical/default/enabled": "#D02223"     # palette/red/650
   "fg/warning/default/enabled": "#A8550A"      # palette/orange/700
   "fg/positive/default/enabled": "#1A7F52"     # palette/green/700
   "fg/informative/default/enabled": "#1F6FB5"  # palette/sky/700
@@ -38,9 +38,9 @@ colors:
   "bg/brand/solid/selected": "#FFED76"         # palette/yellow/400
   "bg/brand/weak/enabled": "#FFFBE4"           # palette/yellow/100
   "bg/brand/weak/selected": "#FFFBE4"          # palette/yellow/100
-  "bg/critical/solid/enabled": "#CC3334"       # palette/red/700
-  "bg/critical/solid/pressed": "#A8292A"       # palette/red/800
-  "bg/critical/weak/enabled": "#FFEFEF"        # palette/red/100
+  "bg/critical/solid/enabled": "#E12B2C"       # palette/red/600
+  "bg/critical/solid/pressed": "#BA1819"       # palette/red/700
+  "bg/critical/weak/enabled": "#FDECEC"        # palette/red/100
   "bg/warning/weak/enabled": "#FFF3E6"         # palette/orange/100
   "bg/positive/weak/enabled": "#E8F6EE"        # palette/green/100
   "bg/informative/weak/enabled": "#EAF5FE"     # palette/sky/100
@@ -56,7 +56,7 @@ colors:
   "stroke/neutral/subtle/enabled": "#E8E8E8"   # palette/gray/300
   "stroke/brand/solid/enabled": "#F5E054"      # palette/yellow/500
   "stroke/brand/weak/selected": "#FFED76"      # palette/yellow/400
-  "stroke/critical/default/enabled": "#CC3334" # palette/red/700
+  "stroke/critical/default/enabled": "#E12B2C" # palette/red/600
 typography:
   # Semantic 글자 스타일. 참고용 Primitive 스타일은 아래 주석
   "text-style/title/lg":
@@ -171,7 +171,7 @@ rounded:
 - **다크 모드:** 모든 Semantic 색에 Dark 값이 있어요. 위 값은 Light예요. Dark 값은 Figma Semantic 컬렉션의 Dark 모드와 [design-tokens.md › 색 · Semantic](docs/design-tokens.md#색--semantic)에 있어요. `static-white`, `on-critical`, `overlay`처럼 이름에 고정 색이 들어간 토큰은 다크에서도 같아요. 사진 위 글자는 다크에서 반전되지 않도록 `fg/static-white`를 써요.
 - **카메라 화면도 밝은 화면이라 일반 테마 토큰을 써요.**
 - **소셜 로그인:** Apple 버튼은 우리 검정 버튼(ActionButton neutralSolid) 위 흰 `apple` 심볼로, 토큰을 따라가요. 카카오 버튼만 브랜드 고유 색(바탕 #FEE500, 글자 #000000)을 직접 칠하는 예외예요.
-- **Callout Message 글자색은 예외예요.** 토큰이 아닌 지정 색(#111111 · 70%)이라 다크 모드에서 바뀌지 않아요. Callout 테두리와 아이콘은 Tone 색을 따라가요.
+- **Callout Message 글자색은 예외예요.** 토큰이 아닌 지정 색(#111111 · 80%)이라 다크 모드에서 바뀌지 않아요. 규칙 값은 70%인데, 2026-11-19 Callout 리디자인에서 **임시 예외로 80%**를 써요. Callout 테두리와 아이콘은 Tone 색을 따라가요. 아이콘은 Tone마다 정해진 꽉 찬 아이콘이에요(바꾸는 속성 없음).
 - **글자 대비:** 글자 4.5:1, 큰 글자·아이콘·테두리 3:1(비활성 제외)이에요. Radio(`stroke/neutral/weak`)와 Checkbox(`stroke/neutral/muted`)의 선택 안 됨 테두리는 결정에 따른 예외예요. Semantic 조합을 그대로 쓰면 통과해요.
 
 ## Typography
@@ -226,7 +226,7 @@ rounded:
 | [08 Status](docs/component-contract.md#08-status--진행로딩) | Loader, ProgressBar, Skeleton | 기다림과 진행·남은 시간 |
 | [09 Content](docs/component-contract.md#09-content--표시) | Avatar, ScreenTitle, Character | 질문형 화면의 제목 묶음은 ScreenTitle, 시트 맨 위 작은 캐릭터는 Character |
 | [10 Kkokkio](docs/component-contract.md#10-kkokkio--꼬끼오-전용) | MemberCard, InviteButton, CameraShutter, CameraIconButton, CameraFrame, PhotoThumbnail | 홈 멤버 카드와 카메라 인증 |
-| [11 Icons](docs/component-contract.md#11-icons--아이콘) | Icon/Alarm · Record · Settings, apple, kakao | 하단 탭 아이콘과 소셜 로그인 심볼. 일반 아이콘은 아이콘 팩 |
+| [11 Icons](docs/component-contract.md#11-icons--아이콘) | Icon/Alarm · Record · Settings, apple, kakao, exclamation-fill · info-fill · check-fill | 하단 탭 아이콘, 소셜 로그인 심볼, Callout 꽉 찬 상태 아이콘. 일반 아이콘은 아이콘 팩 |
 
 **컴포넌트가 없는 요소**
 

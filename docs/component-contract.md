@@ -86,7 +86,7 @@
 | fg/on-neutral/solid/enabled | gray/00 | gray/900 | 검정 면 위 글자 (Toast, Tooltip) | |
 | fg/on-critical/solid/enabled [고정] | static-white | static-white | 빨간 버튼 글자 | |
 | fg/static-white/default/enabled [고정] | static-white | static-white | 사진 위 글자 | |
-| fg/critical/default/enabled | red/700 | red/300 | 오류 글자 | |
+| fg/critical/default/enabled | red/650 | red/300 | 오류 글자 | |
 | fg/warning/default/enabled | orange/700 | orange/300 | 주의 글자 | |
 | fg/positive/default/enabled | green/700 | green/300 | 성공 글자 | |
 | fg/informative/default/enabled | sky/700 | sky/400 | 안내 글자 | |
@@ -109,8 +109,8 @@
 | bg/brand/solid/selected | yellow/400 | yellow/400 | 칩 선택, 토글 켜짐 | |
 | bg/brand/weak/enabled | yellow/100 | yellow/900 | Banner·Callout brand | |
 | bg/brand/weak/selected | yellow/100 | yellow/900 | 요일·옵션 선택 | |
-| bg/critical/solid/enabled | red/700 | red/700 | 빨간 버튼, 알림 점 | |
-| bg/critical/solid/pressed | red/800 | red/800 | 빨간 버튼 눌림 | |
+| bg/critical/solid/enabled | red/600 | red/600 | 빨간 버튼, 알림 점 | |
+| bg/critical/solid/pressed | red/700 | red/700 | 빨간 버튼 눌림 | |
 | bg/critical/weak/enabled | red/100 | red/900 | Banner·Callout critical | |
 | bg/warning/weak/enabled | orange/100 | orange/900 | Banner·Callout warning | |
 | bg/positive/weak/enabled | green/100 | green/900 | Banner·Callout positive | |
@@ -127,7 +127,7 @@
 | stroke/neutral/subtle/enabled | gray/300 | gray/800 | 카드 안 얇은 구분선(0.5). 아코디언이 펼쳐질 때 스위치 줄과 펼친 줄 사이 (2026-11-11 추가) | |
 | stroke/brand/solid/enabled | yellow/500 | yellow/500 | 포커스, 내 카드, 찍은 사진 | |
 | stroke/brand/weak/selected | yellow/400 | yellow/400 | 요일·옵션 선택 테두리 | |
-| stroke/critical/default/enabled | red/700 | red/300 | 입력 오류 테두리 | |
+| stroke/critical/default/enabled | red/600 | red/300 | 입력 오류 테두리 | |
 
 Primitive 팔레트(51개)는 [design-tokens.md › 색 · Primitive](design-tokens.md#색--primitive)에 있어요. 화면에서는 쓰지 않아요.
 
@@ -175,7 +175,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 2. 색은 **Semantic만** 써요. 팔레트(`palette/…`)를 화면에서 직접 쓰지 않아요.
 3. 글자는 **스타일을 붙여요.** 크기·행간·굵기 변수를 글자에 따로 연결하지 않아요.
 4. 필요한 토큰이 없으면 **새로 만들지 말고 먼저 알려요.** 반복되는 값이면 Primitive를 먼저 추가하고 Semantic을 만들어요.
-5. **예외(직접 넣어도 되는 값):** 고정 크기(화면 402×874, 안전 영역 59·34, 아이콘 16·20·24), 최소·최대 크기, 선 굵기(1·2·4), 불투명도(Switch 비활성 40%, StepIndicator 남은 칸 10%, loading 내용 0%). 색 예외: 소셜 로그인 브랜드 색, Callout Message 글자색(#111111 · 70%).
+5. **예외(직접 넣어도 되는 값):** 고정 크기(화면 402×874, 안전 영역 59·34, 아이콘 16·20·24), 최소·최대 크기, 선 굵기(1·2·4), 불투명도(Switch 비활성 40%, StepIndicator 남은 칸 10%, loading 내용 0%). 색 예외: 소셜 로그인 브랜드 색, Callout Message 글자색(#111111 · 80%, 규칙 70%의 임시 예외).
 
 ### 2.6 토큰 정상 사용 vs 반례
 
@@ -595,7 +595,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | | Message · Show Action (**true**) · Show Close (**false**) · Show Icon (**true**) · Icon | 실행 버튼은 ghost 노출 |
 | Banner · Callout | Tone | **neutral** · brand · critical · warning · positive · informative |
 | Banner | Title · Description · Show Icon (**true**) · Show Description (**true**) · Show Action (**true**) · Show Close (**false**) · Icon | |
-| Callout | Title · Message · Link · Show Icon (**true**) · Show Title (**true**) · Show Link (**false**) · Icon (기본 `information-circle`) | 링크는 한 줄, **공백 포함 20자 이내**. 테두리 1과 아이콘은 Tone 색(critical은 `stroke/critical/default`, 나머지는 `fg/{tone}/default`). Message 글자색만 예외로 토큰이 아닌 #111111 불투명도 70%예요(다크 모드에서 바뀌지 않아요) |
+| Callout | Title · Message · Link · Show Icon (**true**) · Show Title (**true**) · Show Link (**false**) | 링크는 한 줄, **공백 포함 20자 이내**. 테두리 1과 아이콘은 Tone 색(critical은 `stroke/critical/default`, 나머지는 `fg/{tone}/default`). **아이콘은 바꾸는 속성이 없고 Tone마다 정해져 있어요**(24): neutral·brand·informative `info-fill`, critical·warning `exclamation-fill`, positive `check-fill`. Message 글자색만 예외로 토큰이 아닌 #111111 불투명도 80%예요(규칙 70%의 임시 예외, 다크 모드에서 바뀌지 않아요) |
 | Tooltip · HelpBubble | Placement | **top** · bottom |
 | | Arrow | **start** · center · end |
 | Tooltip | Message · Show Close (**false**) | |
@@ -678,6 +678,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | Icon/Alarm · Icon/Record · Icon/Settings | 하단 탭 바 브랜드 아이콘 | Size **24** · 20 · 16 | fg 토큰을 따라요 |
 | apple | Apple 로그인 버튼의 심볼 | size sm 16 · md 24 · lg 32 | 버튼 안에서는 흰색 `fg/on-neutral/solid` (컴포넌트 원본은 #000000) |
 | kakao | 카카오 로그인 버튼의 심볼 | Size sm 16 · md 24 · lg 32 | 심볼 `kakao/logo` #000000, 버튼 바탕 #FEE500 (세트 배경에 표시) |
+| exclamation-fill · info-fill · check-fill | Callout 상태 아이콘(꽉 찬 손그림 판 + 글리프 구멍). 오류·주의 / 안내 / 성공 | 24 하나 | 원본은 `fg/neutral/default`, 놓이는 곳(Callout Tone)에서 `fg/{tone}/default`로 바꿔 칠해요 (07 Communication 섹션에 있어요) |
 
 **SNS 브랜드 색은 토큰이 아니에요.** Apple·카카오 색은 각 회사의 브랜드 가이드가 정한 고정색이라 꼬끼오 토큰으로 만들지 않아요. **이 섹션의 `apple`·`kakao` 컴포넌트에서 가져와요.**
 
@@ -816,7 +817,7 @@ Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 �
 
 | 화면 | 리디자인 | 구성 | 배경 |
 | --- | --- | --- | --- |
-| 로그인 (기본·로딩·오류) | 03 | Brand(워드마크 + 소개 글) + Footer(Apple·카카오 ActionButton + 안내 글). 로딩은 누른 버튼 loading·다른 버튼 disabled, 오류는 버튼 위 Callout critical + `alert-circle` | gradient/screen/yellow |
+| 로그인 (기본·로딩·오류) | 03 | Brand(워드마크 + 소개 글) + Footer(Apple·카카오 ActionButton + 안내 글). 로딩은 누른 버튼 loading·다른 버튼 disabled, 오류는 버튼 위 Callout critical(제목 숨김, `exclamation-fill`) | gradient/screen/yellow |
 | 약관 동의 | 04 | TopNavigation(약관 동의) + ScreenTitle + 전체 동의 회색 판 + 약관 줄(예외, 4장) + BottomActionBar | bg/layer/basement |
 | 프로필 설정 (비어 있음·입력 완료·오류) | 05 | TopNavigation(프로필 설정) + ScreenTitle + 사진 원 127 + 편집 배지(예외, 4장) + TextField 닉네임 + BottomActionBar | bg/layer/basement |
 | 분기점 | 06 | TopNavigation(시작하기) + ScreenTitle(마스코트) + RadioBox 2개. 고르면 바로 다음 화면 | bg/layer/basement |
@@ -920,8 +921,8 @@ Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 �
 | StepIndicator가 5칸 고정 | 5단계 흐름에만 써요 | 칸 수 변형 |
 | 항목–값 줄(확인 시트) 컴포넌트 없음 | 텍스트 + 글자 스타일 + 토큰으로 그려요 | ListRow Trailing에 화살표 없는 `text` 추가 |
 | TextField Count가 도움말 줄 안에 있음 | 도움말을 숨기면 글자 수도 숨겨져요 | Count를 Label 줄로 옮기거나 별도 Boolean |
-| Callout 아이콘이 Tone마다 같음 | 기본 아이콘은 모든 Tone이 `information-circle`이에요(Icon 속성을 Tone이 함께 써요). 오류는 화면에서 Icon을 `alert-circle`로 바꿔요 | Tone별 기본 아이콘 |
-| Callout Message 색이 토큰이 아님 | 예외로 #111111 · 70%. 다크 모드에서 바뀌지 않아요 | 다크 모드를 쓰기 전에 토큰 연결 검토 |
+| Callout 아이콘을 바꿀 수 없음 | 2026-11-19에 Icon 교체 속성을 지웠어요. Tone마다 꽉 찬 아이콘이 정해져 있어요(Icon 속성은 모든 Tone이 함께 쓰는 값이라 Tone별 아이콘과 같이 둘 수 없었어요) | 다른 아이콘이 필요해지면 Tone별 아이콘 세트 검토 |
+| Callout Message 색이 토큰이 아님 | 예외로 #111111 · 80%(규칙 70%의 임시 예외). 다크 모드에서 바뀌지 않아요 | 다크 모드를 쓰기 전에 토큰 연결 검토, 70/80 중 확정 |
 | CameraIconButton 흰 원 | 흰 배경 위에서 잘 안 보여요 | 카메라 화면 밖에서는 쓰지 않아요 |
 | 시간 휠 피커 없음 | 시안에서는 기존 휠 그림을 그대로 둬요 | 필요해지면 제작 |
 | 로고·일러스트 자산 없음 | 글자 워드마크, 빈 자리 | 브랜드 자산 등록 |
