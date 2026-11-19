@@ -841,6 +841,7 @@ Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 �
 | 잠금화면 | 15 | iOS 그림 | iOS 그림 |
 | 미션 시작 안내 | 16 | 안내 글 + 그림 | gradient/screen/sky-cream |
 | 촬영 | 17~19 | CameraFrame + CameraShutter + CameraIconButton × 2 | bg/layer/basement |
+| 홈 · 알림 권한 꺼짐 | HOME-01-001(알림 권한 꺼짐) | 홈(꺼진 종·회색 시각) + MascotBubble "**알림이 꺼져** 있어서 알람이 안 울려!" + 딤 + AlertDialog double "알림을 켜야 알람이 울려요" (나중에 · 설정으로 이동 brandSolid). 홈에는 Banner를 넣지 않아요 | bg/layer/basement + gradient/glow/off |
 | 촬영 · 카메라 권한 없음 | HOME-03-001(카메라 권한 없음) | 촬영 화면(미리보기 비움, 회색 `bg/neutral/weak`) + 딤 + AlertDialog double "카메라 권한이 필요해요" (취소 · 설정으로 이동 brandSolid). 이미 거절한 뒤라 앱에서 다시 묻지 않고 설정으로 보내요 | bg/layer/basement |
 | 업로드 확인 | 20 | 가로 ProgressBar + PhotoThumbnail + BottomActionBar double | gradient/screen/yellow |
 | 미션 성공 | 21 | Dialog single + 사진 | — (판만) |
