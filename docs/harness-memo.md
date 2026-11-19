@@ -51,4 +51,4 @@
 - Callout: Message 80%(임시 예외), Tone별 꽉 찬 아이콘(exclamation-fill은 사용자가 그린 모양, info-fill·check-fill은 같은 판 모양으로 새로 그림), Icon 교체 속성 삭제. 연한 배경을 Tone 색 10%로 바꾸는 방식은 critical만 적용(값 #FDECEC), 다른 Tone은 보류
 - 주의: 인스턴스 교체 속성은 세트 전체가 같은 기본값을 써요. 한 변형에서 swap하면 모든 변형이 바뀌어요
 - 주의: 대비는 눈짐작하지 말고 계산해요(#E12B2C를 처음에 5.8:1로 잘못 보고, 실제 4.58:1)
-
+- 대비 미달 후속: 글자용 `fg/critical`만 red/650 #D02223으로 나눴어요(흰 5.3 · #F5F5F5 4.9 · #FDECEC 4.7). 테두리·버튼·Callout 테두리는 red/600 #E12B2C 그대로

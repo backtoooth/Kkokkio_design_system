@@ -86,7 +86,7 @@
 | fg/on-neutral/solid/enabled | gray/00 | gray/900 | 검정 면 위 글자 (Toast, Tooltip) | |
 | fg/on-critical/solid/enabled [고정] | static-white | static-white | 빨간 버튼 글자 | |
 | fg/static-white/default/enabled [고정] | static-white | static-white | 사진 위 글자 | |
-| fg/critical/default/enabled | red/600 | red/300 | 오류 글자 | |
+| fg/critical/default/enabled | red/650 | red/300 | 오류 글자 | |
 | fg/warning/default/enabled | orange/700 | orange/300 | 주의 글자 | |
 | fg/positive/default/enabled | green/700 | green/300 | 성공 글자 | |
 | fg/informative/default/enabled | sky/700 | sky/400 | 안내 글자 | |
@@ -923,7 +923,6 @@ Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 �
 | TextField Count가 도움말 줄 안에 있음 | 도움말을 숨기면 글자 수도 숨겨져요 | Count를 Label 줄로 옮기거나 별도 Boolean |
 | Callout 아이콘을 바꿀 수 없음 | 2026-11-19에 Icon 교체 속성을 지웠어요. Tone마다 꽉 찬 아이콘이 정해져 있어요(Icon 속성은 모든 Tone이 함께 쓰는 값이라 Tone별 아이콘과 같이 둘 수 없었어요) | 다른 아이콘이 필요해지면 Tone별 아이콘 세트 검토 |
 | Callout Message 색이 토큰이 아님 | 예외로 #111111 · 80%(규칙 70%의 임시 예외). 다크 모드에서 바뀌지 않아요 | 다크 모드를 쓰기 전에 토큰 연결 검토, 70/80 중 확정 |
-| 새 critical 빨강(#E12B2C) 대비 | 흰 배경 글자는 4.58:1 통과. 화면 배경(#F5F5F5) 위 작은 글자 4.2:1, Callout 연한 배경 위 4.0:1로 4.5:1 미달(아이콘·테두리 3:1은 통과). 오류 도움말은 흰 판 위에 두는 게 안전해요 | 글자용만 한 단계 진한 값으로 나누는 것 검토 |
 | CameraIconButton 흰 원 | 흰 배경 위에서 잘 안 보여요 | 카메라 화면 밖에서는 쓰지 않아요 |
 | 시간 휠 피커 없음 | 시안에서는 기존 휠 그림을 그대로 둬요 | 필요해지면 제작 |
 | 로고·일러스트 자산 없음 | 글자 워드마크, 빈 자리 | 브랜드 자산 등록 |

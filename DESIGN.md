@@ -15,7 +15,7 @@ colors:
   "fg/on-neutral/solid/enabled": "#FFFFFF"     # palette/gray/00
   "fg/on-critical/solid/enabled": "#FFFFFF"    # palette/static-white/default
   "fg/static-white/default/enabled": "#FFFFFF" # palette/static-white/default
-  "fg/critical/default/enabled": "#E12B2C"     # palette/red/600
+  "fg/critical/default/enabled": "#D02223"     # palette/red/650
   "fg/warning/default/enabled": "#A8550A"      # palette/orange/700
   "fg/positive/default/enabled": "#1A7F52"     # palette/green/700
   "fg/informative/default/enabled": "#1F6FB5"  # palette/sky/700

@@ -142,7 +142,8 @@ SEED도 같은 방식이에요. **역할 칸이 `layer`면 면, 그 외는 채�
 | palette/red/100 | #FDECEC | Banner·Callout critical 연한(파스텔) 배경 (2026-11-19 #FFEFEF → #FDECEC) |
 | palette/red/300 [새로] | #FF8A8A | 다크 critical 글자·테두리 (#3F3F3F 위 4.6:1) |
 | palette/red/500 | #F84E4F | 배경 그라디언트 시작색 |
-| palette/red/600 [새로] | #E12B2C | critical 글자·테두리·빨간 버튼 (2026-11-19, 앱 분위기에 맞춰 밝게) |
+| palette/red/600 [새로] | #E12B2C | critical 테두리·빨간 버튼 (2026-11-19, 앱 분위기에 맞춰 밝게) |
+| palette/red/650 [새로] | #D02223 | critical 글자 (2026-11-19, 밝은 배경 모두에서 4.5:1 이상) |
 | palette/red/700 | #BA1819 | 빨간 버튼 눌림 (2026-11-19 #CC3334 → #BA1819) |
 | palette/red/900 [새로] | #3B1B1B | 다크: critical 연한 배경 |
 | 주황 | | |
@@ -185,7 +186,7 @@ SEED도 같은 방식이에요. **역할 칸이 `layer`면 면, 그 외는 채�
 | fg/brand/default/selected | yellow/900 | yellow/400 | 선택된 옵션·요일·칩 글자 |
 | fg/on-brand/solid/enabled | yellow/900 | yellow/900 | 노란 버튼 라벨 |
 | fg/static-white/default/enabled [고정] | static-white/default | static-white/default | 사진 카드 위 이름·시각 |
-| fg/critical/default/enabled | red/600 | red/300 | 오류 안내 |
+| fg/critical/default/enabled | red/650 | red/300 | 오류 안내 (글자·아이콘) |
 | fg/warning/default/enabled [새로] | orange/700 | orange/300 | 주의 안내 |
 | fg/positive/default/enabled [새로] | green/700 | green/300 | 성공·완료 안내 |
 | fg/informative/default/enabled [새로] | sky/700 | sky/400 | 정보 안내 |
@@ -233,7 +234,7 @@ SEED도 같은 방식이에요. **역할 칸이 `layer`면 면, 그 외는 채�
 
 ### 상태 색을 이렇게 고른 이유
 
-- **critical** `#E12B2C` — 2026-11-19에 #CC3334가 칙칙하다는 판단으로 밝게 바꿨어요(사용자가 Callout에서 직접 지정한 색). 눌림은 `#BA1819`, 연한 배경은 `#FDECEC`. 다크 글자·테두리(red/300)와 다크 연한 배경(red/900)은 그대로예요. **흰 배경에서는 4.58:1로 통과하지만 화면 배경(#F5F5F5) 위 4.2:1, 연한 배경(#FDECEC) 위 4.0:1로 작은 글자 기준(4.5:1)에 못 미쳐요** (아래 대비표, 계약 7장 알려진 한계).
+- **critical** `#E12B2C` — 2026-11-19에 #CC3334가 칙칙하다는 판단으로 밝게 바꿨어요(사용자가 Callout에서 직접 지정한 색). 눌림은 `#BA1819`, 연한 배경은 `#FDECEC`. 다크 글자·테두리(red/300)와 다크 연한 배경(red/900)은 그대로예요. #E12B2C는 화면 배경(#F5F5F5) 위 4.2:1, 연한 배경(#FDECEC) 위 4.0:1로 작은 글자 기준(4.5:1)에 못 미쳐서, **글자용(`fg/critical`)만 한 단계 진한 `#D02223`(red/650)으로 나눴어요.** 테두리·버튼은 #E12B2C 그대로예요.
 - **warning** `#A8550A` — 꼬끼오는 브랜드가 노랑이에요. 경고까지 노랑이면 주요 버튼과 경고가 구분되지 않아서 진한 주황으로 옮겼어요. 화면 배경 위에서도 4.5:1을 넘게 #BA530B에서 바꿨어요. SEED는 warning이 노랑이에요.
 - **positive** `#1A7F52` — 노랑·하늘·크림 위에서 튀지 않는 차분한 초록이에요.
 - **informative** `#1F6FB5` — 하늘색(#A0D6FC)과 같은 파랑 계열이라 기존 배경과 이어져요.
@@ -267,9 +268,10 @@ SEED도 같은 방식이에요. **역할 칸이 `layer`면 면, 그 외는 채�
 | #6B6B6B | #F5F5F5 | 4.9:1 통과 | fg/neutral/subtle — 화면 배경 |
 | #554C0E | #FFED76 | 7.3:1 통과 | fg/on-brand — 노란 버튼 |
 | #554C0E | #FFFBE4 | 8.3:1 통과 | fg/brand/selected — 선택 항목 |
-| #E12B2C | #FFFFFF | 4.58:1 통과 | fg/critical — 흰 배경 |
-| #E12B2C | #F5F5F5 | 4.2:1 **미달**(큰 글자·아이콘 3:1은 통과) | fg/critical — 화면 배경 |
-| #E12B2C | #FDECEC | 4.0:1 **미달**(아이콘·테두리 3:1은 통과) | Callout critical 아이콘 — 연한 배경 |
+| #D02223 | #FFFFFF | 5.3:1 통과 | fg/critical — 흰 배경 |
+| #D02223 | #F5F5F5 | 4.9:1 통과 | fg/critical — 화면 배경 |
+| #D02223 | #FDECEC | 4.7:1 통과 | fg/critical — Callout critical 아이콘·연한 배경 |
+| #E12B2C | #F5F5F5 | 4.2:1 (테두리 3:1 통과, 글자에는 안 씀) | stroke/critical — 화면 배경 |
 | #FFFFFF | #E12B2C | 4.58:1 통과 | fg/on-critical — 빨간 버튼 |
 | #FFFFFF | #BA1819 | 6.5:1 통과 | fg/on-critical — 빨간 버튼 눌림 |
 | #A8550A | #FFFFFF | 5.3:1 통과 | fg/warning — 흰 배경 |
