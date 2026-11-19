@@ -119,3 +119,22 @@
 - 주의: 인스턴스 교체 속성은 세트 전체가 같은 기본값을 써요. 한 변형에서 swap하면 모든 변형이 바뀌어요
 - 주의: 대비는 눈짐작하지 말고 계산해요(#E12B2C를 처음에 5.8:1로 잘못 보고, 실제 4.58:1)
 - 대비 미달 후속: 글자용 `fg/critical`만 red/650 #D02223으로 나눴어요(흰 5.3 · #F5F5F5 4.9 · #FDECEC 4.7). 테두리·버튼·Callout 테두리는 red/600 #E12B2C 그대로
+
+## 11. 홈 화면 리뷰 반영 (2026-11-19)
+
+**할 일 (기억해 둘 것)**
+- [ ] **홈 캐릭터 말풍선 컴포넌트 만들기.** 메인(홈) 화면에서 캐릭터가 말할 때만 쓰는 말풍선이에요. 글자 길이에 따라 말풍선이 깨지지 않게(본문 Hug + 꼬리 위치 고정) 만들어요. 글자는 강조 부분 Bold, 나머지 Regular로, 가장 가까운 크기 토큰(12 → t2)을 쓸 예정이에요. 배경·글자 색도 그때 토큰(`bg/layer/default` · `fg/neutral/default`)에 연결해요.
+
+**예외로 둔 것**
+- 미션 배너(`Banner / Reward`, 홈 인증 중): 일시적인 배너라 예외. 직접 칠한 빨강(#F52727 90%), 직접 입력한 그림자(검정 18%, 흐림 20)·배경 흐림 8, 왼쪽 패딩 16(의도), 그리드 마지막 줄을 덮는 배치 모두 예외.
+- 배너 일러스트 색: 일러스트라 예외.
+- 홈 헤더: 캐릭터·말풍선 때문에 헤더로 묶지 않아요. 왼쪽 알람 정보 묶음(`Alarm Info`)만 왼쪽에 `spacing/x/global-gutter`, 캐릭터(`Mascot`)·말풍선(`Speech Bubble`)은 위치 예외.
+- 마스코트(`Mascot`): 컴포넌트 아님(이미지).
+- 인증 성공 화면 아래쪽 번짐 원: 화면 밖으로 크게 나가는 것은 의도. 그라디언트 방향이 위쪽 원과 달라 `gradient/glow/success` 스타일을 연결하지 않았어요.
+
+**새로 만든 것**
+- ActionButton `whiteSolid`(32개 변형): 색 배경 위 흰 버튼. 바탕 `bg/static-white/strong/enabled`(static-white, 다크에서도 흰색), 눌림 `bg/static-white/strong/pressed`(gray/300), 글자·아이콘 `fg/static-black/default/enabled`(gray/900, 다크에서도 검정). 비활성은 다른 버튼과 같은 `bg/neutral/weak/disabled`.
+- 배경 번짐 스타일: `gradient/glow/waiting`(#FFED76 40%) · `mission`(#FF6D6E 40%) · `success`(#83C8F3 → #F9F2C2) · `fail`(#FFB176 40%). 흐림(100·253)은 원에 직접 둬요.
+- `font-family/point` = OkDanDan: 강조·포인트 글자 폰트(홈 그룹 이름 등). 홈 '갓생살기'는 `font-family/point` + `font-size/t7`(22).
+- 프레임 이름: HOME-01-001-기상 대기 홈 / HOME-01-002-기상 인증 중 홈 / HOME-05-001-기상 인증 완료 홈(성공) / HOME-05-001-기상 인증 완료 홈(실패).
+- 주의: 컴포넌트 변형을 clone하면 속성 연결(componentPropertyReferences)이 빠져요. 복제 후 원본에서 연결을 다시 옮겨야 해요.
