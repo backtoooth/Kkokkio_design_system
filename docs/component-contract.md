@@ -50,7 +50,7 @@
 | 색 | 2층 | `palette/{계열}/{단계}` | `{속성}/{역할}/{변형}/{상태}` | **Semantic만** |
 | 그라디언트 | 1층 | 팔레트 색을 씀 | `gradient/{쓰임}/{변형}` | 스타일 |
 | 글자 스타일 | 2층 | `text-style/{t단계}-{굵기}` | `text-style/{역할}/{크기}` | Semantic 우선, 없으면 Primitive |
-| 글자 재료 | 재료 | `font-size/t{n}` · `line-height/t{n}` · `font-weight/{굵기}` · `font-family/primary` | — | 직접 쓰지 않음 (스타일 안에만) |
+| 글자 재료 | 재료 | `font-size/t{n}` · `line-height/t{n}` · `font-weight/{굵기}` · `font-family/primary` · `font-family/point`(OkDanDan, 강조) | — | 직접 쓰지 않음 (스타일 안에만). 예외: OkDanDan 글자는 텍스트 스타일이 없어 `font-family/point` + `font-size`를 직접 연결 |
 | 간격 | 2층 | `dimension/x{배수}` (x1 = 4, 반 단계 `_5`) | `spacing/{x\|y}/{관계}` | Semantic 우선, 없으면 Primitive |
 | 크기 | 1층 | `dimension/x{배수}` | 없음 | Primitive (컴포넌트 안에서) |
 | 둥글기 | 1층 | `radius/{r1–r6 · full}` | 없음 | Primitive |
@@ -86,6 +86,7 @@
 | fg/on-neutral/solid/enabled | gray/00 | gray/900 | 검정 면 위 글자 (Toast, Tooltip) | |
 | fg/on-critical/solid/enabled [고정] | static-white | static-white | 빨간 버튼 글자 | |
 | fg/static-white/default/enabled [고정] | static-white | static-white | 사진 위 글자 | |
+| fg/static-black/default/enabled [고정] | gray/900 | gray/900 | 흰 버튼 글자·아이콘 | |
 | fg/critical/default/enabled | red/650 | red/300 | 오류 글자 | |
 | fg/warning/default/enabled | orange/700 | orange/300 | 주의 글자 | |
 | fg/positive/default/enabled | green/700 | green/300 | 성공 글자 | |
@@ -118,6 +119,8 @@
 | bg/transparent/default/pressed | static-black/a05 | static-white/a10 | 판 위 눌림 덧칠 (ListRow, 선택+눌림) | |
 | bg/static-white/solid/enabled [고정] | static-white/a80 | static-white/a80 | 사진·색 배경 위 반투명 흰 면 | |
 | bg/static-white/weak/enabled [고정] | static-white/a60 | static-white/a60 | 색 배경 위 옅은 흰 면 | |
+| bg/static-white/strong/enabled [고정] | static-white | static-white | 색 배경 위 흰 버튼 | |
+| bg/static-white/strong/pressed [고정] | gray/300 | gray/300 | 흰 버튼 눌림 | |
 | bg/overlay/default/enabled [고정] | static-dim/a65 | static-dim/a65 | 대화상자·시트 뒤 딤 | |
 | **stroke · 테두리** | | | | 선 색 |
 | stroke/neutral/default/enabled | gray/600 | gray/500 | outlineStrong | |
@@ -167,7 +170,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | shadow/s2 | 0 4 10 3 · static-black/a05 | 하단 탭 바, Toast, Snackbar |
 | shadow/s3 | 0 4 16 0 · static-black/a13 | 예비 |
 
-그라디언트: `gradient/screen/yellow` · `screen/sky` · `screen/sky-cream` · `screen/red-cream` · `screen/dark`(다크 화면 배경) · `photo/bottom-fade`(사진 하단).
+그라디언트: `gradient/screen/yellow` · `screen/sky` · `screen/sky-cream` · `screen/red-cream` · `screen/dark`(다크 화면 배경) · `photo/bottom-fade`(사진 하단) · 홈 배경 번짐 `glow/waiting` · `glow/mission` · `glow/success` · `glow/fail` · `glow/off`.
 
 ### 2.5 토큰 사용 규칙
 
@@ -232,7 +235,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 
 | 속성 | 종류 | 값 |
 | --- | --- | --- |
-| Variant | Variant | **brandSolid** (주요) · neutralSolid (검정) · neutralWeak (회색, 보조) · criticalSolid (삭제·위험) · brandOutline · neutralOutline · ghost (글자만, fg/neutral/subtle) |
+| Variant | Variant | **brandSolid** (주요) · neutralSolid (검정) · neutralWeak (회색, 보조) · criticalSolid (삭제·위험) · brandOutline · neutralOutline · ghost (글자만, fg/neutral/subtle) · whiteSolid (색 배경 위 흰 버튼, `bg/static-white/strong` + `fg/static-black`, 다크에서도 같음) |
 | Size | Variant | **large** 58 (x14_5) · medium 50 (x12_5) · small 36 (x9) · xsmall 32 (x8) |
 | Layout | Variant | **withText** · iconOnly |
 | State | Variant | **enabled** · pressed · disabled · loading (내용 숨김 + 가운데 Loader) |
@@ -656,6 +659,34 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 
 빈자리 카드의 "+" (44, 흰 원 + shadow/s1). State **enabled** · pressed. 누르면 바로 공유 시트를 열어요.
 
+#### GroupTitle · Alarm Time and Days (홈 헤더)
+
+**언제 쓰나:** 홈 맨 위 왼쪽 알람 정보 묶음(`Alarm Info`, 왼쪽 여백 `spacing/x/global-gutter`). 위에 GroupTitle, 아래에 Alarm Time and Days(간격 `dimension/x0_5`).
+
+| 컴포넌트 | 속성 · 값 | 메모 |
+| --- | --- | --- |
+| GroupTitle | Alarm **on** · off (종 / 꺼진 종 아이콘 18) / State **enabled** · pressed / Title (기본 "갓생살기") | 글자 `font-family/point` + `font-size/t7`(22). pressed는 내용이 약 90%로 작아짐(아이콘 16, `t6` 20) + 배경 `bg/layer/default/pressed`, 좌우 `dimension/x1`로 폭 보정. 프로토타입: 누르는 동안 → pressed, Smart animate 150ms ease-out. 보이는 높이 37, 누르는 영역은 위아래로 넓혀 44 이상으로 개발 |
+| Alarm Time and Days | state **on** · off (off는 시각·요일이 회색) | 시각 "오전 7:00" + 요일 7개(주말 `fg/neutral/subtle`) |
+
+- 알람이 꺼진 홈은 GroupTitle Alarm=off, Alarm Time and Days state=off, 배경 `gradient/glow/off`.
+
+#### MascotBubble
+
+**언제 쓰나:** 홈에서 캐릭터가 말할 때만. 다른 안내는 Tooltip · HelpBubble.
+
+| 속성 | 종류 | 값 |
+| --- | --- | --- |
+| Text | Text | 기본 "다음 알람까지 / **23시간** 남았다구!" |
+
+- 구조: 세로 오토 레이아웃(Hug, 오른쪽 정렬) › Body(흰 판 `bg/layer/default`, `radius/full`, 위아래 `x2` · 좌우 `x5`, 글자 오른쪽 정렬) + Tail Row(오른쪽 여백 `x8`, 꼬리 10×8 고정). 글자 길이·줄 수가 바뀌어도 꼬리가 판 오른쪽 아래를 따라가요.
+- 글자: `text-style/t2-regular`, 강조는 `t2-bold`, 경고성 강조는 `fg/critical`. Text 속성으로 문구를 바꾸면 강조가 풀려서, 강조는 인스턴스에서 글자를 골라 직접 바꿔요. 줄바꿈도 직접 넣어요.
+- 화면에서는 말풍선 오른쪽 끝을 캐릭터 쪽 같은 자리(오른쪽 끝 x 291, y 76)에 맞춰요. 캐릭터·말풍선은 global-gutter 예외예요.
+
+#### Mission Card · Speech Bubble
+
+- Mission Card: 미션 선택 캐러셀 카드. mission(양치하기 · 이불개기 · 물 마시기 · 세수하기) × size **big** 320×400(가운데 선택) · small 288×360(양옆, big의 90%). 제목은 `font-family/point`.
+- Speech Bubble: 손글씨 폰트의 다른 말풍선(Text). 홈 캐릭터 말풍선은 MascotBubble을 써요.
+
 #### CameraShutter · CameraIconButton · CameraFrame · PhotoThumbnail
 
 | 컴포넌트 | 속성 · 값 |
@@ -788,7 +819,8 @@ Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 �
 ```
 14 홈 · 알람 대기  402×874 · 채우기 bg/layer/basement/enabled
 ├─ Status Bar / iPhone 17
-├─ Content (x 18, 폭 366 = spacing/x/global-gutter) · 방 이름 · 알람 시각 · 요일 · Switch
+├─ Background Glow (흐린 원, gradient/glow/{상태}) · Mascot(이미지) · MascotBubble (global-gutter 예외)
+├─ Alarm Info (왼쪽 여백 spacing/x/global-gutter) · GroupTitle + Alarm Time and Days
 ├─ Member Grid (x 0, 폭 402, 좌우 여백 dimension/x2_5 = 10, y 184, 높이 578)
 │  └─ MemberCard × 8 · Size=compact · 187×138.5 · 빈자리는 Status=empty
 ├─ BottomNavigation · Selected=alarm (y 774, 가운데)

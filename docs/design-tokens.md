@@ -186,6 +186,7 @@ SEED도 같은 방식이에요. **역할 칸이 `layer`면 면, 그 외는 채�
 | fg/brand/default/selected | yellow/900 | yellow/400 | 선택된 옵션·요일·칩 글자 |
 | fg/on-brand/solid/enabled | yellow/900 | yellow/900 | 노란 버튼 라벨 |
 | fg/static-white/default/enabled [고정] | static-white/default | static-white/default | 사진 카드 위 이름·시각 |
+| fg/static-black/default/enabled [고정] [새로] | gray/900 | gray/900 | 흰 버튼(whiteSolid) 글자·아이콘 (2026-11-19) |
 | fg/critical/default/enabled | red/650 | red/300 | 오류 안내 (글자·아이콘) |
 | fg/warning/default/enabled [새로] | orange/700 | orange/300 | 주의 안내 |
 | fg/positive/default/enabled [새로] | green/700 | green/300 | 성공·완료 안내 |
@@ -221,6 +222,8 @@ SEED도 같은 방식이에요. **역할 칸이 `layer`면 면, 그 외는 채�
 | bg/transparent/default/pressed [새로] | static-black/a05 | static-white/a10 | 판 위 눌림 덧칠 (ListRow 눌림, 칩·옵션 선택+눌림) |
 | bg/static-white/solid/enabled [고정] [새로] | static-white/a80 | static-white/a80 | 잠금화면 슬라이더·방 이름 캡슐 (bg/glass/strong에서 변경) |
 | bg/static-white/weak/enabled [고정] [새로] | static-white/a60 | static-white/a60 | 하늘색 화면 빈 카드, 빈 카드 "+" 원 (탭 바는 bg/layer/glass로 옮김) |
+| bg/static-white/strong/enabled [고정] [새로] | static-white/default | static-white/default | 색 배경 위 흰 버튼(ActionButton whiteSolid) 바탕 (2026-11-19) |
+| bg/static-white/strong/pressed [고정] [새로] | gray/300 | gray/300 | 흰 버튼 눌림 (2026-11-19) |
 | bg/overlay/default/enabled [고정] | static-dim/a65 | static-dim/a65 | 모달·팝업 뒤 딤, 바텀시트 뒤 딤 |
 | stroke · 테두리 | | | |
 | stroke/brand/weak/selected | yellow/400 | yellow/400 | 요일 버튼·옵션 항목 선택 테두리, 카메라 프리뷰 테두리 |
@@ -251,6 +254,11 @@ SEED도 같은 방식이에요. **역할 칸이 `layer`면 면, 그 외는 채�
 | gradient/screen/sky-cream [고정] |  | linear-gradient(180deg, #A0D6FC 0%, #A0D6FC 60.1%, #FEEABA 105.5%)  sky/300 → cream/200 | 15, 20 |
 | gradient/screen/red-cream [고정] |  | linear-gradient(180deg, #F84E4F 0%, #FEEABA 105.5%)  red/500 → cream/200 | 54 |
 | gradient/screen/dark [고정] [새로] |  | linear-gradient(180deg, #7E7E7E -19.3%, #111111 58.1%)  gray/650 → gray/900 (다크 모드 화면 배경) | 다크 86–91 |
+| gradient/glow/waiting [새로] |  | #FFED76 40% (원에 레이어 흐림 100) | 홈 기상 대기 |
+| gradient/glow/mission [새로] |  | #FF6D6E 40% | 홈 인증 시간 |
+| gradient/glow/success [새로] |  | linear #83C8F3 → #F9F2C2 | 홈 인증 성공 (아래쪽 원은 방향이 달라 스타일 미연결) |
+| gradient/glow/fail [새로] |  | #FFB176 40% | 홈 인증 실패 |
+| gradient/glow/off [새로] |  | #BABABA 40% | 홈 알람 꺼짐 |
 | gradient/photo/bottom-fade [고정] [새로] |  | linear-gradient(180deg, rgba(0,0,0,0) 49.8%, rgba(0,0,0,.5) 100%)  투명 → static-black/a50 | 13, 20, 50 |
 
 ## 글자 대비 (기준 4.5:1, 비활성은 예외)
@@ -314,6 +322,8 @@ SEED도 같은 방식이에요. **역할 칸이 `layer`면 면, 그 외는 채�
 ### 굵기 · Primitive
 
 font-weight/regular 400 · font-weight/medium 500 · font-weight/semibold 600 · font-weight/bold 700
+
+font-family/primary = Pretendard (본문) · font-family/point = OkDanDan (강조·포인트 글자, 2026-11-19 추가. 홈 그룹 이름 GroupTitle, Mission Card 제목. 텍스트 스타일 없이 font-size 변수와 함께 연결)
 
 | Semantic 스타일 | Primitive 스타일 | 값 | 쓰는 곳 |
 | --- | --- | --- | --- |

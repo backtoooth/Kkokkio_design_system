@@ -15,6 +15,7 @@ colors:
   "fg/on-neutral/solid/enabled": "#FFFFFF"     # palette/gray/00
   "fg/on-critical/solid/enabled": "#FFFFFF"    # palette/static-white/default
   "fg/static-white/default/enabled": "#FFFFFF" # palette/static-white/default
+  "fg/static-black/default/enabled": "#111111" # palette/gray/900 (흰 버튼 글자, 다크에서도 검정)
   "fg/critical/default/enabled": "#D02223"     # palette/red/650
   "fg/warning/default/enabled": "#A8550A"      # palette/orange/700
   "fg/positive/default/enabled": "#1A7F52"     # palette/green/700
@@ -47,6 +48,8 @@ colors:
   "bg/transparent/default/pressed": "#0000000D" # palette/static-black/a05
   "bg/static-white/solid/enabled": "#FFFFFFCC" # palette/static-white/a80
   "bg/static-white/weak/enabled": "#FFFFFF99"  # palette/static-white/a60
+  "bg/static-white/strong/enabled": "#FFFFFF"  # palette/static-white/default (색 배경 위 흰 버튼, 다크에서도 흰색)
+  "bg/static-white/strong/pressed": "#E8E8E8"  # palette/gray/300
   "bg/overlay/default/enabled": "#282828A6"    # palette/static-dim/a65
   # stroke · 테두리
   "stroke/neutral/default/enabled": "#949494"  # palette/gray/600
@@ -168,6 +171,8 @@ rounded:
 - **노랑(brand)은 주요 행동과 선택에 써요.** 한 화면에 노란 주요 버튼(`bg/brand/solid`)은 하나예요.
 - **화면 배경은 화면 유형에 따라 정해요.** 방 만들기 질문, 홈 알람 대기, 촬영, 약관 동의, 프로필 설정, 분기점, 설정·알람음 화면은 `bg/layer/basement`예요. 로그인은 `gradient/screen/yellow`예요. 과업을 끝낸 화면(방 생성 완료, 업로드 확인)과 권한 시작·알림은 `gradient/screen/yellow`예요. 카메라 권한은 `gradient/screen/sky`, 미션 시작 안내와 홈 미션 인증 후는 `gradient/screen/sky-cream`이에요. 전체 표는 [Component Contract › 5.2](docs/component-contract.md#52-정상-사용-예시-화면-단위)에 있어요.
 - **상태 색은 역할대로 써요.** `critical` 오류·위험, `warning` 주의, `positive` 성공, `informative` 안내예요. 카메라 남은 시간이 3분 이하가 되면 `critical`로 바뀌어요.
+- **강조 폰트:** `font-family/point`(OkDanDan)는 강조·포인트 글자에만 써요(홈 그룹 이름 GroupTitle, Mission Card 제목). 본문은 `font-family/primary`(Pretendard)예요.
+- **홈 배경 번짐:** 홈은 `bg/layer/basement` 위에 흐린 원(레이어 흐림 100)을 깔고, 상태별 스타일 `gradient/glow/waiting`(대기) · `mission`(인증 시간) · `success`(성공) · `fail`(실패) · `off`(알람 꺼짐)을 써요.
 - **다크 모드:** 모든 Semantic 색에 Dark 값이 있어요. 위 값은 Light예요. Dark 값은 Figma Semantic 컬렉션의 Dark 모드와 [design-tokens.md › 색 · Semantic](docs/design-tokens.md#색--semantic)에 있어요. `static-white`, `on-critical`, `overlay`처럼 이름에 고정 색이 들어간 토큰은 다크에서도 같아요. 사진 위 글자는 다크에서 반전되지 않도록 `fg/static-white`를 써요.
 - **카메라 화면도 밝은 화면이라 일반 테마 토큰을 써요.**
 - **소셜 로그인:** Apple 버튼은 우리 검정 버튼(ActionButton neutralSolid) 위 흰 `apple` 심볼로, 토큰을 따라가요. 카카오 버튼만 브랜드 고유 색(바탕 #FEE500, 글자 #000000)을 직접 칠하는 예외예요.
@@ -225,7 +230,7 @@ rounded:
 | [07 Communication](docs/component-contract.md#07-communication--알림안내) | NotificationBadge, Toast, Snackbar, Banner, Callout, Tooltip, HelpBubble | 알리거나 안내할 때. 사라지는 시간과 위치로 고름 |
 | [08 Status](docs/component-contract.md#08-status--진행로딩) | Loader, ProgressBar, Skeleton | 기다림과 진행·남은 시간 |
 | [09 Content](docs/component-contract.md#09-content--표시) | Avatar, ScreenTitle, Character | 질문형 화면의 제목 묶음은 ScreenTitle, 시트 맨 위 작은 캐릭터는 Character |
-| [10 Kkokkio](docs/component-contract.md#10-kkokkio--꼬끼오-전용) | MemberCard, InviteButton, CameraShutter, CameraIconButton, CameraFrame, PhotoThumbnail | 홈 멤버 카드와 카메라 인증 |
+| [10 Kkokkio](docs/component-contract.md#10-kkokkio--꼬끼오-전용) | MemberCard, InviteButton, GroupTitle, Alarm Time and Days, MascotBubble, Mission Card, Speech Bubble, CameraShutter, CameraIconButton, CameraFrame, PhotoThumbnail | 홈 헤더(그룹 이름·알람 시각)와 캐릭터 말풍선, 멤버 카드, 미션 선택, 카메라 인증 |
 | [11 Icons](docs/component-contract.md#11-icons--아이콘) | Icon/Alarm · Record · Settings, apple, kakao, exclamation-fill · info-fill · check-fill | 하단 탭 아이콘, 소셜 로그인 심볼, Callout 꽉 찬 상태 아이콘. 일반 아이콘은 아이콘 팩 |
 
 **컴포넌트가 없는 요소**
