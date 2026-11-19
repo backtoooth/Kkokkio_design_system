@@ -694,7 +694,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | CameraShutter (88) | State **enabled** · pressed · captured (찍은 뒤 회색) · disabled |
 | CameraIconButton (원 48 + 라벨) | Tone **neutral** · brand (올리기) / State **enabled** · pressed · disabled / Label · Show Label (**true**) · Icon (선 굵기 2) |
 | CameraFrame (402×509, 사진 382×509 = 4:3, r6) | 촬영 미리보기 틀. Photo Slot(카메라 화면) + 오른쪽 세로 ProgressBar(노출: Tone · Show Timer · Time, 남은 양은 Track 위쪽 여백). 3·4명 방 카드 가이드는 **포함하지 않고** 인스턴스의 Photo 슬롯 안, 사진 위에 얹어요 |
-| PhotoThumbnail (366×275, 4:3, r6) | 업로드 확인 화면의 찍은 사진. Photo Slot + 노란 테두리 1(`stroke/brand/weak/selected`). 폭 FILL, 비율 4:3 유지 |
+| PhotoThumbnail (366×275, 4:3, r6) | 업로드 확인 화면의 찍은 사진. Photo Slot + 노란 테두리 1(`stroke/brand/weak/selected`). 폭 FILL, 비율 4:3 유지. **(검토 중)** 3·4명 방은 홈 카드 비율 썸네일(366×179.5 · 366×132.7) 시안이 있어요(개발 확인 전, 카메라 섹션 "검토필요" 화면) |
 
 - **반례:** 카메라 화면을 고정 검정 토큰으로 만듦(카메라 화면은 밝은 화면이라 일반 테마 토큰을 써요) · 셔터를 ActionButton으로 대체.
 
@@ -735,7 +735,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | 홈 그리드 | 2명 1열×2 (382×285) · 3명 1열×3 (382×187.3) · 4명 1열×4 (382×138.5) · 5·6명 2열×3 · 7·8명 2열×4 (187×138.5). 그리드 좌우 여백은 예외로 10(`dimension/x2_5`), 위 문구는 `spacing/x/global-gutter`(18). 카드 사이·줄 사이 8. 5명 이상이면 MemberCard compact. 한 화면의 카드는 모두 같은 크기, 화면 높이 874 고정, 스크롤 없음, 홀수면 마지막 카드는 왼쪽 칸 | 3장 10 |
 | 눌리는 영역 | 모든 누를 수 있는 요소는 최소 44×44. 보이는 크기가 작으면 영역만 넓혀요 | 6.1 |
 | 카메라 화면 | 밝은 화면이라 일반 테마 토큰을 써요(어두운 고정 색 아님) | 3장 10 |
-| 카메라 촬영 프레임 | 미리보기는 4:3(화면 기준 폭 382 × 높이 509, 화면을 눕혀 쓰므로 사진은 가로 4:3). 3명 방(카드 2.04:1)은 가운데 65%, 4명 방(2.76:1)은 가운데 48%만 카드에 보여서 미리보기에 카드 가이드(바깥은 딤, 경계는 점선)를 보여줘요. 2명·5~8명 방은 거의 전부(99%) 보여서 가이드가 없어요 | 3장 10 |
+| 카메라 촬영 프레임 | 미리보기는 4:3(화면 기준 폭 382 × 높이 509, 화면을 눕혀 쓰므로 사진은 가로 4:3). 3명 방(카드 2.04:1)은 가운데 65%, 4명 방(2.76:1)은 가운데 48%만 카드에 보여서 미리보기에 카드 가이드(바깥은 딤, 경계는 점선)를 보여줘요. 2명·5~8명 방은 거의 전부(99%) 보여서 가이드가 없어요. 화면에서는 세로 띠로 보여요(3명 249.6×509, 좌우 66.2 딤 · 4명 184.5×509, 좌우 98.7 딤). 시안은 카메라 섹션 `HOME-03-001-촬영(3명 그리드)(검토필요)` · `(4명 그리드)(검토필요)`이고 아직 개발 확인 전이에요 | 3장 10 |
 | 카메라 인증 시간 | 10분. 촬영 화면에서 업로드 확인 화면까지 같은 시간이 계속 흘러요. 남은 시간 3분 이하면 막대와 시간 배경이 빨강(ProgressBar Tone=critical) | 3장 08 |
 | 다크 모드 | Semantic 색은 Light/Dark 값이 따로 있고, `[고정]` 색은 다크에서도 그대로예요 | 2.2 |
 | 소셜 로그인 | Apple = ActionButton neutralSolid + 흰 `apple` 심볼(토큰). 카카오 = ActionButton + `kakao` 심볼 + 바탕 #FEE500·글자 #000000 직접(브랜드 예외). 실제 앱은 각 사 공식 버튼 기준을 따라요 | 3장 11 |
@@ -841,6 +841,7 @@ Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 �
 | 잠금화면 | 15 | iOS 그림 | iOS 그림 |
 | 미션 시작 안내 | 16 | 안내 글 + 그림 | gradient/screen/sky-cream |
 | 촬영 | 17~19 | CameraFrame + CameraShutter + CameraIconButton × 2 | bg/layer/basement |
+| 촬영 · 카메라 권한 없음 | HOME-03-001(카메라 권한 없음) | 촬영 화면(미리보기 비움, 회색 `bg/neutral/weak`) + 딤 + AlertDialog double "카메라 권한이 필요해요" (취소 · 설정으로 이동 brandSolid). 이미 거절한 뒤라 앱에서 다시 묻지 않고 설정으로 보내요 | bg/layer/basement |
 | 업로드 확인 | 20 | 가로 ProgressBar + PhotoThumbnail + BottomActionBar double | gradient/screen/yellow |
 | 미션 성공 | 21 | Dialog single + 사진 | — (판만) |
 | 홈 · 미션 인증 후 | 22 | 14와 같음 | gradient/screen/sky-cream |
@@ -963,6 +964,7 @@ Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 �
 | TopNavigation에서 Show Back을 끄면 제목이 왼쪽 8에 붙음 | 녹음 화면은 Show Title을 끄고 ScreenTitle·본문으로 안내해요. 탭 첫 화면은 ListHeader large | Show Back=false일 때 제목 왼쪽을 global-gutter로 |
 | ListRow 제목 옆에 도움말 버튼 자리가 없음 | 알람음 스위치 줄은 같은 토큰으로 직접 그렸어요(Receive Switch Row) | ListRow에 Show Help(help-circle 18 + 누르는 영역 44) |
 | 녹음·오디오·탭 전환 컴포넌트 없음 | Segmented Control, Recording Scrubber, Record Controls, Friend Avatars를 시안으로 그려 써요(등록 대기) | 정책(길이·개수·형식)이 정해지면 컴포넌트로 |
+| PhotoThumbnail 4:3 고정 | 3·4명 방은 홈 카드에서 사진 위아래가 많이 잘리는데 업로드 확인 썸네일은 4:3이라 잘림을 미리 볼 수 없어요. 카드 비율 썸네일 시안은 검토 중(개발 확인 필요) | 확정되면 PhotoThumbnail에 그리드 비율 변형 추가 |
 | ListRow Leading 22 고정 | 아이콘은 22로 맞지만 Avatar 52 같은 큰 요소는 넣을 수 없어요. 설정 프로필 줄은 같은 토큰으로 직접 그린 줄(예외) | Leading 크기 변형(icon 22 · avatar 52) 또는 Leading을 Slot으로 |
 
 출처: Figma Kkokkio\_01\_Exploration › Components 페이지(섹션 01~11) 변수·스타일·컴포넌트 속성, test 페이지 디자인 시스템 변경\_v.05(2026-11-10 다시 읽음), [design-tokens.md](design-tokens.md), [naming-rules.md](naming-rules.md), Apple HIG, WCAG 2.2.
