@@ -139,11 +139,11 @@ SEED도 같은 방식이에요. **역할 칸이 `layer`면 면, 그 외는 채�
 | palette/yellow/800 | #6C6112 | 흰 배경 6.3:1 (예비) |
 | palette/yellow/900 | #554C0E | 노랑 위 글자, 선택 글자 |
 | 빨강 | | |
-| palette/red/100 [새로] | #FFEFEF | Banner·Callout critical 연한 배경 |
+| palette/red/100 | #FDECEC | Banner·Callout critical 연한(파스텔) 배경 (2026-11-19 #FFEFEF → #FDECEC) |
 | palette/red/300 [새로] | #FF8A8A | 다크 critical 글자·테두리 (#3F3F3F 위 4.6:1) |
 | palette/red/500 | #F84E4F | 배경 그라디언트 시작색 |
-| palette/red/700 [새로] | #CC3334 | critical 글자·테두리 (#D93A3B → 진하게) |
-| palette/red/800 [새로] | #A8292A | 빨간 버튼 눌림 |
+| palette/red/600 [새로] | #E12B2C | critical 글자·테두리·빨간 버튼 (2026-11-19, 앱 분위기에 맞춰 밝게) |
+| palette/red/700 | #BA1819 | 빨간 버튼 눌림 (2026-11-19 #CC3334 → #BA1819) |
 | palette/red/900 [새로] | #3B1B1B | 다크: critical 연한 배경 |
 | 주황 | | |
 | palette/orange/100 [새로] | #FFF3E6 | Banner·Callout warning 연한 배경 |
@@ -185,7 +185,7 @@ SEED도 같은 방식이에요. **역할 칸이 `layer`면 면, 그 외는 채�
 | fg/brand/default/selected | yellow/900 | yellow/400 | 선택된 옵션·요일·칩 글자 |
 | fg/on-brand/solid/enabled | yellow/900 | yellow/900 | 노란 버튼 라벨 |
 | fg/static-white/default/enabled [고정] | static-white/default | static-white/default | 사진 카드 위 이름·시각 |
-| fg/critical/default/enabled [새로] | red/700 | red/300 | 오류 안내 |
+| fg/critical/default/enabled | red/600 | red/300 | 오류 안내 |
 | fg/warning/default/enabled [새로] | orange/700 | orange/300 | 주의 안내 |
 | fg/positive/default/enabled [새로] | green/700 | green/300 | 성공·완료 안내 |
 | fg/informative/default/enabled [새로] | sky/700 | sky/400 | 정보 안내 |
@@ -211,8 +211,8 @@ SEED도 같은 방식이에요. **역할 칸이 `layer`면 면, 그 외는 채�
 | bg/neutral/solid/pressed [새로] | gray/800 | gray/300 | 검정 버튼 눌림, 셔터 눌림 |
 | bg/neutral/muted/enabled [새로] | gray/400 | gray/650 | 토글 꺼짐, Avatar 바탕, 촬영 후 셔터 |
 | bg/brand/weak/enabled [새로] | yellow/100 | yellow/900 | Banner·Callout brand 배경 |
-| bg/critical/solid/enabled [새로] | red/700 | red/700 | 빨간 버튼, 알림 점 |
-| bg/critical/solid/pressed [새로] | red/800 | red/800 | 빨간 버튼 눌림 |
+| bg/critical/solid/enabled | red/600 | red/600 | 빨간 버튼, 알림 점 |
+| bg/critical/solid/pressed | red/700 | red/700 | 빨간 버튼 눌림 |
 | bg/critical/weak/enabled [새로] | red/100 | red/900 | Banner·Callout critical 배경 |
 | bg/warning/weak/enabled [새로] | orange/100 | orange/900 | Banner·Callout warning 배경 |
 | bg/positive/weak/enabled [새로] | green/100 | green/900 | Banner·Callout positive 배경 |
@@ -224,7 +224,7 @@ SEED도 같은 방식이에요. **역할 칸이 `layer`면 면, 그 외는 채�
 | stroke · 테두리 | | | |
 | stroke/brand/weak/selected | yellow/400 | yellow/400 | 요일 버튼·옵션 항목 선택 테두리, 카메라 프리뷰 테두리 |
 | stroke/brand/solid/enabled | yellow/500 | yellow/500 | 홈 본인 카드 강조 |
-| stroke/critical/default/enabled [새로] | red/700 | red/300 | 입력창 오류 테두리 (TextField error) |
+| stroke/critical/default/enabled | red/600 | red/300 | 입력창 오류 테두리 (TextField error), Callout critical 테두리 |
 | stroke/neutral/default/enabled [새로] | gray/600 | gray/500 | outlineStrong 버튼·칩 |
 | stroke/neutral/default/disabled [새로] | gray/300 | gray/800 | 비활성 테두리 (TextField·Checkbox·Radio) |
 | stroke/neutral/muted/enabled [새로] | gray/400 | gray/700 | 구분선, outlineWeak 칩, 촬영 후 셔터 고리 |
@@ -233,7 +233,7 @@ SEED도 같은 방식이에요. **역할 칸이 `layer`면 면, 그 외는 채�
 
 ### 상태 색을 이렇게 고른 이유
 
-- **critical** `#CC3334` — 배경 그라디언트의 빨강(#F84E4F)과 같은 색감을 진하게 했어요. 흰 배경과 화면 배경(#F5F5F5) 모두에서 4.5:1을 넘게 #D93A3B에서 한 번 더 진하게 했어요.
+- **critical** `#E12B2C` — 2026-11-19에 #CC3334가 칙칙하다는 판단으로 밝게 바꿨어요(사용자가 Callout에서 직접 지정한 색). 눌림은 `#BA1819`, 연한 배경은 `#FDECEC`. 다크 글자·테두리(red/300)와 다크 연한 배경(red/900)은 그대로예요. **흰 배경에서는 4.58:1로 통과하지만 화면 배경(#F5F5F5) 위 4.2:1, 연한 배경(#FDECEC) 위 4.0:1로 작은 글자 기준(4.5:1)에 못 미쳐요** (아래 대비표, 계약 7장 알려진 한계).
 - **warning** `#A8550A` — 꼬끼오는 브랜드가 노랑이에요. 경고까지 노랑이면 주요 버튼과 경고가 구분되지 않아서 진한 주황으로 옮겼어요. 화면 배경 위에서도 4.5:1을 넘게 #BA530B에서 바꿨어요. SEED는 warning이 노랑이에요.
 - **positive** `#1A7F52` — 노랑·하늘·크림 위에서 튀지 않는 차분한 초록이에요.
 - **informative** `#1F6FB5` — 하늘색(#A0D6FC)과 같은 파랑 계열이라 기존 배경과 이어져요.
@@ -267,8 +267,11 @@ SEED도 같은 방식이에요. **역할 칸이 `layer`면 면, 그 외는 채�
 | #6B6B6B | #F5F5F5 | 4.9:1 통과 | fg/neutral/subtle — 화면 배경 |
 | #554C0E | #FFED76 | 7.3:1 통과 | fg/on-brand — 노란 버튼 |
 | #554C0E | #FFFBE4 | 8.3:1 통과 | fg/brand/selected — 선택 항목 |
-| #CC3334 | #FFFFFF | 5.1:1 통과 | fg/critical — 흰 배경 |
-| #CC3334 | #F5F5F5 | 4.7:1 통과 | fg/critical — 화면 배경 |
+| #E12B2C | #FFFFFF | 4.58:1 통과 | fg/critical — 흰 배경 |
+| #E12B2C | #F5F5F5 | 4.2:1 **미달**(큰 글자·아이콘 3:1은 통과) | fg/critical — 화면 배경 |
+| #E12B2C | #FDECEC | 4.0:1 **미달**(아이콘·테두리 3:1은 통과) | Callout critical 아이콘 — 연한 배경 |
+| #FFFFFF | #E12B2C | 4.58:1 통과 | fg/on-critical — 빨간 버튼 |
+| #FFFFFF | #BA1819 | 6.5:1 통과 | fg/on-critical — 빨간 버튼 눌림 |
 | #A8550A | #FFFFFF | 5.3:1 통과 | fg/warning — 흰 배경 |
 | #A8550A | #F5F5F5 | 4.9:1 통과 | fg/warning — 화면 배경 |
 | #1A7F52 | #FFFFFF | 5.0:1 통과 | fg/positive |
@@ -421,7 +424,7 @@ dimension/x0\_5 = 2 · dimension/x1 = 4 · dimension/x1\_5 = 6 · dimension/x2 =
 | **Snackbar** | 실행 버튼 1개(ActionButton ghost). 5초 뒤 사라지고 버튼을 누르면 바로 닫혀요. 위치는 Toast와 같아요. Tone은 앞 아이콘 색만 바꿔요 | bg/layer/floating, text-style/body/sm, radius/r3, shadow/s2 |
 | **Tooltip · HelpBubble** | Tooltip: 짧은 한 줄, 글자 길이만큼 늘어나요. HelpBubble: 폭 260, 설명은 줄바꿈, 닫기를 누를 때까지 남아요. Placement top·bottom × Arrow start·center·end | bg/neutral/solid, fg/on-neutral/solid, radius/r2 · r3, text-style/caption/md · label/sm |
 | **Banner** | 화면 위쪽(상단 바 StepNavigation·TopNavigation 아래), 폭 402 꽉 참, 둥글기 없음. 해결하거나 닫을 때까지 남아요. Tone 6가지 | bg/{tone}/weak/enabled, fg/{tone}/default/enabled, spacing/x/global-gutter |
-| **Callout** | 본문 폭 366(FILL) 둥근 판, 닫기 없음. **링크 글자는 한 줄이라 줄바꿈되지 않아요. 공백 포함 20자 이내**로 써요(글자 영역 302 기준 한글 최대 약 24자, 넘으면 잘려요). 테두리 1과 아이콘은 Tone 색. Message 글자색만 예외로 토큰이 아닌 #111111 불투명도 70%예요(다크 모드에서 바뀌지 않아요) | bg/{tone}/weak/enabled, stroke/critical/default · fg/{tone}/default (테두리·아이콘), radius/r3, text-style/label/sm · caption/md |
+| **Callout** | 본문 폭 366(FILL) 둥근 판, 닫기 없음. **링크 글자는 한 줄이라 줄바꿈되지 않아요. 공백 포함 20자 이내**로 써요(글자 영역 302 기준 한글 최대 약 24자, 넘으면 잘려요). 테두리 1과 아이콘은 Tone 색. Message 글자색만 예외로 토큰이 아닌 #111111 불투명도 80%예요(규칙 70%의 임시 예외, 다크 모드에서 바뀌지 않아요). 아이콘은 Tone별 꽉 찬 아이콘 24: neutral·brand·informative `info-fill`, critical·warning `exclamation-fill`, positive `check-fill` | bg/{tone}/weak/enabled, stroke/critical/default · fg/{tone}/default (테두리·아이콘), radius/r3, text-style/label/sm · caption/md |
 | **TextField** | 높이 58(ActionButton large와 같음). 입력 칸은 흰 판 + 테두리(enabled stroke/neutral/muted 1, disabled stroke/neutral/default/disabled 1)이고 입력 전후 모양이 같아요. 방 이름은 10자 제한이라 Count에 "0/10"처럼 보여줘요. focused 노란 테두리 2, error 빨간 테두리 + 빨간 도움말 | dimension/x14_5, radius/r3, stroke/brand/solid · stroke/critical · stroke/neutral/default/disabled · stroke/neutral/muted, bg/layer/default, text-style/body/sm |
 | **HeroTextField** | 한 화면에서 글자 쓰기가 주요 행동일 때(예: 방 이름). 테두리 없이 가운데 큰 글자(t13-medium 42) + 아래 글자 수. Filled × State(enabled·focused·error·disabled)는 TextField와 같고, focused는 커서 2×44, error는 도움말·글자 수 빨강 | text-style/t13-medium · caption/md, fg/neutral/default · muted · subtle, fg/critical, fg/brand/default, dimension/x5 · x2 · x0_5 · x11 |
 | **ListRow · ListGroup · ListHeader** | ListRow 폭 366(화면에서 FILL), 좌우 16·위아래 14, 글자 body/sm. ListGroup 흰 카드 r4, 위아래 8, 화면 좌우 18, 카드 사이 14, 카드 안 구분선 없음. 묶음 제목은 카드 안 label/sm. ListHeader large는 탭 첫 화면 제목(TopNavigation과 같은 높이 60, 위아래 8, 제목 칸 44 가운데) | spacing/x/global-gutter, dimension/x2 · x3_5 · x4, radius/r4, bg/layer/default, bg/transparent/default/pressed, text-style/body/sm · label/sm · title/sm |
