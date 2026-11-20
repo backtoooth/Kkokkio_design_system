@@ -245,6 +245,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 
 - 폭: large 366 · medium 314 고정 → 화면에서 FILL. small·xsmall은 글자 길이만큼.
 - 라벨: large `label/lg`, 나머지 `t3-bold`. ghost는 한 단계 가볍게(`label/md` · `label/sm`).
+- whiteSolid: 빨간 배너·사진처럼 색 배경 위에서만 써요(예: 홈 인증 시간 미션 배너의 "미션하기"). 눌림 `bg/static-white/strong/pressed`, 비활성은 다른 Variant와 같은 `bg/neutral/weak/disabled`. 세트에서는 각 크기 묶음의 ghost 다음 줄이에요.
 - 아이콘: 선 굵기 2. ghost는 아이콘도 글자와 같은 색(`fg/neutral/subtle`, 비활성은 `fg/neutral/default/disabled`).
 - **확인:** 한 화면에 brandSolid는 하나. iconOnly에는 무슨 일을 하는지 이름이 있음(6.1). 작은 버튼의 눌리는 영역 44.
 - **정상:** 하단 "다음" = BottomActionBar 안의 brandSolid large. 보조 "요일 반복 건너뛰기" = ghost small.
