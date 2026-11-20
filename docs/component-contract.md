@@ -842,6 +842,7 @@ Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 �
 | 잠금화면 | 15 | iOS 그림 | iOS 그림 |
 | 미션 시작 안내 | 16 | 안내 글 + 그림 | gradient/screen/sky-cream |
 | 촬영 | 17~19 | CameraFrame + CameraShutter + CameraIconButton × 2 | bg/layer/basement |
+| 약관 상세 | AUTH-04-002-약관 상세 | TopNavigation(약관 이름) + Scroll Area › Content(문서 제목 title/md · 약관 이름·시행일 caption/md muted · 제N조 label/sm + 본문 caption/md) + BottomActionBar "동의하기". 약관 동의 줄의 화살표로 들어오고 뒤로·닫기는 이전 화면으로 | bg/layer/basement |
 | 내 그룹 · 인원 수 | SET-04-005-인원 수(BottomSheet) | BottomSheet 제목 "인원 수" + Content 슬롯에 QuantityPicker(Limit=none) + 확인 | — |
 | 홈 · 알림 권한 꺼짐 | HOME-01-001(알림 권한 꺼짐) | 홈(꺼진 종·회색 시각) + MascotBubble "**알림이 꺼져** 있어서 알람이 안 울려!" + 딤 + AlertDialog double "알림을 켜야 알람이 울려요" (나중에 · 설정으로 이동 brandSolid). 홈에는 Banner를 넣지 않아요 | bg/layer/basement + gradient/glow/off |
 | 알람음 녹음 · 마이크 권한 요청 | SET-03-002(마이크 권한 요청) | 녹음 화면 그대로 + 딤 + AlertDialog double "마이크를 켜야 녹음할 수 있어요" (나중에 · 설정으로 이동 brandSolid). 알림 권한 꺼짐 홈과 같은 방식 | 녹음 화면 배경 그대로 |
