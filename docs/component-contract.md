@@ -128,7 +128,7 @@
 | stroke/neutral/muted/enabled | gray/400 | gray/700 | 구분선, outlineWeak, 입력칸 테두리, Checkbox 선택 안 됨 테두리 | |
 | stroke/neutral/weak/enabled | gray/500 | gray/650 | Radio 선택 안 됨 테두리(enabled·pressed), Checkbox 선택 안 됨 눌림 (접근성 예외, 6.1) | |
 | stroke/neutral/subtle/enabled | gray/300 | gray/800 | 카드 안 얇은 구분선(0.5). 아코디언이 펼쳐질 때 스위치 줄과 펼친 줄 사이 (2026-11-11 추가) | |
-| stroke/brand/solid/enabled | yellow/500 | yellow/500 | 포커스, 내 카드, 찍은 사진 | |
+| stroke/brand/solid/enabled | yellow/500 | yellow/500 | 포커스, 찍은 사진 | |
 | stroke/brand/weak/selected | yellow/400 | yellow/400 | 요일·옵션 선택 테두리 | |
 | stroke/critical/default/enabled | red/600 | red/300 | 입력 오류 테두리 | |
 
@@ -646,7 +646,6 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | --- | --- | --- |
 | Status | Variant | **waiting** (눈 뜬 얼굴) · done (인증 사진) · missed (놀라 넘어진 얼굴) · off (자는 얼굴) · empty (빈자리, + 눌러 초대) |
 | Size | Variant | **regular** (2~4명) · compact (5~8명, 187×138.5, 일러스트 2배 확대) |
-| Mine | Boolean | **false** · true (노란 테두리 2, empty에는 없음) |
 | Name | Text | 1줄, 길면 줄임표 |
 | Time | Text | done에서만, "07:05" |
 | Photo | Slot | done에서만, 꽉 채워 자름 |
@@ -654,7 +653,9 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 
 **홈 그리드 규칙(확정):** 2명 1열×2 (382×285) · 3명 1열×3 (382×187.3) · 4명 1열×4 (382×138.5) · 5·6명 2열×3 · 7·8명 2열×4 (187×138.5). 그리드 좌우 여백은 예외로 10(`dimension/x2_5`), 위 문구는 `spacing/x/global-gutter`(18). 카드 사이·줄 사이 8. 한 화면의 카드는 모두 같은 크기, 화면 높이 874 고정, 스크롤 없음, 홀수면 마지막 카드는 왼쪽 칸.
 
-- **반례:** 같은 화면에 크기가 다른 카드 · 5명 이상 화면에 regular · 상태를 글자 배지로 표시.
+- **내 카드:** 다른 멤버 카드와 똑같이 보여요. 테두리·강조 없음(2026-11-23 Mine 속성 삭제).
+- **이전 버전:** Components 페이지의 `MemberCard (이전 · Mine 있음)`은 v.03 이전 페이지(v.01 · v.02 · test)의 내 카드를 그대로 보여주려고 남긴 복사본이에요. 새 화면에는 쓰지 않아요.
+- **반례:** 같은 화면에 크기가 다른 카드 · 5명 이상 화면에 regular · 상태를 글자 배지로 표시 · 내 카드에 테두리.
 
 #### InviteButton
 
