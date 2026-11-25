@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kkokkio Sunrise</title>
+<style>
+  :root {
+    --rise: 3.6s;          /* 떠오르는 시간 */
+    --ease-rise: cubic-bezier(.2, .7, .25, 1);
+  }
+  html, body { margin: 0; height: 100%; background: #fffdf4; }
+  body { display: grid; place-items: center; overflow: hidden; }
+
+  /* 원본 비율 920 x 2000 유지 */
+  .stage {
+    position: relative;
+    width: min(100vw, 46vh);
+    aspect-ratio: 920 / 2000;
+    overflow: hidden;
+    cursor: pointer;
+    background: url(background.jpg) center / 100% 100% no-repeat;
+  }
+  .stage > * { position: absolute; pointer-events: none; }
+
+  /* 수평선(y=1229) 위만 보이는 영역 — 캐릭터는 이 아래에서 올라옴 */
+  .sky-clip { left: 0; top: 0; width: 100%; height: 61.45%; overflow: hidden; }
+
+  .sun {
+    position: absolute;
+    left: 10.87%; top: 52.08%;            /* 640 / 1229 */
+    width: 79.35%; height: 47.92%;        /* 730x589 crop */
+    transform: translateY(105%);
+    animation: rise var(--rise) var(--ease-rise) .4s forwards;
+  }
+  .sun img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    filter: brightness(.78) saturate(.85);
+    animation: light var(--rise) ease-out .4s forwards;
+  }
+  /* 캐릭터 뒤 후광 (캐릭터와 함께 이동) */
+  .halo {
+    position: absolute; left: 50%; top: 92%;
+    width: 170%; aspect-ratio: 1; translate: -50% -50%;
+    background: radial-gradient(circle, rgba(255,252,225,.95) 0%, rgba(255,246,200,.75) 24%, rgba(255,236,150,.35) 40%, rgba(255,228,120,0) 62%);
+    opacity: 0; scale: .7;
+    animation: halo var(--rise) ease-out .4s forwards;
+  }
+
+  /* 새벽 → 아침: 전체 장면이 서서히 밝아짐 */
+  .dawn {
+    inset: 0;
+    background: linear-gradient(180deg, rgba(120,92,40,.38) 0%, rgba(160,110,40,.28) 55%, rgba(140,110,70,.22) 100%);
+    mix-blend-mode: multiply;
+    animation: fade-out calc(var(--rise) + .6s) ease-in-out .2s forwards;
+  }
+  /* 물 위 반사광 */
+  .reflect {
+    left: 50.4%; top: 61.45%; width: 90%; height: 16%;
+    translate: -50% 0;
+    background: radial-gradient(50% 60% at 50% 0%, rgba(255,255,240,.85), rgba(255,250,215,.35) 45%, rgba(255,250,215,0) 100%);
+    opacity: 0; transform-origin: 50% 0; scale: .4 .2;
+    animation: reflect var(--rise) var(--ease-rise) .9s forwards;
+  }
+  /* 수평선 반짝임 */
+  .horizon {
+    left: 0; top: 61.3%; width: 100%; height: .35%;
+    background: linear-gradient(90deg, transparent, #fffef2 30%, #fff 50%, #fffef2 70%, transparent);
+    filter: blur(1.5px);
+    opacity: 0;
+    animation: horizon var(--rise) ease-out .4s forwards;
+  }
+
+  @keyframes rise   { to { transform: translateY(0); } }
+  @keyframes light  { 60% { filter: brightness(.95) saturate(.95); } to { filter: brightness(1) saturate(1); } }
+  @keyframes halo   { 30% { opacity: .35; } to { opacity: 1; scale: 1; } }
+  @keyframes fade-out { to { opacity: 0; } }
+  @keyframes reflect { to { opacity: .9; scale: 1 1; } }
+  @keyframes horizon { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: .55; } }
+
+  /* 떠오른 뒤 은은하게 숨쉬는 후광 */
+  .stage.idle .halo { animation: breathe 3.2s ease-in-out infinite alternate; opacity: 1; scale: 1; }
+  @keyframes breathe { from { opacity: 1; scale: 1; } to { opacity: .8; scale: 1.05; } }
+
+  .hint {
+    position: fixed; bottom: 16px; left: 50%; translate: -50% 0;
+    font: 500 13px/1.4 system-ui, sans-serif; color: #9a7a2c; opacity: .7;
+  }
+  body.capture .hint { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sun, .sun img, .halo, .dawn, .reflect, .horizon { animation-duration: 1ms !important; animation-delay: 0s !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="stage" id="stage" role="img" aria-label="바다에서 떠오르는 꼬끼오 캐릭터">
+    <div class="sky-clip">
+      <div class="sun">
+        <div class="halo"></div>
+        <img src="character.png" alt="">
+      </div>
+    </div>
+    <div class="reflect"></div>
+    <div class="horizon"></div>
+    <div class="dawn"></div>
+  </div>
+  <div class="hint">탭하면 다시 재생</div>
+
+<script>
+  const stage = document.getElementById('stage');
+  const total = 4400;
+  setTimeout(() => stage.classList.add('idle'), total);
+  stage.addEventListener('click', () => {
+    location.reload();   // 처음부터 다시 재생
+  });
+</script>
+</body>
+</html>
