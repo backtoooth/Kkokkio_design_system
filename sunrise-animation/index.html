@@ -44,7 +44,9 @@
     width: 170%; aspect-ratio: 1; translate: -50% -50%;
     background: radial-gradient(circle, rgba(255,252,225,.95) 0%, rgba(255,246,200,.75) 24%, rgba(255,236,150,.35) 40%, rgba(255,228,120,0) 62%);
     opacity: 0; scale: .7;
-    animation: halo var(--rise) ease-out .4s forwards;
+    animation:
+      halo var(--rise) ease-out .4s forwards,
+      breathe 3.2s ease-in-out calc(var(--rise) + .8s) infinite alternate;  /* 떠오른 뒤 은은하게 숨쉬기 */
   }
 
   /* 새벽 → 아침: 전체 장면이 서서히 밝아짐 */
@@ -62,6 +64,16 @@
     opacity: 0; transform-origin: 50% 0; scale: .4 .2;
     animation: reflect var(--rise) var(--ease-rise) .9s forwards;
   }
+  /* 태양이 다 떠오른 뒤 퍼져나오는 빛줄기 */
+  .rays {
+    left: 0; top: 23%; width: 100%; height: 27.5%;   /* y 460~1010 */
+    background: url(rays.png) center / 100% 100% no-repeat;
+    transform-origin: 50.38% 130.9%;                 /* 태양 중심 (463, 1180) */
+    opacity: 0; scale: .82;
+    animation:
+      rays-in 1.1s cubic-bezier(.2, .8, .3, 1.15) calc(var(--rise) + .25s) forwards,
+      twinkle 1.8s ease-in-out calc(var(--rise) + 1.35s) infinite alternate;
+  }
   /* 수평선 반짝임 */
   .horizon {
     left: 0; top: 61.3%; width: 100%; height: .35%;
@@ -78,8 +90,8 @@
   @keyframes reflect { to { opacity: .9; scale: 1 1; } }
   @keyframes horizon { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: .55; } }
 
-  /* 떠오른 뒤 은은하게 숨쉬는 후광 */
-  .stage.idle .halo { animation: breathe 3.2s ease-in-out infinite alternate; opacity: 1; scale: 1; }
+  @keyframes rays-in { 0% { opacity: 0; scale: .82; } 55% { opacity: 1; } 100% { opacity: 1; scale: 1; } }
+  @keyframes twinkle { from { opacity: 1; scale: 1; } to { opacity: .6; scale: 1.015; } }
   @keyframes breathe { from { opacity: 1; scale: 1; } to { opacity: .8; scale: 1.05; } }
 
   .hint {
@@ -89,7 +101,7 @@
   body.capture .hint { display: none; }
 
   @media (prefers-reduced-motion: reduce) {
-    .sun, .sun img, .halo, .dawn, .reflect, .horizon { animation-duration: 1ms !important; animation-delay: 0s !important; }
+    .sun, .sun img, .halo, .dawn, .reflect, .horizon, .rays { animation-duration: 1ms !important; animation-delay: 0s !important; }
   }
 </style>
 </head>
@@ -101,6 +113,7 @@
         <img src="character.png" alt="">
       </div>
     </div>
+    <div class="rays"></div>
     <div class="reflect"></div>
     <div class="horizon"></div>
     <div class="dawn"></div>
@@ -109,8 +122,6 @@
 
 <script>
   const stage = document.getElementById('stage');
-  const total = 4400;
-  setTimeout(() => stage.classList.add('idle'), total);
   stage.addEventListener('click', () => {
     location.reload();   // 처음부터 다시 재생
   });
