@@ -687,7 +687,14 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 #### Mission Card · Speech Bubble
 
 - Mission Card: 미션 선택 캐러셀 카드. mission(양치하기 · 이불개기 · 물 마시기 · 세수하기) × size **big** 320×400(가운데 선택) · small 288×360(양옆, big의 90%). 제목은 `font-family/point`.
-- Speech Bubble: 손글씨 폰트의 다른 말풍선(Text). 홈 캐릭터 말풍선은 MascotBubble을 써요.
+- Speech Bubble: 손글씨 폰트의 다른 말풍선. 사진·화면 위에 짧은 문구를 띄울 때 써요. 홈 캐릭터 말풍선은 MascotBubble을 써요.
+
+| 속성 | 종류 | 값 |
+| --- | --- | --- |
+| Tail | Variant | **left** (꼬리가 왼쪽에서 34 안쪽) · center (가운데) · right (오른쪽에서 34 안쪽, 꼬리 좌우 반전) · none (꼬리 없음, 높이 8 줄어듦) |
+| Text | Text | 1줄, 기본 "방학이라 오후에 일어났어" |
+
+  - 꼬리 방향은 말풍선이 가리키는 대상 쪽으로 맞춰요. 기존 화면의 인스턴스는 모두 left예요.
 
 #### CameraShutter · CameraIconButton · CameraFrame · PhotoThumbnail
 

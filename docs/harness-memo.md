@@ -194,3 +194,10 @@
 - MemberCard에서 `Mine` 속성과 `Mine Highlight`(노란 테두리) 레이어 8개를 지웠어요. 내 카드도 다른 멤버 카드와 똑같이 보여요
 - v.03 이전 페이지(v.01 · v.02 · v.02.1 test · v.02.2 test · test · v.01 test)의 Mine 켜진 카드 57개는 Components 페이지의 복사본 `MemberCard (이전 · Mine 있음)`(1663:737)으로 바꿔 노란 테두리를 그대로 남겼어요. 새 화면에는 쓰지 않아요
 - design v.03 페이지의 Description(홈 상태 · 홈 그리드)에서 "내 카드는 노란 테두리" 문장을 지웠어요
+
+## 17. Speech Bubble 꼬리 방향 변형 (2026-11-27)
+
+- Speech Bubble을 단일 컴포넌트에서 변형 세트로 바꿨어요. Variant `Tail` = left(기본, 기존 모양) · center · right · none, Text는 그대로
+- 원래 컴포넌트를 left 변형으로 써서 기존 인스턴스 27개(design v.04 · v.03 · 앱 아이콘)는 연결·문구·모양이 그대로예요
+- right는 꼬리 벡터를 좌우 반전, none은 꼬리 줄을 숨겨 높이가 61 → 53
+- 세트가 넓어지며 같은 섹션의 GroupTitle · Alarm Time and Days와 겹쳐 섹션 안 빈자리로 옮김
