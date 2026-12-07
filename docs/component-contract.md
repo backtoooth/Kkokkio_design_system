@@ -215,7 +215,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | 02 Selection · 고르기 | Checkbox, Radio, Switch, Chip, WeekdayToggle, SelectBox, RadioBox |
 | 03 Input · 입력 | TextField, HeroTextField, QuantityPicker, Slider |
 | 04 Navigation · 이동 | StepIndicator, StepNavigation, TopNavigation, BottomNavigationItem, BottomNavigation |
-| 05 Layout · 목록·구분 | Divider, ListHeader, ListRow, ListGroup |
+| 05 Layout · 목록·구분 | Divider, ListHeader, ListRow, ListGroup, MemberSelectRow |
 | 06 Presentation · 떠 있는 판 | Grabber, BottomSheet, AlertDialog, Dialog |
 | 07 Communication · 알림·안내 | NotificationBadge, Toast, Snackbar, Banner, Callout, Tooltip, HelpBubble |
 | 08 Status · 진행·로딩 | Loader, ProgressBar, Skeleton |
@@ -269,7 +269,7 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 
 #### Checkbox
 
-**언제 쓰나:** 여러 개를 고를 때(약관 동의). 하나만 고를 때는 Radio. 테두리: Checkbox box 선택 안 됨: enabled `stroke/neutral/muted` · pressed `stroke/neutral/weak` · disabled `fg/neutral/default/disabled`.
+**언제 쓰나:** 여러 개를 고를 때(약관 동의). 하나만 고를 때는 Radio. 예외로 MemberSelectRow 안에서는 한 명만 고르고 나머지를 잠그는 데 써요(고른 줄을 다시 누르면 풀려요). 테두리: Checkbox box 선택 안 됨: enabled `stroke/neutral/muted` · pressed `stroke/neutral/weak` · disabled `stroke/neutral/default/disabled`(2026-12-06, 활성보다 진하게 보이던 `fg/neutral/default/disabled`에서 바꿈).
 
 | 속성 | 값 |
 | --- | --- |
@@ -520,6 +520,22 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 - **아코디언:** 스위치 줄(예: 친구 알람음 받기)을 켜면 같은 카드 안에 딸린 줄이 펼쳐지고, 끄면 접혀요. 펼친 줄 위에만 Divider subtle을 넣어요(카드 안 무구분선 규칙의 유일한 예외).
 - 여러 카드로 나눠도 하나만 고르는 Radio는 화면 전체에서 하나만 선택돼요(예: 알람음 목록의 내 녹음 / 시스템 알람음).
 - **반례:** 카드 안에 Divider를 넣음 · ListHeader small을 카드 밖 제목으로 다시 씀 · 카드를 직접 그림.
+
+#### MemberSelectRow
+
+**언제 쓰나:** 바텀시트에서 멤버 한 명을 고르는 줄(2026-12-06 추가, 첫 사용처는 방장 넘기기). 줄 전체를 눌러요. 기본 폭 334, 화면에서는 FILL, 높이 52.
+
+| 속성 | 종류 | 값 |
+| --- | --- | --- |
+| State | Variant | **enabled** · pressed (줄 바탕 `bg/transparent/default/pressed`) · selected (Checkbox 체크됨) · disabled (다른 사람을 골라 잠김) |
+| Name | Text | 멤버 이름 (`text-style/label/lg`, `fg/neutral/default` · disabled는 `fg/neutral/default/disabled`) |
+
+- 구성: Avatar large 52(placeholder) + 이름 + Checkbox box 24. 프로필–이름 사이 `dimension/x3`, 안쪽 여백 0(시트 안쪽 여백을 그대로 써요). Checkbox는 State가 정해서 밖에 노출하지 않아요.
+- 화면에서: BottomSheet Content 안에 `Member List` 프레임(세로, 줄 사이 `spacing/y/between-list`, 좌우 `dimension/x0_5`로 시트 제목 글자와 왼쪽 끝을 맞춤)을 두고 줄을 쌓아요. 줄 사이 간격은 컴포넌트가 아니라 목록 프레임에서 줘요.
+- 동작: 한 명을 고르면 나머지 줄은 disabled. 고른 줄을 다시 누르면 선택이 풀리고 모두 enabled로 돌아와요.
+- disabled 아바타는 Avatar에 비활성 변형이 없어 이 컴포넌트 안에서만 덮어써요: 바탕 `bg/neutral/weak/disabled` + 실루엣 그림 불투명도 40%(토큰 없는 값, 7장).
+- 사진 아바타(Type=image)는 아직 없어요. 안쪽 Avatar를 노출하면 disabled 덮어쓰기가 풀릴 수 있어 정책이 정해지면 추가해요.
+- **반례:** 여러 명을 고르는 목록에 씀(→ ListRow + checkbox) · 다음 화면으로 넘어가는 줄에 씀(→ ListRow chevron) · ListGroup 카드 안에 넣음.
 
 --- | --- | --- |
 | Trailing | Variant | **none** · chevron (다음 화면) · switch · checkbox · radio · value (값 + 화살표) |
@@ -878,7 +894,11 @@ Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 �
 | 방 | 04 | TopNavigation(방) + 방 정보 카드(항목–값 줄, 직접 그림) + 멤버 카드(Avatar small) + 초대 카드(link-01) + 방 나가기 criticalSolid |
 | 회원탈퇴 | 05 | TopNavigation(회원탈퇴) + 탈퇴하면 이렇게 돼요 카드(번호 줄, 직접 그림) + BottomActionBar criticalSolid |
 | 확인 창 | 06~08 | 화면 위 딤 + AlertDialog double(로그아웃 · 방 나가기 · 회원탈퇴). 나가기·탈퇴 실행 버튼은 criticalSolid |
+| 방장 넘기기 · 회원탈퇴 (2026-12-06) | SET-05-003-1 · 003-2 | 방장이 삭제 안내 화면에서 탈퇴하기를 누르면 바로 BottomSheet(제목 "탈퇴하려면 방장을 넘겨주세요", MemberSelectRow 목록, double 취소 / 다음). 고르기 전 다음 disabled, 고르면 나머지 줄 disabled. 다음 → AlertDialog double("정말 탈퇴할까요?", 새 방장 이름 안내, 탈퇴하기 criticalSolid). 고르기 전·후 시트 높이가 같아요 |
+| 방장 넘기기 · 그룹 나가기 (2026-12-06) | SET-04-005-1 · 005-2 | 방장이 그룹 나가기를 누르면 같은 시트(제목 "나가려면 방장을 넘겨주세요"). 다음 → 기존 그룹 나가기 확인 Dialog(그림 포함)에 새 방장 이름 안내 |
 | 본인 확인 | 09 | 05 위 딤 + BottomSheet(그래버 · 캐릭터, Content 숨김) + double(취소 / Apple로 로그인 neutralSolid + apple) |
+
+- 방장 넘기기 규칙: 권한은 탈퇴·나가기가 끝날 때 넘어가요(중간에 취소하면 아무것도 바뀌지 않아요). 방장 혼자 남은 그룹은 시트 없이 바로 확인 창으로 가요. 한 사람은 그룹 하나의 방장이라고 봐요.
 
 **알람음 흐름 (design system test › 알림녹음 섹션, 2026-11-11 리디자인)** — 새로 그린 요소는 아직 컴포넌트가 아니에요(DESIGN.md › 컴포넌트가 없는 요소).
 
@@ -978,6 +998,7 @@ Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 �
 | ListRow 제목 옆에 도움말 버튼 자리가 없음 | 알람음 스위치 줄은 같은 토큰으로 직접 그렸어요(Receive Switch Row) | ListRow에 Show Help(help-circle 18 + 누르는 영역 44) |
 | 녹음·오디오·탭 전환 컴포넌트 없음 | Segmented Control, Recording Scrubber, Record Controls, Friend Avatars를 시안으로 그려 써요(등록 대기) | 정책(길이·개수·형식)이 정해지면 컴포넌트로 |
 | PhotoThumbnail 4:3 고정 | 3·4명 방은 홈 카드에서 사진 위아래가 많이 잘리는데 업로드 확인 썸네일은 4:3이라 잘림을 미리 볼 수 없어요. 카드 비율 썸네일 시안은 검토 중(개발 확인 필요) | 확정되면 PhotoThumbnail에 그리드 비율 변형 추가 |
-| ListRow Leading 22 고정 | 아이콘은 22로 맞지만 Avatar 52 같은 큰 요소는 넣을 수 없어요. 설정 프로필 줄은 같은 토큰으로 직접 그린 줄(예외) | Leading 크기 변형(icon 22 · avatar 52) 또는 Leading을 Slot으로 |
+| ListRow Leading 22 고정 | 아이콘은 22로 맞지만 Avatar 52 같은 큰 요소는 넣을 수 없어요. 설정 프로필 줄은 같은 토큰으로 직접 그린 줄(예외). 멤버 한 명 고르기는 MemberSelectRow | Leading 크기 변형(icon 22 · avatar 52) 또는 Leading을 Slot으로 |
+| Avatar 비활성 변형 없음 | MemberSelectRow disabled 안에서만 바탕 `bg/neutral/weak/disabled` + 실루엣 불투명도 40%로 덮어써요(40%는 토큰 없는 값) | Avatar에 State=disabled 추가, 흐림 정도 토큰 검토 |
 
 출처: Figma Kkokkio\_01\_Exploration › Components 페이지(섹션 01~11) 변수·스타일·컴포넌트 속성, test 페이지 디자인 시스템 변경\_v.05(2026-11-10 다시 읽음), [design-tokens.md](design-tokens.md), [naming-rules.md](naming-rules.md), Apple HIG, WCAG 2.2.
