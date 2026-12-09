@@ -22,7 +22,7 @@
 | | 일정 | [노션 일정](https://app.notion.com/p/3fffd36a5ae7802ebd83c9554c923d89) | | | 디자이너 | |
 | **디자인** | 화면 디자인 | [Figma › Design v.06](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration) | 예전 페이지 v.03–v.05 | 멈춤 | 디자이너 | 옛 화면은 페이지 복사 말고 Figma 버전 기록으로 남기기 |
 | | 디자인 시스템 | • [이 저장소 main](https://github.com/backtoooth/Kkokkio_design_system)<br>• [DESIGN.md](../DESIGN.md) | [컴포넌트 스펙 아티팩트](https://claude.ai/artifact/8ZxFYEee8WkZqe2PWbvWfn) | 참고용 | 디자이너 | |
-| | 용어·문구 | (예정) 용어집 `docs/glossary.md` | [UX 라이팅 스킬 용어집](../.claude/skills/kkokkio-ux-writing/references/glossary-and-examples.md) | 임시 | 디자이너 | 만들기 전까지는 아래 C 표가 기준 |
+| | 용어·문구 | [용어집](glossary.md) | [UX 라이팅 스킬](../.claude/skills/kkokkio-ux-writing/SKILL.md) | 참고용 | 디자이너 | • 용어를 바꿀 땐 결정 로그에 먼저<br>• 스킬은 용어집을 읽기만 함 |
 | **모션** | 모션 시스템 | (예정) [모션 저장소](https://github.com/backtoooth/kkokkio_motion) 글 문서 (값 표 + SwiftUI 코드) | • [노션 모션 핸드오프](https://app.notion.com/p/428fd36a5ae7800d80b4fa09530f2049) (영상)<br>• [노션 모션 토큰](https://app.notion.com/p/428fd36a5ae781daa13cc11222a3dddd)<br>• [v7 프로토타입](https://claude.ai/artifact/BWjqV85ut2kfgy6FooaUYM)<br>• [모션 목록](https://claude.ai/artifact/VHMB7bCE9aNw25TYajg26N) | 참고용 | 디자이너 | • AI가 읽고 구현하도록 값과 코드로 설명<br>• 영상은 느낌 확인용 |
 | | 캐릭터 애니메이션 | [riv 파일 구글 드라이브](https://drive.google.com/drive/folders/1uHt8ekh3S8qHEOxNDe168Myn2qtPHL0Z) | • Rive 에디터 작업본<br>• [모션 저장소](https://github.com/backtoooth/kkokkio_motion)<br>• 앱 안 파일 | 참고용 | 디자이너 | • 앱 안 파일 교체는 개발자<br>• 입력값·상태는 riv 파일 안이 기준 |
 | **개발** | 기능 동작·화면 규칙 | [개발 저장소 spec 문서](https://github.com/leejss/kkokkio-ios/blob/main/docs/spec.md) | [노션 기능 리스트](https://app.notion.com/p/406fd36a5ae780c79e4cf677af6bfb25) | 멈춤 (10/27 이후) | 개발자 | 고칠 게 있으면 개발자에게 요청 |
@@ -46,13 +46,10 @@
 
 ## C. 이름·표기 규칙
 
+파일·번호·기록의 이름 규칙이에요. 서비스·캐릭터·호칭·말투·그룹 같은 **용어**는 [용어집](glossary.md)에 있어요.
+
 | 대상 | 규칙 | 예시 | 상태 | 근거 |
 |---|---|---|---|---|
-| 서비스 이름 | • 꼬끼오<br>• Kkokkio | | 유효 | 결정 로그 D-01 |
-| 캐릭터 | • 꼬끼<br>• 파일명은 kkokki | `kk_kkokki_v04.riv` | 유효 | 결정 로그 D-03 |
-| 사용자 관계 호칭 | 친구 | | 유효 | 결정 로그 D-04 |
-| 꼬끼 말투 | 문장 끝 '~꼬' | | 유효 | 결정 로그 D-05 |
-| 모임 단위 | 그룹 ('방장'과 섞여 쓰임) | 그룹 나가기 | 확인 필요 | 결정 로그 D-13 |
 | Rive 파일 | `kk_대상_v두자리.riv` (온보딩만 하이픈) | `kk_mission_start_v01.riv` | 유효 | |
 | 화면 번호 | 영역-화면-상태 | • HOME-02-001<br>• SET-05-003 | 유효 | |
 | QA 이슈 | • DQA-번호<br>• 빌드는 '빌드16' | DQA-110 | 유효 | |
