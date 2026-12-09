@@ -38,7 +38,7 @@
 | 앱 빌드 | 1.0 (16) | TestFlight | 12/06 | 심사 제출 여부 |
 | Figma 기준 페이지 | Design v.06 | [Kkokkio_01_Exploration](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration) | 12/06 | 버전 기록 이름 저장 (예: `1.0 (16) · 심사제출`) |
 | 디자인 시스템 | • v.03<br>• 컴포넌트 48개<br>• [최근 변경](https://github.com/backtoooth/Kkokkio_design_system/commit/7794285) | [이 저장소 main](https://github.com/backtoooth/Kkokkio_design_system) | 12/09 | |
-| 모션 프로토타입 | v7 | [모션 저장소](https://github.com/backtoooth/kkokkio_motion/tree/claude/zealous-gates-9p788l) | 12/04 | 최종본(main)에 합치기 |
+| 모션 프로토타입 | v7 | [모션 저장소 main](https://github.com/backtoooth/kkokkio_motion) | 12/09 | |
 | 홈 꼬끼 | `kk_kkokki_v04.riv` (상태 0–4) | • [드라이브](https://drive.google.com/drive/folders/1uHt8ekh3S8qHEOxNDe168Myn2qtPHL0Z)<br>• 앱 사용 중 | 12/06 | |
 | 미션 시작 꼬끼 | `kk_mission_start_v01.riv` | • [드라이브](https://drive.google.com/drive/folders/1uHt8ekh3S8qHEOxNDe168Myn2qtPHL0Z)<br>• Rive 에디터<br>• 모션 저장소 | 12/04 | 앱 파일 `wake-mission-start.riv`와 같은 파일인지 |
 | 온보딩 꼬끼 | `kk-kkokki-onboarding-v02` | Rive 에디터 | 12/04 | 앱 온보딩의 Lottie 교체 계획 |
