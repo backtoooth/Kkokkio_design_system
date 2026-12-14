@@ -1061,7 +1061,7 @@ Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 �
 | TopNavigation에서 Show Back을 끄면 제목이 왼쪽 8에 붙음 | 녹음 화면은 Show Title을 끄고 ScreenTitle·본문으로 안내해요. 탭 첫 화면은 ListHeader large | Show Back=false일 때 제목 왼쪽을 global-gutter로 |
 | ListRow 제목 옆에 도움말 버튼 자리가 없음 | 알람음 스위치 줄은 같은 토큰으로 직접 그렸어요(Receive Switch Row) | ListRow에 Show Help(help-circle 18 + 누르는 영역 44) |
 | 녹음·오디오·탭 전환 컴포넌트 없음 | Segmented Control, Recording Scrubber, Record Controls, Friend Avatars를 시안으로 그려 써요(등록 대기) | 정책(길이·개수·형식)이 정해지면 컴포넌트로 |
-| PhotoThumbnail 4:3 고정 | 3·4명 방은 홈 카드에서 사진 위아래가 많이 잘리는데 업로드 확인 썸네일은 4:3이라 잘림을 미리 볼 수 없어요. 카드 비율 썸네일 시안은 검토 중(개발 확인 필요) | 확정되면 PhotoThumbnail에 그리드 비율 변형 추가 |
+| PhotoThumbnail 4:3 고정 | 3·4명 방은 홈 카드에서 사진 위아래가 많이 잘리는데 업로드 확인 썸네일은 4:3이라 잘림을 미리 볼 수 없어요. 홈 카드는 가로로 길게 잘린 그대로 써요(D-42, 2026-12-14) | 카드 비율 썸네일은 만들지 않기로 함 |
 | ListRow Leading 22 고정 | 아이콘은 22로 맞지만 Avatar 52 같은 큰 요소는 넣을 수 없어요. 설정 프로필 줄은 같은 토큰으로 직접 그린 줄(예외). 멤버 한 명 고르기는 MemberSelectRow | Leading 크기 변형(icon 22 · avatar 52) 또는 Leading을 Slot으로 |
 | Avatar 비활성 변형 없음 | MemberSelectRow disabled 안에서만 바탕 `bg/neutral/weak/disabled` + 실루엣 불투명도 40%로 덮어써요(40%는 토큰 없는 값) | Avatar에 State=disabled 추가, 흐림 정도 토큰 검토 |
 | SelectBoxGroup 최대 6개 · MenuList 최대 3줄 | 신고 이유는 5개, 사진 메뉴는 2줄로 맞아요. 더 필요하면 먼저 물어봐요 | 항목 수 Boolean 추가 또는 Slot |
