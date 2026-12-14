@@ -594,16 +594,6 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 - 구성: Profile(Avatar 24, `radius/full`, 바탕 `bg/neutral/muted`) + 이름 + 버튼. 안쪽 위아래 14·좌우 16, 사이 12.
 - **반례:** 멤버 한 명 고르기에 씀(→ MemberSelectRow) · 다음 화면으로 넘어가는 줄에 씀(→ ListRow chevron).
 
---- | --- | --- |
-| Trailing | Variant | **none** · chevron (다음 화면) · switch · checkbox · radio · value (값 + 화살표) |
-| State | Variant | **enabled** · pressed · disabled |
-| Leading | Instance swap | **Checkbox** (box · 선택 안 됨). 바꾸기 목록에 Checkbox가 있어요. 아이콘으로도 바꿀 수 있어요. 안의 Checkbox는 노출돼 있어 Checked를 밖에서 바꿔요 |
-| Show Leading | Boolean | **true** |
-| Title · Description · Value | Text | Value는 Trailing=value에서만 보임 |
-| Show Description | Boolean | **false** |
-
-- **반례:** 항목–값 줄("기상시간 · 오전 7:00")에 Trailing=value를 써서 화살표가 생김 → 7장 한계 참고.
-
 ---
 
 ### 06 Presentation · 떠 있는 판
@@ -640,7 +630,6 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | 안쪽 ActionButton | 노출됨 |
 
 - 아이콘은 계정 정지처럼 사용자가 꼭 알아야 하는 경고에만 켜요.
-- 확인 필요: double 변형의 Icon 인스턴스가 비어 있어요(single은 정상). 고치기 전까지 아이콘이 필요하면 single을 써요(7장).
 
 #### Dialog
 
@@ -1076,7 +1065,6 @@ Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 �
 | ListRow Leading 22 고정 | 아이콘은 22로 맞지만 Avatar 52 같은 큰 요소는 넣을 수 없어요. 설정 프로필 줄은 같은 토큰으로 직접 그린 줄(예외). 멤버 한 명 고르기는 MemberSelectRow | Leading 크기 변형(icon 22 · avatar 52) 또는 Leading을 Slot으로 |
 | Avatar 비활성 변형 없음 | MemberSelectRow disabled 안에서만 바탕 `bg/neutral/weak/disabled` + 실루엣 불투명도 40%로 덮어써요(40%는 토큰 없는 값) | Avatar에 State=disabled 추가, 흐림 정도 토큰 검토 |
 | SelectBoxGroup 최대 6개 · MenuList 최대 3줄 | 신고 이유는 5개, 사진 메뉴는 2줄로 맞아요. 더 필요하면 먼저 물어봐요 | 항목 수 Boolean 추가 또는 Slot |
-| AlertDialog double의 Icon 인스턴스가 비어 있음 | 아이콘이 필요한 확인 창은 single로 그려요 | double 변형의 Icon 다시 연결 |
 | 인증 사진 full 상단(⋯ · 닫기) 컴포넌트 없음 | 아이콘 팩 아이콘 + 44 영역으로 직접 그렸어요 | 사진 보기 상단 바 컴포넌트 |
 
 출처: Figma Kkokkio\_01\_Exploration › Components 페이지(섹션 01~11) 변수·스타일·컴포넌트 속성, test 페이지 디자인 시스템 변경\_v.05(2026-11-10 다시 읽음), [design-tokens.md](design-tokens.md), [naming-rules.md](naming-rules.md), Apple HIG, WCAG 2.2.
