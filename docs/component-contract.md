@@ -212,10 +212,10 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | 섹션 | 컴포넌트 |
 | --- | --- |
 | 01 Actions · 버튼 | ActionButton, BottomActionBar |
-| 02 Selection · 고르기 | Checkbox, Radio, Switch, Chip, WeekdayToggle, SelectBox, RadioBox |
+| 02 Selection · 고르기 | Checkbox, Radio, Switch, Chip, WeekdayToggle, SelectBox, SelectBoxGroup, RadioBox |
 | 03 Input · 입력 | TextField, HeroTextField, QuantityPicker, Slider |
 | 04 Navigation · 이동 | StepIndicator, StepNavigation, TopNavigation, BottomNavigationItem, BottomNavigation |
-| 05 Layout · 목록·구분 | Divider, ListHeader, ListRow, ListGroup, MemberSelectRow |
+| 05 Layout · 목록·구분 | Divider, ListHeader, ListRow, ListGroup, MemberSelectRow, MenuRow, MenuList, UserRow |
 | 06 Presentation · 떠 있는 판 | Grabber, BottomSheet, AlertDialog, Dialog |
 | 07 Communication · 알림·안내 | NotificationBadge, Toast, Snackbar, Banner, Callout, Tooltip, HelpBubble |
 | 08 Status · 진행·로딩 | Loader, ProgressBar, Skeleton |
@@ -326,15 +326,31 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 
 #### SelectBox
 
-**언제 쓰나:** 큰 옵션 목록에서 하나를 고를 때(방 이름 후보, 미션). 최소 높이 72, 폭 FILL. 목록은 화면에서 자동 레이아웃으로 쌓아요(간격 16).
+**언제 쓰나:** 옵션 목록에서 하나를 고를 때. md는 화면의 큰 목록(방 이름 후보, 미션), sm은 바텀시트 안 짧은 목록(신고 이유). 폭 FILL. md 목록은 화면에서 자동 레이아웃으로 쌓아요(간격 16), sm 목록은 SelectBoxGroup을 써요.
 
 | 속성 | 값 |
 | --- | --- |
-| Selected | **false** · true (선택 시 체크) |
+| Size | **md** (최소 366×72, 안쪽 위아래 16·좌우 28, 글자 `text-style/body/lg`, 선택 시 `t6-semibold`) · sm (최소 334×52 `dimension/x13`, 안쪽 위아래 14·좌우 16, 글자 `text-style/body/sm`, 선택 시 `t4-semibold`, 선택 안 됨 테두리 `stroke/neutral/subtle`) |
+| Selected | **false** · true (선택 시 체크, 바탕 `bg/brand/weak/selected` + 테두리 `stroke/brand/weak/selected` 2) |
 | State | **enabled** · pressed |
 | Label | Text (길면 줄바꿈) |
 
-- **반례:** "직접 입력하기"를 SelectBox 안에 입력칸으로 바꿈 → TextField를 따로 씀.
+- 모서리 `radius/r3`. 테두리는 레이아웃에서 빠져서 선택해도 글자가 움직이지 않아요.
+- sm은 2026-12-10 따로 만든 세트를 원래 SelectBox 세트에 Size로 합쳤어요. 합칠 때 화면 인스턴스 16개의 글자는 그대로 남겼어요.
+- **반례:** "직접 입력하기"를 SelectBox 안에 입력칸으로 바꿈 → TextField를 따로 씀 · 시트 안에 md를 씀(→ sm).
+
+#### SelectBoxGroup
+
+**언제 쓰나:** 바텀시트 안에서 짧은 이유 하나를 고를 때(첫 사용처는 신고 이유). SelectBox sm을 세로로 쌓은 묶음. 폭 334, 화면에서는 FILL. 고르면 바로 다음 단계로 넘어가요.
+
+| 속성 | 종류 | 값 |
+| --- | --- | --- |
+| Show Item 3 · 4 · 5 | Boolean | **true** |
+| Show Item 6 | Boolean | **false** |
+| 안쪽 SelectBox | 노출됨 | Label · Selected · State |
+
+- 항목은 최소 2개, 최대 6개(1·2번은 항상 보여요). 항목 사이 10(`dimension/x2_5`).
+- **반례:** 7개 이상 이유를 넣으려고 묶음을 복제함(→ 7장) · 화면의 큰 목록에 씀(→ SelectBox md).
 
 #### RadioBox
 
@@ -537,15 +553,46 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 - 사진 아바타(Type=image)는 아직 없어요. 안쪽 Avatar를 노출하면 disabled 덮어쓰기가 풀릴 수 있어 정책이 정해지면 추가해요.
 - **반례:** 여러 명을 고르는 목록에 씀(→ ListRow + checkbox) · 다음 화면으로 넘어가는 줄에 씀(→ ListRow chevron) · ListGroup 카드 안에 넣음.
 
---- | --- | --- |
-| Trailing | Variant | **none** · chevron (다음 화면) · switch · checkbox · radio · value (값 + 화살표) |
-| State | Variant | **enabled** · pressed · disabled |
-| Leading | Instance swap | **Checkbox** (box · 선택 안 됨). 바꾸기 목록에 Checkbox가 있어요. 아이콘으로도 바꿀 수 있어요. 안의 Checkbox는 노출돼 있어 Checked를 밖에서 바꿔요 |
-| Show Leading | Boolean | **true** |
-| Title · Description · Value | Text | Value는 Trailing=value에서만 보임 |
-| Show Description | Boolean | **false** |
+#### MenuRow
 
-- **반례:** 항목–값 줄("기상시간 · 오전 7:00")에 Trailing=value를 써서 화살표가 생김 → 7장 한계 참고.
+**언제 쓰나:** 바텀시트 안 행동 메뉴 한 줄(신고하기, 차단, 사진 삭제). 누르면 바로 그 행동의 다음 단계로 가요. 기본 338×50, 화면에서는 FILL. 보통 MenuList로 묶어 써요.
+
+| 속성 | 종류 | 값 |
+| --- | --- | --- |
+| Tone | Variant | **default** (`fg/neutral/default`) · critical (`fg/critical/default`, 차단·삭제처럼 되돌리기 어려운 행동) |
+| State | Variant | **enabled** · pressed (바탕 `bg/transparent/default/pressed`, `radius/r2`) |
+| Title | Text | 행동 이름 (`text-style/body/sm`) |
+| Leading | Instance swap | 아이콘 팩 아이콘 22(`dimension/x5_5`), 선 굵기 2, 색은 Title과 같은 토큰 |
+
+- 아이콘–글자 사이 `dimension/x3`. enabled는 안쪽 위아래 14·좌우 0이라 글자가 시트 제목과 왼쪽 끝을 맞추고, pressed는 좌우 16을 넣어 눌린 바탕이 글자 바깥으로 보여요.
+- **반례:** 설정 목록에 씀(→ ListRow + ListGroup) · 다음 화면으로 넘어가는 화살표를 붙임.
+
+#### MenuList
+
+**언제 쓰나:** MenuRow 2~3줄을 묶은 시트 메뉴(남의 사진: 신고하기 · 차단, 내 사진: 사진 삭제). 기본 338×100, 줄 사이 간격 없음.
+
+| 속성 | 종류 | 값 |
+| --- | --- | --- |
+| Show Row 2 | Boolean | **true** (기본 Tone=critical) |
+| Show Row 3 | Boolean | **false** |
+| 안쪽 MenuRow | 노출됨 | Title · Tone · Leading |
+
+- 설정 화면 목록은 ListGroup을 써요. 4줄 이상이 필요하면 먼저 물어봐요(7장).
+- **반례:** 줄 사이에 Divider를 넣음 · MenuList를 두 개 겹쳐 4줄 이상을 만듦.
+
+#### UserRow
+
+**언제 쓰나:** 사람 한 명 + 오른쪽 작은 버튼 줄(첫 사용처는 차단한 사용자 목록의 해제). 기본 366×60, 화면에서는 FILL.
+
+| 속성 | 종류 | 값 |
+| --- | --- | --- |
+| Name | Text | 이름 (`text-style/body/sm`) |
+| Show Action | Boolean | **true** |
+| State | Variant | **enabled** · pressed (바탕 `bg/transparent/default/pressed`) |
+| 안쪽 ActionButton | 노출됨 | 라벨(예: 해제). 높이 32(`dimension/x8`), 바탕 `bg/neutral/weak`, 글자 `t3-bold` `fg/neutral/muted` |
+
+- 구성: Profile(Avatar 24, `radius/full`, 바탕 `bg/neutral/muted`) + 이름 + 버튼. 안쪽 위아래 14·좌우 16, 사이 12.
+- **반례:** 멤버 한 명 고르기에 씀(→ MemberSelectRow) · 다음 화면으로 넘어가는 줄에 씀(→ ListRow chevron).
 
 ---
 
@@ -578,7 +625,11 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 | Actions | **double** · single |
 | Title · Description | Text |
 | Show Description | **true** · false (끄면 제목만) |
+| Show Icon | **false** · true (제목 위 가운데 아이콘 48 `dimension/x12`, `fg/critical/default`) |
+| Icon | Instance swap (기본: `exclamation-fill`) |
 | 안쪽 ActionButton | 노출됨 |
+
+- 아이콘은 계정 정지처럼 사용자가 꼭 알아야 하는 경고에만 켜요.
 
 #### Dialog
 
@@ -660,10 +711,10 @@ Primitive 글자 스타일 `text-style/t{1–14}-{regular|medium|semibold|bold}`
 
 | 속성 | 종류 | 값 |
 | --- | --- | --- |
-| Status | Variant | **waiting** (눈 뜬 얼굴) · done (인증 사진) · missed (놀라 넘어진 얼굴) · off (자는 얼굴) · empty (빈자리, + 눌러 초대) |
+| Status | Variant | **waiting** (눈 뜬 얼굴) · done (인증 사진) · missed (놀라 넘어진 얼굴) · off (자는 얼굴) · empty (빈자리, + 눌러 초대) · disabled (차단한 멤버: empty 무늬를 흑백으로 + 바탕 `bg/neutral/weak/disabled` + 이름, + 버튼 없음) · deleted (인증은 했지만 사진을 지운 멤버: 일러스트 + 이름 + 시각) |
 | Size | Variant | **regular** (2~4명) · compact (5~8명, 187×138.5, 일러스트 2배 확대) |
 | Name | Text | 1줄, 길면 줄임표 |
-| Time | Text | done에서만, "07:05" |
+| Time | Text | done · deleted에서, "07:05" |
 | Photo | Slot | done에서만, 꽉 채워 자름 |
 | Invite Label | Text | empty에서만 |
 
@@ -900,6 +951,19 @@ Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 �
 
 - 방장 넘기기 규칙: 권한은 탈퇴·나가기가 끝날 때 넘어가요(중간에 취소하면 아무것도 바뀌지 않아요). 방장 혼자 남은 그룹은 시트 없이 바로 확인 창으로 가요. 한 사람은 그룹 하나의 방장이라고 봐요.
 
+**신고 · 차단 · 사진 삭제 흐름 (Design v.06 › 신고 플로우 섹션, 2026-12-14)** — 시트는 뒤 화면 위에 그렸어요.
+
+| 화면 | 번호 | 구성 |
+| --- | --- | --- |
+| 인증 사진 메뉴 | HOME-06-001~003 | 인증 사진 full 상단 ⋯(또는 길게 누르기) → 남의 사진은 MenuList(신고하기 · 차단 critical) 시트, 내 사진은 MenuList(사진 삭제 critical) 시트. 시트 머리에 사진 주인 이름. 길게 누르기만으로는 심사에서 거절될 수 있어 ⋯ 진입점을 함께 둬요 |
+| 신고 | RPT-01-001~006 | BottomSheet(제목 "이 사용자를 신고할까요?") + SelectBoxGroup(욕설이나 괴롭힘 · 성적인 내용 · 듣기 힘든 녹음 · 동의 없는 촬영·녹음 · 기타). 고르면 바로 확인 단계로. 기타는 입력(선택 사항, 글자 수 제한 ○○자 미정) |
+| 차단 | BLK-01 | 차단 확인 → 홈. 차단한 멤버 카드는 MemberCard Status=disabled |
+| 차단한 사용자 | BLK-02-001~005 | UserRow 목록(버튼 해제) → AlertDialog("차단을 해제할까요?", 해제) → Toast("차단을 해제했어요"). 하단 안내 "차단을 해제하면 그 사람의…". 아무도 없으면 기록 화면의 빈 화면과 같은 Empty State(제목 "차단한 사용자가 없어요"만) |
+| 계정 정지 | RPT-02 | AlertDialog Show Icon=true(`exclamation-fill`) |
+| 사진 삭제 | DEL-01 | 삭제 확인 → 홈. 지운 사람 카드는 MemberCard Status=deleted(시각은 남음) |
+
+- 메뉴에서 시작한 행동이 끝나면 홈으로 돌아와 Toast로 알려요.
+
 **알람음 흐름 (design system test › 알림녹음 섹션, 2026-11-11 리디자인)** — 새로 그린 요소는 아직 컴포넌트가 아니에요(DESIGN.md › 컴포넌트가 없는 요소).
 
 | 화면 | 번호 | 구성 |
@@ -1000,5 +1064,7 @@ Figma test 페이지 › **디자인 시스템 변경\_v.05** 화면이 정상 �
 | PhotoThumbnail 4:3 고정 | 3·4명 방은 홈 카드에서 사진 위아래가 많이 잘리는데 업로드 확인 썸네일은 4:3이라 잘림을 미리 볼 수 없어요. 카드 비율 썸네일 시안은 검토 중(개발 확인 필요) | 확정되면 PhotoThumbnail에 그리드 비율 변형 추가 |
 | ListRow Leading 22 고정 | 아이콘은 22로 맞지만 Avatar 52 같은 큰 요소는 넣을 수 없어요. 설정 프로필 줄은 같은 토큰으로 직접 그린 줄(예외). 멤버 한 명 고르기는 MemberSelectRow | Leading 크기 변형(icon 22 · avatar 52) 또는 Leading을 Slot으로 |
 | Avatar 비활성 변형 없음 | MemberSelectRow disabled 안에서만 바탕 `bg/neutral/weak/disabled` + 실루엣 불투명도 40%로 덮어써요(40%는 토큰 없는 값) | Avatar에 State=disabled 추가, 흐림 정도 토큰 검토 |
+| SelectBoxGroup 최대 6개 · MenuList 최대 3줄 | 신고 이유는 5개, 사진 메뉴는 2줄로 맞아요. 더 필요하면 먼저 물어봐요 | 항목 수 Boolean 추가 또는 Slot |
+| 인증 사진 full 상단(⋯ · 닫기) 컴포넌트 없음 | 아이콘 팩 아이콘 + 44 영역으로 직접 그렸어요 | 사진 보기 상단 바 컴포넌트 |
 
 출처: Figma Kkokkio\_01\_Exploration › Components 페이지(섹션 01~11) 변수·스타일·컴포넌트 속성, test 페이지 디자인 시스템 변경\_v.05(2026-11-10 다시 읽음), [design-tokens.md](design-tokens.md), [naming-rules.md](naming-rules.md), Apple HIG, WCAG 2.2.

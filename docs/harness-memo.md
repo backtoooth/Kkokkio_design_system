@@ -211,3 +211,14 @@
 - Checkbox box 선택 안 됨 disabled 테두리가 enabled보다 진해서 `stroke/neutral/default/disabled`로 고쳤어요. 이 변형을 쓰던 곳은 방장 넘기기 시트뿐이었어요
 - 미리보기 주의: 복제한 시트의 문구를 바꾼 직후 스크린샷이 예전 문구로 나온 적이 있어요. 노드 값을 직접 읽어 확인해요
 
+## 19. 신고 · 차단 · 사진 삭제 흐름과 시트 메뉴 컴포넌트 (2026-12-09~14, Design v.06 › 신고 플로우)
+
+- 신고(RPT-01·02), 차단(BLK-01·02), 사진 삭제(DEL-01) 흐름을 다듬고, 인증 사진 full(HOME-06-001)에 ⋯ 진입점을 더해 ⑤ 인증 사진 메뉴 흐름(HOME-06-001~003)을 만들었어요. 길게 누르기만 있으면 심사에서 거절될 수 있다는 의견 때문이에요
+- 시트 안에서 쓰는 SelectBox sm · SelectBoxGroup · MenuRow · MenuList · UserRow를 섹션에서 만들어 시안으로 확인한 뒤 Components 페이지(02 Selection, 05 Layout)로 옮겼어요. 옮겨도 인스턴스 수는 그대로였어요
+- SelectBox sm은 따로 만든 세트를 원래 SelectBox 세트에 Size로 합쳤어요. 화면 인스턴스 16개의 글자를 그대로 남겼어요. 세트는 가로 줄바꿈 배치로 바꿔 아래 RadioBox와 겹치지 않게 했어요
+- MemberCard에 deleted(사진을 지운 멤버, 시각 표시)를 추가하고, disabled를 empty 무늬 흑백(채도 −1) + `bg/neutral/weak/disabled`로 바꿨어요. 처음에 waiting 그림으로 잘못 만들었다가 지시대로 고쳤어요
+- 문구: 신고 시트 제목 "이 사용자를 신고할까요?", 이유 "듣기 힘든 녹음", 차단 해제는 "해제"로 통일("차단을 해제할까요?", "차단을 해제했어요")
+- 예외: 이 섹션은 시트 뒤에 배경 화면을 그렸어요(18장 방식과 다름) · 흐름 화살표·라벨은 파일에 이미 있던 보라색 원색을 따랐어요(토큰 아님) · BLK-02-005 빈 화면은 설명 없이 제목만
+- HOME-06-001 닫기 아이콘 선 굵기가 1.5여서 2로 맞췄어요. ⋯와 닫기는 Actions 묶음으로 오른쪽에 붙였어요(SPACE_BETWEEN 헤더에서 X가 가운데로 밀리는 것을 막음)
+- AlertDialog double 변형의 Icon 인스턴스가 비어 있던 것을 고쳤어요(재설정 후 48 크기와 `fg/critical/default` 다시 연결, 2026-12-14). single과 같은 모양이에요
+- component-contract 05 Layout에 남아 있던 ListRow 표 조각(MemberSelectRow 뒤)을 지웠어요
