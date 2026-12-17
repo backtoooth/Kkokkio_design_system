@@ -19,6 +19,7 @@
 |---|---|---|---|---|---|---|
 | **기획·결정** | 정해진 결정 | [결정 로그](decision-log.md) | | | 디자이너 | 결정마다 고칠 문서를 결정 로그에 표시 |
 | | 정책 미정 안건 | [개발 저장소 policy 문서 안건 표](https://github.com/leejss/kkokkio-ios/blob/main/docs/policy.md) | [노션 정책 확인 필요 목록](https://app.notion.com/p/41efd36a5ae78139b523d8d7e86529c7) | 멈춤 | 개발자 | 결정 로그 D-20 (2026-12-14) |
+| | 출시 후 운영 목표·지표 | [운영 목표](operating-goals.md) | [개발 저장소 AnalyticsService (이벤트 이름)](https://github.com/leejss/kkokkio-ios) | 참고용 | 확인 필요 | • 초안 (2026-12-17)<br>• 이벤트 이름의 원본은 개발 저장소 |
 | | 일정 | [노션 일정](https://app.notion.com/p/3fffd36a5ae7802ebd83c9554c923d89) | | | 디자이너 | |
 | **디자인** | 화면 디자인 | [Figma › Design v.07](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration) | • 예전 페이지 v.03–v.05<br>• [신고·차단 프로토타입](https://claude.ai/artifact/9fBRWKFkc2Q3qVTLCVPgyF) | • 멈춤 (예전 페이지)<br>• 참고용 (프로토타입) | 디자이너 | 옛 화면은 페이지 복사 말고 Figma 버전 기록으로 남기기 |
 | | 디자인 시스템 | • [이 저장소 main](https://github.com/backtoooth/Kkokkio_design_system)<br>• [DESIGN.md](../DESIGN.md) | [컴포넌트 스펙 아티팩트](https://claude.ai/artifact/8ZxFYEee8WkZqe2PWbvWfn) | 참고용 | 디자이너 | |
