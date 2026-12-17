@@ -19,10 +19,11 @@
 |---|---|---|---|---|---|---|
 | **기획·결정** | 정해진 결정 | [결정 로그](decision-log.md) | | | 디자이너 | 결정마다 고칠 문서를 결정 로그에 표시 |
 | | 정책 미정 안건 | [개발 저장소 policy 문서 안건 표](https://github.com/leejss/kkokkio-ios/blob/main/docs/policy.md) | [노션 정책 확인 필요 목록](https://app.notion.com/p/41efd36a5ae78139b523d8d7e86529c7) | 멈춤 | 개발자 | 결정 로그 D-20 (2026-12-14) |
+| | 출시 후 운영 목표·지표 | [운영 목표](operating-goals.md) | [개발 저장소 AnalyticsService (이벤트 이름)](https://github.com/leejss/kkokkio-ios) | 참고용 | 확인 필요 | • 초안 (2026-12-17)<br>• 이벤트 이름의 원본은 개발 저장소 |
 | | 일정 | [노션 일정](https://app.notion.com/p/3fffd36a5ae7802ebd83c9554c923d89) | | | 디자이너 | |
 | **디자인** | 화면 디자인 | [Figma › Design v.07](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration) | • 예전 페이지 v.03–v.05<br>• [신고·차단 프로토타입](https://claude.ai/artifact/9fBRWKFkc2Q3qVTLCVPgyF) | • 멈춤 (예전 페이지)<br>• 참고용 (프로토타입) | 디자이너 | 옛 화면은 페이지 복사 말고 Figma 버전 기록으로 남기기 |
 | | 디자인 시스템 | • [이 저장소 main](https://github.com/backtoooth/Kkokkio_design_system)<br>• [DESIGN.md](../DESIGN.md) | [컴포넌트 스펙 아티팩트](https://claude.ai/artifact/8ZxFYEee8WkZqe2PWbvWfn) | 참고용 | 디자이너 | |
-| | 홍보 방향 | [홍보 방향](promotion.md) | | | 디자이너 | • 타겟·메시지·채널(웹사이트 등)<br>• 채널마다 다시 적지 않고 이 문서 링크<br>• 결정 로그 D-48~D-50 |
+| | 홍보 방향 | [홍보 방향](promotion.md) | | | 디자이너 | • 타겟·메시지·채널(웹사이트 등)<br>• 채널마다 다시 적지 않고 이 문서 링크<br>• 결정 로그 D-49~D-53 |
 | | 용어·문구 | [용어집](glossary.md) | [UX 라이팅 스킬](../.claude/skills/kkokkio-ux-writing/SKILL.md) | 참고용 | 디자이너 | • 용어를 바꿀 땐 결정 로그에 먼저<br>• 스킬은 용어집을 읽기만 함 |
 | **모션** | 모션 시스템 | (예정) [모션 저장소](https://github.com/backtoooth/kkokkio_motion) 글 문서 (값 표 + SwiftUI 코드) | • [노션 모션 핸드오프](https://app.notion.com/p/428fd36a5ae7800d80b4fa09530f2049) (영상)<br>• [노션 모션 토큰](https://app.notion.com/p/428fd36a5ae781daa13cc11222a3dddd)<br>• [v7 프로토타입](https://claude.ai/artifact/BWjqV85ut2kfgy6FooaUYM)<br>• [모션 목록](https://claude.ai/artifact/VHMB7bCE9aNw25TYajg26N) | 참고용 | 디자이너 | • AI가 읽고 구현하도록 값과 코드로 설명<br>• 영상은 느낌 확인용 |
 | | 캐릭터 애니메이션 | [riv 파일 구글 드라이브](https://drive.google.com/drive/folders/1uHt8ekh3S8qHEOxNDe168Myn2qtPHL0Z) | • Rive 에디터 작업본<br>• [모션 저장소](https://github.com/backtoooth/kkokkio_motion)<br>• 앱 안 파일 | 참고용 | 디자이너 | • 앱 안 파일 교체는 개발자<br>• 입력값·상태는 riv 파일 안이 기준 |
@@ -37,7 +38,7 @@
 
 | 대상 | 현재 기준 | 위치 | 마지막 확인 | 확인 필요 |
 |---|---|---|---|---|
-| 앱 빌드 | • 꼬끼오DEV 1.0 (29)<br>• 꼬끼오 1.0 (7)<br>• 첫 심사 1.0 (16)은 신고·차단 기능이 없어 반려 | • TestFlight<br>• App Store Connect | 12/14 | 재제출 때 실제 기기 영상과 답변(앱 목적·사용법·테스트 계정 2개 이상·외부 서비스·지역 차이·인앱 결제 없음)을 Resolution Center와 심사 메모에 같이 넣기 |
+| 앱 빌드 | • **꼬끼오 1.0 (7)**: 2026-12-16 App Store 심사 통과·출시<br>• 꼬끼오DEV 1.0 (29)<br>• 첫 심사 1.0 (16)은 신고·차단 기능이 없어 반려 | • App Store<br>• TestFlight<br>• App Store Connect | 12/17 | |
 | Figma 기준 페이지 | • Design v.07<br>• 버전 기록 `꼬끼오 DEV 1.0(29) / 꼬끼오 1.0(7) 2차 심사제출` | [Kkokkio](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio) | 12/14 | • 신고·차단 화면은 [신고 플로우 섹션](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio?node-id=2227-18696)에 있음 (RPT·BLK·DEL, 사진 메뉴 HOME-06)<br>• 내 사진 삭제 메뉴는 [HOME-06-003](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio?node-id=2302-11510)과 [HOME-06-004](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio?node-id=2306-11554) 두 화면 (12/14 HOME-06-002에서 번호 바꿈) |
 | 디자인 시스템 | • v.03<br>• 컴포넌트 48개<br>• [최근 변경](https://github.com/backtoooth/Kkokkio_design_system/commit/7794285) | [이 저장소 main](https://github.com/backtoooth/Kkokkio_design_system) | 12/09 | |
 | 모션 프로토타입 | v7 | [모션 저장소 main](https://github.com/backtoooth/kkokkio_motion) | 12/09 | |
