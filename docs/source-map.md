@@ -36,7 +36,7 @@
 
 | 대상 | 현재 기준 | 위치 | 마지막 확인 | 확인 필요 |
 |---|---|---|---|---|
-| 앱 빌드 | • 꼬끼오DEV 1.0 (29)<br>• 꼬끼오 1.0 (7)<br>• 첫 심사 1.0 (16)은 신고·차단 기능이 없어 반려 | • TestFlight<br>• App Store Connect | 12/14 | 재제출 때 실제 기기 영상과 답변(앱 목적·사용법·테스트 계정 2개 이상·외부 서비스·지역 차이·인앱 결제 없음)을 Resolution Center와 심사 메모에 같이 넣기 |
+| 앱 빌드 | • **꼬끼오 1.0 (7)**: 2026-12-16 App Store 심사 통과·출시<br>• 꼬끼오DEV 1.0 (29)<br>• 첫 심사 1.0 (16)은 신고·차단 기능이 없어 반려 | • App Store<br>• TestFlight<br>• App Store Connect | 12/17 | |
 | Figma 기준 페이지 | • Design v.07<br>• 버전 기록 `꼬끼오 DEV 1.0(29) / 꼬끼오 1.0(7) 2차 심사제출` | [Kkokkio](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio) | 12/14 | • 신고·차단 화면은 [신고 플로우 섹션](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio?node-id=2227-18696)에 있음 (RPT·BLK·DEL, 사진 메뉴 HOME-06)<br>• 내 사진 삭제 메뉴는 [HOME-06-003](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio?node-id=2302-11510)과 [HOME-06-004](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio?node-id=2306-11554) 두 화면 (12/14 HOME-06-002에서 번호 바꿈) |
 | 디자인 시스템 | • v.03<br>• 컴포넌트 48개<br>• [최근 변경](https://github.com/backtoooth/Kkokkio_design_system/commit/7794285) | [이 저장소 main](https://github.com/backtoooth/Kkokkio_design_system) | 12/09 | |
 | 모션 프로토타입 | v7 | [모션 저장소 main](https://github.com/backtoooth/kkokkio_motion) | 12/09 | |
