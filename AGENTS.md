@@ -27,7 +27,7 @@ AI(Claude, Codex 등)가 이 저장소에서 일할 때 가장 먼저 읽는 파
 
 ## 이름 규칙
 
-화면 번호, Rive 파일, QA 이슈, Figma 버전 저장, 커밋 메시지 규칙은 [원본 지도 C 표](docs/source-map.md#c-이름표기-규칙)를 따라요.
+화면 번호, Rive 파일, GitHub 이슈, Figma 버전 저장, 커밋 메시지, 브랜치 이름 규칙은 [원본 지도 C 표](docs/source-map.md#c-이름표기-규칙)를 따라요.
 
 ## 작업 끝날 때 점검
 
