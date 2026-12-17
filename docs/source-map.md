@@ -28,6 +28,7 @@
 | **개발** | 기능 동작·화면 규칙 | [개발 저장소 spec 문서](https://github.com/leejss/kkokkio-ios/blob/main/docs/spec.md) | [노션 기능 리스트](https://app.notion.com/p/406fd36a5ae780c79e4cf677af6bfb25) | 멈춤 (10/27 이후) | 개발자 | 고칠 게 있으면 개발자에게 요청 |
 | | 서버·환경 설정 | [개발 저장소 infrastructure 문서](https://github.com/leejss/kkokkio-ios/blob/main/docs/infrastructure.md) | | | 개발자 | 비밀번호·키는 비밀번호 관리 도구에만 |
 | **검수** | 디자인 QA | (예정) 구글 시트 | • [노션 디자인 QA 이슈 로그](https://app.notion.com/p/42afd36a5ae781c388faccf8f514629b)<br>• [노션 화면별 디자인 QA](https://app.notion.com/p/42afd36a5ae78161a1f4de3e0e681925)<br>• [개발 저장소 design-qa 화면 매핑](https://github.com/leejss/kkokkio-ios/blob/main/docs/design-qa.md) | • 임시 (노션 2개)<br>• 참고용 (design-qa) | 디자이너 | • 기록은 디자이너, 고치는 건 개발자<br>• 시트로 옮긴 날부터 노션은 멈춤 |
+| | 버그·요청 이슈 | [leejss/kkokkio-docs 이슈](https://github.com/leejss/kkokkio-docs/issues) | • [이슈 템플릿](https://github.com/leejss/kkokkio-docs/blob/main/.github/ISSUE_TEMPLATE/bug_report.md)<br>• [이슈 등록 스킬](../.claude/skills/kkokkio-issue/SKILL.md) | 참고용 | 확인 필요 | • 등록은 누구나, 고치는 건 개발자<br>• 본문 칸은 템플릿이 원본, 스킬은 읽기만 함<br>• 결정 로그 D-45 |
 
 ## B. 현재 버전표
 
@@ -53,6 +54,7 @@
 | Rive 파일 | `kk_대상_v두자리.riv` (온보딩만 하이픈) | `kk_mission_start_v01.riv` | 유효 | |
 | 화면 번호 | 영역-화면-상태 | • HOME-02-001<br>• SET-05-003 | 유효 | |
 | QA 이슈 | • DQA-번호<br>• 빌드는 '빌드16' | DQA-110 | 유효 | |
+| GitHub 이슈 | • 제목: `[기능 이름] 어디서 무엇이 안 되는지`<br>• 종류는 라벨(`bug` 등)로 구분<br>• DQA-번호는 붙이지 않음 | [초대 링크] 앱 미설치자가 초대 웹페이지에서 App Store로 이동할 수 없음 | 유효 | D-45 |
 | Figma 버전 저장 | • 제목: '버전 (빌드) · 단계'<br>• 설명: 무엇·기준·링크·남은 것 | 1.0 (16) · 심사제출 | 확인 필요 | |
 | 커밋 메시지 | • 앞에 작업 종류<br>• 뒤에 한국어 설명 | • docs: …<br>• feat: … | 유효 | |
 

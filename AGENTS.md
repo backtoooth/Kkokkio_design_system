@@ -46,4 +46,5 @@ AI(Claude, Codex 등)가 이 저장소에서 일할 때 가장 먼저 읽는 파
 - 작업별 스킬은 `.claude/skills/`에 있어요.
   - `kkokkio-design-workflow`: Figma 화면·컴포넌트 작업
   - `kkokkio-ux-writing`: 화면 문구·꼬끼 대사
+  - `kkokkio-issue`: 버그·요청을 GitHub 이슈로 등록
   - `file-name-skill`: 캐릭터 에셋 파일 이름
