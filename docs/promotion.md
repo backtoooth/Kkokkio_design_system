@@ -87,6 +87,8 @@
 | [Locket](https://locket.com), [셋로그](https://setlog.kr) | 짧은 한 줄과 QR, 친구 사진 카드 |
 | [Partiful](https://partiful.com), [멈블](https://mumble.kr) | 섹션마다 말풍선으로 말 걸기 |
 | [토스](https://toss.im) | 문구 말투 |
+| [콕미](https://kogme-landing.netlify.app/) | 친구를 떠올리게 하는 질문형 첫 문장, 섹션마다 한 줄 + 앱 화면 하나, '친구들과 함께라면'으로 끝나는 흐름. 친구끼리 깨우고 사진으로 인증하는 비슷한 앱이라 차별점도 같이 봐요 |
+| [SocialLite](https://sociallite.app/) | 짧은 첫 한 줄과 다운로드 버튼, 출처를 단 연구 인용 카드(5장 근거 섹션에 참고), 마지막 섹션에서 한 줄과 다운로드 버튼 반복 |
 
 **섹션 구성**
 
