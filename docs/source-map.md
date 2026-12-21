@@ -23,7 +23,7 @@
 | | 일정 | [노션 일정](https://app.notion.com/p/3fffd36a5ae7802ebd83c9554c923d89) | | | 디자이너 | |
 | **디자인** | 화면 디자인 | [Figma › Design v.07](https://www.figma.com/design/9kwpeurG8JcSC8bsRQrHOp/Kkokkio_01_Exploration) | • 예전 페이지 v.03–v.05<br>• [신고·차단 프로토타입](https://claude.ai/artifact/9fBRWKFkc2Q3qVTLCVPgyF) | • 멈춤 (예전 페이지)<br>• 참고용 (프로토타입) | 디자이너 | 옛 화면은 페이지 복사 말고 Figma 버전 기록으로 남기기 |
 | | 디자인 시스템 | • [이 저장소 main](https://github.com/backtoooth/Kkokkio_design_system)<br>• [DESIGN.md](../DESIGN.md) | [컴포넌트 스펙 아티팩트](https://claude.ai/artifact/8ZxFYEee8WkZqe2PWbvWfn) | 참고용 | 디자이너 | |
-| | 홍보 방향 | [홍보 방향](promotion.md) | | | 디자이너 | • 타겟·메시지·채널(웹사이트, 인스타그램, 스레드)<br>• 채널마다 다시 적지 않고 이 문서 링크<br>• 결정 로그 D-49~D-57 |
+| | 홍보 방향 | [홍보 방향](promotion.md) | | | 디자이너 | • 타겟·메시지·채널(웹사이트, 인스타그램, 스레드)<br>• 채널마다 다시 적지 않고 이 문서 링크<br>• 결정 로그 D-49~D-58 |
 | | 용어·문구 | [용어집](glossary.md) | [UX 라이팅 스킬](../.claude/skills/kkokkio-ux-writing/SKILL.md) | 참고용 | 디자이너 | • 용어를 바꿀 땐 결정 로그에 먼저<br>• 스킬은 용어집을 읽기만 함 |
 | **모션** | 모션 시스템 | (예정) [모션 저장소](https://github.com/backtoooth/kkokkio_motion) 글 문서 (값 표 + SwiftUI 코드) | • [노션 모션 핸드오프](https://app.notion.com/p/428fd36a5ae7800d80b4fa09530f2049) (영상)<br>• [노션 모션 토큰](https://app.notion.com/p/428fd36a5ae781daa13cc11222a3dddd)<br>• [v7 프로토타입](https://claude.ai/artifact/BWjqV85ut2kfgy6FooaUYM)<br>• [모션 목록](https://claude.ai/artifact/VHMB7bCE9aNw25TYajg26N) | 참고용 | 디자이너 | • AI가 읽고 구현하도록 값과 코드로 설명<br>• 영상은 느낌 확인용 |
 | | 캐릭터 애니메이션 | [riv 파일 구글 드라이브](https://drive.google.com/drive/folders/1uHt8ekh3S8qHEOxNDe168Myn2qtPHL0Z) | • Rive 에디터 작업본<br>• [모션 저장소](https://github.com/backtoooth/kkokkio_motion)<br>• 앱 안 파일 | 참고용 | 디자이너 | • 앱 안 파일 교체는 개발자<br>• 입력값·상태는 riv 파일 안이 기준 |
