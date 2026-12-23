@@ -39,7 +39,7 @@
 - [ ] 디자인 시스템 저장소 브랜치 지우기: `claude/modest-mendel-sauk57`(일출 애니메이션, 바로 지워도 됨)
 - [ ] 디자인 시스템 저장소의 main에 합쳐진 브랜치 지우기: `design_system_v.01`, `design_system_v.02`, `design_system_v.03`, `claude/gifted-ritchie-vbpfae`, `claude/confident-allen-osrubl`, `claude/jolly-darwin-mvtlbf`
 - [ ] `claude/gracious-mccarthy-m8rvlt`(마스코트 걷기 실험) 지울지 정하기
-- [ ] 모션 저장소의 main에 합쳐진 브랜치 지우기: `claude/zealous-gates-9p788l`, `claude/jolly-goldberg-46eq8o`
+- [ ] 모션 저장소의 main에 합쳐진 브랜치 지우기: `claude/zealous-gates-9p788l`, `claude/jolly-goldberg-46eq8o` (12/23 세션에서 지우려 했지만 막힘. GitHub 웹에서 지우기)
 - [ ] 처음 저장소 `backtoooth/Kkokkio` 보관(Archive) 처리 (Settings 맨 아래)
 - [ ] 개발자가 AGENTS.md를 넣으면 [초안 파일](drafts/ios-AGENTS.md) 지우기
 
@@ -73,7 +73,7 @@
 ### 4.4 같이 정할 운영 방식
 
 - [ ] QA를 구글 시트로 옮기기 (1절 1번)
-- [ ] 모션 자료를 어디에 둘지: riv 파일은 지금 드라이브에 있음. 모션 설명(값·코드)을 엑셀로 할지 GitHub로 할지 (1절 2·3번은 회의 결과에 따라 고쳐요)
+- [x] 모션 자료를 어디에 둘지: riv 파일과 모션 설명 모두 모션 저장소(GitHub)로 정함 (D-65, 12/23)
 - [ ] 미션 시작 꼬끼는 앱의 `wake-mission-start.riv`가 기준(D-43). 드라이브·모션 저장소의 예전 이름 `kk_mission_start_v01.riv`를 어떻게 정리할지
 
 ### 4.5 피드백을 디자인에서 바로 고치는 체계 (제안)
