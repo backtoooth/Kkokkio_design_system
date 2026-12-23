@@ -44,7 +44,7 @@
 | 모션 프로토타입 | v7 | [모션 저장소 main](https://github.com/backtoooth/kkokkio_motion) | 12/09 | |
 | 홈 꼬끼 | `kk_kkokki_v04.riv` (상태 0–4) | • [드라이브](https://drive.google.com/drive/folders/1uHt8ekh3S8qHEOxNDe168Myn2qtPHL0Z)<br>• 앱 사용 중 | 12/06 | |
 | 미션 시작 꼬끼 | `wake-mission-start.riv` (앱, 12/05) | • [개발 저장소](https://github.com/leejss/kkokkio-ios/tree/main/kkokkio/Resources/Rive)<br>• 예전 이름 `kk_mission_start_v01.riv`: [드라이브](https://drive.google.com/drive/folders/1uHt8ekh3S8qHEOxNDe168Myn2qtPHL0Z) · Rive 에디터 · 모션 저장소 | 12/14 | 드라이브·모션 저장소의 파일 이름 정리 (결정 로그 D-43) |
-| 온보딩 꼬끼 | • `kk_kkokki_onboarding_v02.riv`<br>• 최종본은 구글 드라이브 `rive 파일 › v02` 폴더의 zip 안 파일 (12/01 11:41) | • 구글 드라이브<br>• Rive 에디터 `kk-kkokki-onboarding-v02` | 12/23 | 디자이너는 Rive로 바꿨다고 확인했지만, 개발 저장소 main(12/11 기준)은 아직 Lottie(`kkokki_background.json`, `kkokki_character.json`)를 써요. 다른 브랜치에 있는지, 언제 들어가는지 확인 필요 |
+| 온보딩 꼬끼 | • `kk_kkokki_onboarding_v02.riv`<br>• 최종본은 구글 드라이브 `rive 파일 › v04` 폴더의 `kk_kkokki_onboarding_v02.zip` 안 파일 (12/01 11:41 작업, v02 폴더에도 같은 파일) | • 구글 드라이브<br>• Rive 에디터 `kk-kkokki-onboarding-v02` | 12/23 | 디자이너는 Rive로 바꿨다고 확인했지만, 개발 저장소 main(12/11 기준)은 아직 Lottie(`kkokki_background.json`, `kkokki_character.json`)를 써요. 다른 브랜치에 있는지, 언제 들어가는지 확인 필요 |
 | 기능 스펙 | • [spec 문서](https://github.com/leejss/kkokkio-ios/blob/main/docs/spec.md)<br>• [최근 변경](https://github.com/leejss/kkokkio-ios/commit/101b8c6) | [개발 저장소](https://github.com/leejss/kkokkio-ios) | 12/06 | |
 
 ## C. 이름·표기 규칙
